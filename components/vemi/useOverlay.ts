@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -12,6 +12,14 @@ const FOCUSABLE =
  * whatever opened it.
  */
 export function useOverlay(open: boolean, onClose: () => void, panel: RefObject<HTMLElement | null>) {
+  // Callers usually pass an inline arrow, which changes on every render.
+  // Reading it through a ref keeps the effect (and the focus it manages)
+  // from restarting each time the parent re-renders, e.g. on every keystroke.
+  const close = useRef(onClose);
+  useEffect(() => {
+    close.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
     const opener = document.activeElement as HTMLElement | null;
@@ -19,7 +27,7 @@ export function useOverlay(open: boolean, onClose: () => void, panel: RefObject<
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        close.current();
         return;
       }
       if (e.key !== "Tab" || !panel.current) return;
@@ -55,5 +63,5 @@ export function useOverlay(open: boolean, onClose: () => void, panel: RefObject<
       window.clearTimeout(t);
       if (opener && document.contains(opener)) opener.focus();
     };
-  }, [open, onClose, panel]);
+  }, [open, panel]);
 }
