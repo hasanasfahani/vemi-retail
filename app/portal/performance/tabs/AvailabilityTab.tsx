@@ -160,7 +160,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
           target={targets.score}
           band={scoreBand(view.kpi.score)}
           detail={scoreBandDetail(view.kpi.score)}
-          explain="The weighted composite of all five measures — availability 30, shelf share 25, assortment 20, price 15, POSM 10 — averaged across audited outlets."
+          explain="The weighted composite of all five measures — availability 30, shelf share 25, assortment 20, price 15, POSM 10 — each measure taken across every reading in view, the same calculation the dashboard and the governorate cards use."
           watch={
             <WatchEye
               kpi="score"

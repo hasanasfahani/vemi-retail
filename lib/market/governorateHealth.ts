@@ -16,17 +16,15 @@
    sections say which is which.
    ============================================================ */
 
-import { governorates, clientBrand, requiredSkus, scoreWeights, skus } from "./index";
+import { governorates, clientBrand, skus } from "./index";
+import { executionComposite } from "./composite";
 import { getTargets } from "./settings";
 import { KPI_NAME } from "./kpiLabels";
 import type { MarketView } from "./filters";
 import { scoreBand, type Band } from "@/components/market/ui/health";
 import type { ComponentId, HealthComponent } from "./brandHealth";
 
-const r1 = (n: number) => Math.round(n * 10) / 10;
-const pct = (n: number, d: number) => (d === 0 ? 0 : r1((n / d) * 100));
 const skuBrand = new Map(skus.map((s) => [s.id, s.brandId]));
-const clientSkuCount = skus.filter((s) => s.brandId === clientBrand.id).length;
 
 export type GovernorateHealth = {
   governorateId: string;
@@ -57,59 +55,47 @@ function healthFor(governorateId: string, view: MarketView): Omit<GovernorateHea
   const ids = new Set(outlets.map((o) => o.id));
 
   const cells = view.cells.filter((c) => ids.has(c.posId));
-  const own = cells.filter((c) => skuBrand.get(c.skuId) === clientBrand.id);
-  if (own.length === 0) return null;
+  if (!cells.some((c) => skuBrand.get(c.skuId) === clientBrand.id)) return null;
 
-  const stocked = own.filter((c) => c.state === "in-stock");
-  const availability = pct(stocked.length, own.length);
-
-  /* Shelf against the contracted par — see the note at the top. */
-  const allStocked = cells.filter((c) => c.state === "in-stock");
-  const totalFacings = allStocked.reduce((s, c) => s + c.facings, 0);
-  const facings = stocked.reduce((s, c) => s + c.facings, 0);
-  const share = pct(facings, totalFacings);
-  const par = getTargets().shelfShare;
-  const shelfScore = par === 0 ? 0 : Math.min(100, r1((share / par) * 100));
-
-  const listedAt = new Map<string, number>();
-  for (const cell of own) listedAt.set(cell.posId, (listedAt.get(cell.posId) ?? 0) + 1);
-  let assortmentSum = 0;
-  for (const outlet of outlets) {
-    const listed = listedAt.get(outlet.id) ?? 0;
-    const expected = Math.min(clientSkuCount, requiredSkus[outlet.channel] ?? clientSkuCount);
-    assortmentSum += expected === 0 ? 0 : Math.min(100, (listed / expected) * 100);
-  }
-  const assortment = r1(assortmentSum / outlets.length);
-
-  const readings = view.prices.filter(
-    (p) => ids.has(p.posId) && skuBrand.get(p.skuId) === clientBrand.id
+  /* The one composite every surface uses (./composite.ts), shelf scored
+     against the contracted par — see the note at the top. */
+  const c = executionComposite(
+    {
+      scores: view.scores.filter((s) => ids.has(s.posId)),
+      cells,
+      prices: view.prices.filter((p) => ids.has(p.posId)),
+      posm: view.posm.filter((p) => ids.has(p.posId)),
+    },
+    getTargets().shelfShare
   );
-  const price = pct(readings.filter((p) => Math.abs(p.variance) <= 5).length, readings.length);
+  if (c.score === null) return null;
 
-  const posmRows = view.posm.filter((p) => ids.has(p.posId));
-  const posm = pct(posmRows.filter((p) => p.present).length, posmRows.length);
-
-  const components: HealthComponent[] = [
-    { id: "availability", label: LABEL.availability, score: availability, weight: scoreWeights.availability, display: `${availability}% on shelf` },
-    { id: "shelfShare", label: LABEL.shelfShare, score: shelfScore, weight: scoreWeights.shelfShare, display: `${share}% of the fixture` },
-    { id: "assortment", label: LABEL.assortment, score: assortment, weight: scoreWeights.assortment, display: `${assortment}% of the expected range` },
-    { id: "price", label: LABEL.price, score: price, weight: scoreWeights.price, display: `${price}% within 5% of list` },
-    { id: "posm", label: LABEL.posm, score: posm, weight: scoreWeights.posm, display: `${posm}% of material present` },
-  ];
-
-  const score = Math.round(components.reduce((sum, part) => sum + part.score * part.weight, 0));
+  const DISPLAY: Record<ComponentId, string> = {
+    availability: `${c.availability}% on shelf`,
+    shelfShare: `${c.share}% of the fixture`,
+    assortment: `${c.assortment}% of the expected range`,
+    price: `${c.price}% within 5% of list`,
+    posm: `${c.posm}% of material present`,
+  };
+  /* A component with nothing to measure in this city is left off the
+     card rather than shown at 0. */
+  const components: HealthComponent[] = c.parts.flatMap((part) =>
+    part.score === null
+      ? []
+      : [{ id: part.id, label: LABEL[part.id], score: part.score, weight: part.weight, display: DISPLAY[part.id] }]
+  );
   const weakest = [...components].sort((a, b) => a.score - b.score)[0];
 
   return {
     governorateId,
     name: city.name,
     capital: city.capital,
-    score,
-    band: scoreBand(score),
+    score: c.score,
+    band: scoreBand(c.score),
     components,
     weakest,
     outlets: outlets.length,
-    share,
+    share: c.share ?? 0,
     inScope: city.pos,
   };
 }

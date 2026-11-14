@@ -124,9 +124,12 @@ const EXPLAIN: Record<string, React.ReactNode> = {
   score: (
     <>
       One composite, weighted{" "}
-      <strong>availability 30 · shelf 25 · assortment 20 · price 15 · POSM 10</strong>, computed
-      at each outlet on the day it was audited and averaged from there. Shelf and assortment are
-      capped at their targets so surplus in one cannot pay for a gap in another.
+      <strong>availability 30 · shelf 25 · assortment 20 · price 15 · POSM 10</strong>, with each
+      measure taken across every reading in view, exactly as the tiles beside it report them. Shelf
+      is scored against the contracted par, and shelf and assortment are capped at their targets
+      so surplus in one cannot pay for a gap in another. The governorate cards, the watchlist and
+      the trend history use the same calculation, so a governorate&apos;s card and this tile
+      filtered to it always agree.
       <br />
       <br />
       It is a triage device, not a diagnosis: two outlets can both score 82 for entirely
@@ -401,7 +404,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
   const worst = kpiGaps[0];
   const headline =
     worst && worst.gap > 0
-      ? `${worst.label} is ${worst.gap} pts short of target in ${scopeName}, the widest gap this cycle.`
+      ? `${worst.label} is ${count(worst.gap, "pt")} short of target in ${scopeName}, the widest gap this cycle.`
       : `Every execution measure is at or above target in ${scopeName}.`;
 
   const criticalByGov = new Map<string, number>();
@@ -456,7 +459,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
   const compareGap = lowest ? Math.abs(Math.round((compareDef.target - lowest.value) * 10) / 10) : 0;
   const compareSoWhat =
     governorateRows.length > 1 && lowest && highest
-      ? `${lowest.label} is lowest on ${compareDef.label.toLowerCase()} at ${shown(lowest.value)}, ${fmt(compareGap)} pts ${lowest.value < compareDef.target ? "below" : "above"} the ${compareDef.target}${compareDef.unit} target; ${highest.label} leads at ${shown(highest.value)}.`
+      ? `${lowest.label} is lowest on ${compareDef.label.toLowerCase()} at ${shown(lowest.value)}, ${count(compareGap, "pt")} ${lowest.value < compareDef.target ? "below" : "above"} the ${compareDef.target}${compareDef.unit} target; ${highest.label} leads at ${shown(highest.value)}.`
       : governorateRows.length === 1 && highest
         ? `${highest.label} is the only governorate in this view, at ${shown(highest.value)} against the ${compareDef.target}${compareDef.unit} target.`
         : "No governorate has audited outlets in this view.";

@@ -1,6 +1,6 @@
 # Executive Dashboard — UI enhancement plan
 
-Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0 and 1 built (§9); Phases 2–4 not started.**
+Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0 and 1 built, and D9 resolved (§9); Phases 2–4 not started.**
 
 Scope: the client portal's Executive Dashboard (`/portal`, `app/portal/ExecutiveView.tsx`)
 and the shared pieces it renders (`components/market/*`, `components/vemi/*`). Fixes to
@@ -233,10 +233,22 @@ Phases 0–2 need no new dependencies and can ship alone if D8 is a no.
 
 Still open after Phase 1:
 
-- **D9 (new).** With one governorate selected, the Execution score tile (mean of outlet scores,
-  as its explainer says) and that governorate's card (composite of rates) still differ: Baghdad
-  shows 81 and 83. Both definitions are documented. Should the tile take the composite too? It
-  also feeds the Performance page and the watchlist.
+- **D9 — resolved 14 Nov 2026: one definition.** The execution score is now one function,
+  `executionComposite()` (`lib/market/composite.ts`). It pools each measure across every
+  reading in scope, scores shelf against the contracted par and renormalises over the
+  components that have readings.
+  - Every surface reads it: the KPI tile (`kpi.score`), the governorate cards and comparison,
+    the Performance page, reports, and the watchlist at every scope.
+  - The generator's trend history (`aggregate()` in `scripts/build-market-data.mjs`) now pools
+    all six KPIs the same way. It used to average per-outlet figures and counted the -1
+    "not applicable" marker as a reading. Only `trends.json` changed.
+  - `lib/market/composite.test.ts` checks every month and every governorate against the app.
+  - Results: Iraq reads 84 (was 82). Baghdad reads 83 on its tile and on its card (was 81 and
+    83). The September price-compliance history point is 92.1% to match its tile (was 90.8%).
+  - The movement detection floors (1.8 pts for the score) were bootstrapped on the old
+    statistic. Re-run `scripts/calibrate-insights.mjs` before trusting a "flat" at the margin.
+  - `movement()` in `lib/market/performance.ts` had the same planned-month bug as the
+    dashboard. It is now cut at the month on screen.
 - `insights.ts` "fewer SKUs than its format" carries `impact.unit: "outlets"` for a count of
   SKUs. The label is now right, but the unit is wrong. The fix needs the unit union widened.
 - In the `empty` and `one` fixtures, a Basra competition insight still appears. It reads the

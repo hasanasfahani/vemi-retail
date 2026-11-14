@@ -17,6 +17,8 @@ import {
   brands, clientBrand, current, months, pos, skus,
   type MonthData, type Pos,
 } from "./index";
+import { executionComposite } from "./composite";
+import { getTargets } from "./settings";
 
 export type Filters = {
   /* Month id, or "" for the whole six-month range where a page
@@ -213,7 +215,13 @@ export function applyFilters(f: Filters, data: MonthData) {
     kpi: {
       /* Composites and per-outlet ratios stay outlet-means; rates are
          weighted by what was actually observed. */
-      score: Math.round(mean((s) => s.score)),
+      /* The one execution composite (./composite.ts): the same number
+         the governorate cards, the watchlist and the trend history use. */
+      score:
+        executionComposite(
+          { scores, cells, prices, posm: posmRows },
+          getTargets().shelfShare
+        ).score ?? 0,
       assortment: mean((s) => s.assortment),
       availability: pct(
         clientCells.filter((c) => c.state === "in-stock").length,

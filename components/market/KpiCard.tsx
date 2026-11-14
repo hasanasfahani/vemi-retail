@@ -22,6 +22,7 @@ import TargetSpark from "./ui/TargetSpark";
 import { rateBand, type Band } from "./ui/health";
 import { distributionDetail, rateBandDetail, scoreBandDetail } from "@/lib/market/bandDetail";
 import WatchEye from "./WatchEye";
+import { count } from "@/lib/format";
 import type { Watch as WatchRecord, WatchScope } from "@/lib/market/watchlist";
 
 export default function KpiCard({
@@ -156,7 +157,7 @@ export default function KpiCard({
             92.6% against a 95% target is 2.4 pts short, not "2.4%". */}
         {measured ? (
           <span className={`font-medium ${met ? "text-delta-better" : "text-text"}`}>
-            {met ? `${Math.abs(gap)} pts above target` : `${gap} pts to target`}
+            {met ? `${count(Math.abs(gap), "pt")} above target` : `${count(gap, "pt")} to target`}
           </span>
         ) : (
           <span className="font-medium text-text-muted">No reading in this scope</span>

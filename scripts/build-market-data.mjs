@@ -1062,11 +1062,82 @@ console.log(`  Coca-Cola share        ${((facingsByBrand.get("coca-cola") / tota
    line and a month-over-month move means the market rather than the
    sample.
 ------------------------------------------------------------------ */
+/* The KPIs, POOLED over every reading in scope — the arithmetic the
+   portal uses for the same figures (lib/market/filters.ts for the
+   rates, lib/market/composite.ts for the execution score), rounding
+   included, so a trend line ends exactly on the tile beside it.
+
+   These used to be means of the per-outlet figures. That is a
+   different statistic (a door with one listing counts as much as a
+   door with forty) and it also averaged the payload's -1 "not
+   applicable" sentinel in as a reading. lib/market/composite.test.ts
+   checks every month here against the app. */
+const r1t = (n) => Math.round(n * 10) / 10;
+const rateT = (n, d) => (d === 0 ? null : r1t((n / d) * 100));
+
+function pooled(bundle, rows, keep) {
+  const inScope = (pi) => !keep || keep.has(pi);
+  const isClient = (si) => SKUS[si].brandId === CLIENT.id;
+
+  let own = 0, ownStocked = 0, facings = 0, ownFacings = 0;
+  for (const [pi, si, state, f] of bundle.matrix) {
+    /* State 0 is "not listed here"; those rows are stripped from the
+       payload before it is written (below), so they are not readings. */
+    if (state === 0 || !inScope(pi)) continue;
+    if (state === 1) facings += f;
+    if (!isClient(si)) continue;
+    own += 1;
+    if (state === 1) {
+      ownStocked += 1;
+      ownFacings += f;
+    }
+  }
+  const availability = rateT(ownStocked, own);
+  const share = rateT(ownFacings, facings);
+  const shelfScore = share === null ? null : Math.min(100, r1t((share / (SHARE_PAR * 100)) * 100));
+
+  /* Each outlet's own range score (always applicable), averaged. */
+  const assortment = rows.length ? r1t(rows.reduce((sum, r) => sum + r[4], 0) / rows.length) : null;
+
+  let readings = 0, compliant = 0;
+  for (const [pi, si, paid] of bundle.prices) {
+    if (!inScope(pi) || !isClient(si)) continue;
+    readings += 1;
+    const rrp = SKUS[si].rrp;
+    if (Math.abs(Math.round(((paid - rrp) / rrp) * 1000) / 10) <= 5) compliant += 1;
+  }
+  const price = rateT(compliant, readings);
+
+  let checked = 0, present = 0;
+  for (const [pi, , held] of bundle.posm) {
+    if (!inScope(pi)) continue;
+    checked += 1;
+    if (held === 1) present += 1;
+  }
+  const posm = rateT(present, checked);
+
+  const parts = [
+    [availability, SCORE_WEIGHTS.availability],
+    [shelfScore, SCORE_WEIGHTS.shelfShare],
+    [assortment, SCORE_WEIGHTS.assortment],
+    [price, SCORE_WEIGHTS.price],
+    [posm, SCORE_WEIGHTS.posm],
+  ].filter(([v]) => v !== null);
+  const weight = parts.reduce((s, [, w]) => s + w, 0);
+  const score = weight ? Math.round(parts.reduce((s, [v, w]) => s + v * w, 0) / weight) : null;
+
+  return { score, availability, shelfShare: share, assortment, price, posm };
+}
+
 function aggregate(bundle, filterPos) {
   const keep = filterPos ? new Set(filterPos) : null;
   const rows = bundle.scores.filter((r) => !keep || keep.has(r[0]));
   if (!rows.length) return null;
-  const mean = (i) => Math.round((rows.reduce((s, r) => s + r[i], 0) / rows.length) * 10) / 10;
+  const kpi = pooled(bundle, rows, keep);
+  for (const [key, value] of Object.entries(kpi)) {
+    if (value === null) console.warn(`  ! ${bundle.month}: no ${key} reading in a trend scope`);
+  }
+  const reading = (key) => kpi[key] ?? 0;
 
   const facings = new Map();
   for (const [pi, si, state, f] of bundle.matrix) {
@@ -1079,12 +1150,12 @@ function aggregate(bundle, filterPos) {
 
   return {
     outlets: rows.length,
-    score: Math.round(mean(1)),
-    availability: mean(2),
-    shelfShare: mean(3),
-    assortment: mean(4),
-    price: mean(5),
-    posm: mean(6),
+    score: reading("score"),
+    availability: reading("availability"),
+    shelfShare: reading("shelfShare"),
+    assortment: reading("assortment"),
+    price: reading("price"),
+    posm: reading("posm"),
     brandShare: Object.fromEntries(
       BRANDS.map((b) => [b.id, total ? Math.round(((facings.get(b.id) ?? 0) / total) * 1000) / 10 : 0])
     ),

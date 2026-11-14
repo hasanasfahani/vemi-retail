@@ -51,7 +51,12 @@ export function movement(
   key: "availability" | "shelfShare" | "score" | "assortment" | "price" | "posm"
 ): Movement {
   const single = view.filters.governorates.length === 1 ? view.filters.governorates[0] : null;
-  const line = single ? trends.byGovernorate[single] : trends.market;
+  /* Cut at the month on screen. The trend lines run on into the
+     PLANNED cycles, and reading their last two points compared next
+     month's plan with the month after it under a "vs Aug" label. */
+  const line = (single ? trends.byGovernorate[single] : trends.market)?.filter(
+    (p) => p.month <= view.month
+  );
   if (!line || line.length < 2) return { delta: 0, floor: 99, scope: "no comparable month" };
   const last = line[line.length - 1];
   const prior = line[line.length - 2];

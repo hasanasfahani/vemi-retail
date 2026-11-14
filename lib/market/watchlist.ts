@@ -25,7 +25,8 @@ import { KPI_LABEL } from "./issues";
 import { KPI_NAME } from "./kpiLabels";
 import type { Better } from "./outcome";
 import { scoreboard } from "./competition";
-import { governorateHealth } from "./governorateHealth";
+import { executionComposite } from "./composite";
+import { getTargets } from "./settings";
 import type { MarketView } from "./filters";
 import { governorateName, channelName, clientBrand, brands, skuOf } from "./index";
 
@@ -257,27 +258,21 @@ export function watchValue(watch: Watch, view: MarketView): number | null {
     /* There is no rival execution score to average. */
     if (scope.brandId && scope.brandId !== clientBrand.id) return null;
 
-    /* A GOVERNORATE'S SCORE IS THE ONE ITS CARD SHOWS, and getting this
+    /* A SCORE IS THE ONE THE CARD AND THE TILE SHOW, and getting this
        wrong was visible within seconds: pinning Basra from the health
-       card stored 85, and the watchlist read it back as 83 and called
-       it "moving away" on the day it was created.
-
-       Both numbers were defensible and they were different questions.
-       The card weights the governorate's own aggregate components —
-       availability 30, shelf 25, and so on, each computed across the
-       whole city. Averaging per-outlet composites instead gives every
-       door equal say regardless of size. One question, one number: the
-       watch reads the same function the card does. */
-    if (scope.governorateId && !scope.district && !scope.channel && !scope.retailer) {
-      const health = governorateHealth(view).find(
-        (row) => row.governorateId === scope.governorateId
-      );
-      return health ? health.score : null;
-    }
-
-    const rows = view.scores.filter((s) => ids.has(s.posId));
-    if (rows.length === 0) return null;
-    return Math.round(rows.reduce((sum, s) => sum + s.score, 0) / rows.length);
+       card stored 85, and the watchlist read it back as 83 (a mean of
+       per-outlet composites) and called it "moving away" on the day it
+       was created. Every scope now reads the one composite
+       (./composite.ts) the cards, tiles and reports use. */
+    return executionComposite(
+      {
+        scores: view.scores.filter((s) => ids.has(s.posId)),
+        cells: view.cells.filter((c) => ids.has(c.posId)),
+        prices: view.prices.filter((p) => ids.has(p.posId)),
+        posm: view.posm.filter((p) => ids.has(p.posId)),
+      },
+      getTargets().shelfShare
+    ).score;
   }
 
   const own = view.cells.filter((c) => ids.has(c.posId) && mine(c.skuId));
