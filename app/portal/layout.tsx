@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Sidebar from "@/components/market/Sidebar";
 import PortalChrome from "@/components/portal/PortalChrome";
 import PortalGate from "@/components/portal/PortalGate";
+import DevDataBar from "@/components/portal/DevDataBar";
 import { contract } from "@/lib/market";
 
 export const metadata: Metadata = {
@@ -35,6 +36,8 @@ export default function PortalLayout({
         {children}
         </div>
       </div>
+      {/* Development only: Demo / Worst case / Empty / One (lib/market/fixtures.ts). */}
+      {process.env.NODE_ENV !== "production" && <DevDataBar />}
     </PortalGate>
   );
 }

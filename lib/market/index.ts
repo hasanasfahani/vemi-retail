@@ -17,11 +17,17 @@ import type {
   Cell, Gap, Market, MonthData, PosScore, PosmReading, PriceReading,
   PromoReading, ShelfPosition, Trends,
 } from "./types";
+import { shapeMarket, shapeMonth, shapeTrends, type RawMonth } from "./fixtures";
 
 export * from "./types";
+export { dataMode, DATA_MODES, DATA_PARAM, type DataMode } from "./fixtures";
 
-export const market = marketJson as unknown as Market;
-export const trends = trendsJson as unknown as Trends;
+/* In development the payload can be swapped for a worst-case one
+   (`?data=worst|empty|one`, see ./fixtures.ts). In production every
+   shaper hands back exactly what it was given. */
+const shippedCurrent = currentJson as unknown as RawMonth;
+export const market = shapeMarket(marketJson as unknown as Market, shippedCurrent);
+export const trends = shapeTrends(trendsJson as unknown as Trends, market.contract.currentMonth);
 
 export const {
   contract, months, governorates, districts, channels, retailers,
@@ -84,17 +90,6 @@ export const monthLabel = (id: string) =>
 
    Not-listed cells are ABSENT from the payload by design: every SKU is
    checked at every audited outlet, so absence is the observation. */
-type RawMonth = {
-  month: string;
-  audited: [number, string, number][];
-  matrix: [number, number, number, number, number][];
-  oos: [number, number, number, number][];
-  prices: [number, number, number][];
-  posm: [number, number, number][];
-  promos: [number, number, number, number][];
-  scores: [number, number, number, number, number, number, number][];
-};
-
 const POSITION: ShelfPosition[] = ["eye", "upper", "lower"];
 
 function hydrate(raw: RawMonth): MonthData {
@@ -170,7 +165,7 @@ function hydrate(raw: RawMonth): MonthData {
 }
 
 const cache = new Map<string, MonthData>();
-cache.set(currentMonth, hydrate(currentJson as unknown as RawMonth));
+cache.set(currentMonth, hydrate(shapeMonth(shippedCurrent, true, market, shippedCurrent)));
 
 export const current = cache.get(currentMonth)!;
 export const cachedMonth = (id: string) => cache.get(id);
@@ -181,7 +176,7 @@ export async function loadMonth(id: string): Promise<MonthData> {
   const held = cache.get(id);
   if (held) return held;
   const raw = (await import(`../data/market/month-${id}.json`)).default;
-  const hydrated = hydrate(raw as unknown as RawMonth);
+  const hydrated = hydrate(shapeMonth(raw as unknown as RawMonth, id === currentMonth, market, shippedCurrent));
   cache.set(id, hydrated);
   return hydrated;
 }
