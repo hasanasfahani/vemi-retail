@@ -9,9 +9,17 @@
 
    MOVE UP AND MOVE DOWN ARE NOT A FALLBACK. Dragging is the fast path
    for reordering and it is unusable from a keyboard, so the same
-   operation lives here where it can be reached by tab and Enter. */
+   operation lives here where it can be reached by tab and Enter.
 
-import { useEffect, useRef, useState } from "react";
+   A base-ui Popover: Escape and a click elsewhere close it, focus
+   returns to the button, and the scope pane's Dropdowns (popups of
+   their own, mounted elsewhere in the page) count as inside it. The
+   hand-built version closed itself whenever one of their options was
+   picked. */
+
+import { useState } from "react";
+import { Popover } from "@base-ui/react/popover";
+import { usePortalContainer } from "@/components/vemi/Surface";
 import Dropdown from "./Dropdown";
 import { months } from "@/lib/market";
 import { FILTER_KEYS, FILTER_META, type FilterKey } from "@/lib/market/filters";
@@ -48,23 +56,7 @@ export default function BlockMenu({
   const [open, setOpen] = useState(false);
   const [pane, setPane] = useState<"menu" | "scope" | "rename">("menu");
   const [draft, setDraft] = useState(block.title ?? def.label);
-  const box = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  const container = usePortalContainer();
 
   const scope = block.scope ?? {};
 
@@ -84,14 +76,14 @@ export default function BlockMenu({
     "flex w-full items-center justify-between gap-3 rounded-sm px-2 py-[6px] text-left text-sm text-text transition-colors hover:bg-bg disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
-    <div className="relative" ref={box}>
-      <button
-        type="button"
-        onClick={() => {
-          setPane("menu");
-          setOpen((v) => !v);
-        }}
-        aria-expanded={open}
+    <Popover.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setPane("menu");
+        setOpen(next);
+      }}
+    >
+      <Popover.Trigger
         aria-label={`Settings for ${block.title ?? def.label}`}
         title="Block settings"
         className="flex h-6 w-6 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-bg hover:text-text"
@@ -101,10 +93,11 @@ export default function BlockMenu({
           <circle cx="8" cy="8" r="1.3" />
           <circle cx="8" cy="12.5" r="1.3" />
         </svg>
-      </button>
+      </Popover.Trigger>
 
-      {open && (
-        <div className="absolute right-0 z-40 mt-1 w-[248px] rounded-md border border-line bg-surface p-1 text-left shadow-[var(--vm-shadow-overlay)]">
+      <Popover.Portal container={container}>
+        <Popover.Positioner className="vm-positioner" side="bottom" align="end" sideOffset={4} collisionPadding={8}>
+        <Popover.Popup className="w-[248px] rounded-md border border-line bg-surface p-1 text-left shadow-[var(--vm-shadow-overlay)] outline-none">
           {pane === "menu" && (
             <>
               <button type="button" className={item} onClick={() => setPane("scope")}>
@@ -260,8 +253,9 @@ export default function BlockMenu({
               </div>
             </div>
           )}
-        </div>
-      )}
-    </div>
+        </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

@@ -8,18 +8,21 @@
    where the status is a composite or covers a population — what it is
    made of.
 
-   Opens on hover AND on keyboard focus, because a panel that only
-   exists on hover is unavailable to anyone using a keyboard or a
-   touchscreen. The chip stays a span rather than becoming a button:
-   it is a label with an explanation, not a control, and announcing it
-   as a button would promise an action it does not perform. */
+   Hover opens it after a short delay; a click, a tap, Enter or Space
+   opens it too, because a panel that only exists on hover is
+   unavailable to anyone on a keyboard or a touchscreen. That makes the
+   chip a button: it does one thing, show its reasoning, and says so.
 
-import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+   It is a base-ui Popover that opens on hover, not a Tooltip. base-ui
+   disables tooltips on touch, and this panel carries the reasoning
+   behind a verdict, which a phone user needs as much as anyone. */
+
+import { Popover } from "@base-ui/react/popover";
+import type { ReactNode } from "react";
 import { BAND_COLOR, BAND_EDGE, BAND_LABEL, type Band } from "./health";
 import { BandChip } from "@/components/vemi/BandChip";
 import type { BandDetail } from "@/lib/market/bandDetail";
-
-const WIDTH = 300;
+import { usePortalContainer } from "@/components/vemi/Surface";
 
 export default function StatusChip({
   band,
@@ -39,21 +42,7 @@ export default function StatusChip({
   title?: string;
   children?: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const [side, setSide] = useState<"left" | "right">("left");
-  const box = useRef<HTMLSpanElement>(null);
-  const id = useId();
-
-  useLayoutEffect(() => {
-    if (!open || !box.current) return;
-    const rect = box.current.getBoundingClientRect();
-    const main = box.current.closest("main")?.getBoundingClientRect();
-    const leftEdge = (main?.left ?? 0) + 8;
-    const rightEdge = (main?.right ?? window.innerWidth) - 8;
-    /* Prefer opening rightward from the chip; flip when that would run
-       past the content area. */
-    setSide(rect.left + WIDTH <= rightEdge ? "left" : rect.right - WIDTH >= leftEdge ? "right" : "left");
-  }, [open]);
+  const container = usePortalContainer();
 
   const chip = (
     <BandChip band={band} label={label} size={size} className={detail ? "cursor-help" : undefined}>
@@ -64,57 +53,50 @@ export default function StatusChip({
   if (!detail) return chip;
 
   return (
-    <span
-      ref={box}
-      className="relative inline-flex"
-      tabIndex={0}
-      aria-describedby={open ? id : undefined}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") setOpen(false);
-      }}
-    >
-      {chip}
+    <Popover.Root>
+      <Popover.Trigger
+        openOnHover
+        delay={250}
+        closeDelay={100}
+        className="vm-chipbtn"
+        /* Chips sit in clickable rows and cards; a click on the chip
+           asks for its reasoning, not for the row's drawer. */
+        onClick={(e) => e.stopPropagation()}
+      >
+        {chip}
+      </Popover.Trigger>
+      <Popover.Portal container={container}>
+        <Popover.Positioner className="vm-positioner" side="bottom" align="start" sideOffset={8} collisionPadding={8}>
+          <Popover.Popup className="vm-pop vm-pop--narrow">
+            <Popover.Title className="vm-pop__label">{title ?? `Why ${BAND_LABEL[band].toLowerCase()}`}</Popover.Title>
+            <p className="text-sm text-text">{detail.lead}</p>
 
-      {open && (
-        <span
-          id={id}
-          role="tooltip"
-          className={`vm-pop w-[300px] ${side === "left" ? "vm-pop--start" : "vm-pop--end"}`}
-        >
-          <span className="vm-pop__label">{title ?? `Why ${BAND_LABEL[band].toLowerCase()}`}</span>
-          <span className="block text-sm text-text">{detail.lead}</span>
+            <ul className="mt-2">
+              {detail.rows.map((row) => (
+                <li
+                  key={row.label}
+                  className={`flex items-center gap-2 border-b border-line py-1.5 text-xs last:border-0 ${
+                    row.here ? "font-semibold text-text" : "text-text-muted"
+                  }`}
+                >
+                  {row.band && (
+                    <span
+                      className="h-2 w-2 shrink-0 rounded-full"
+                      style={{ background: BAND_COLOR[row.band], boxShadow: `inset 0 0 0 1px ${BAND_EDGE[row.band]}` }}
+                      aria-hidden
+                    />
+                  )}
+                  <span className="min-w-0 flex-1 truncate">{row.label}</span>
+                  <span className="mono shrink-0">{row.value}</span>
+                  {row.here && <span className="shrink-0 font-mono text-xs text-primary-text">here</span>}
+                </li>
+              ))}
+            </ul>
 
-          <span className="mt-2 block">
-            {detail.rows.map((row) => (
-              <span
-                key={row.label}
-                className={`flex items-center gap-2 border-b border-line py-1.5 text-xs last:border-0 ${
-                  row.here ? "font-semibold text-text" : "text-text-muted"
-                }`}
-              >
-                {row.band && (
-                  <span
-                    className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ background: BAND_COLOR[row.band], boxShadow: `inset 0 0 0 1px ${BAND_EDGE[row.band]}` }}
-                    aria-hidden
-                  />
-                )}
-                <span className="min-w-0 flex-1 truncate">{row.label}</span>
-                <span className="mono shrink-0">{row.value}</span>
-                {row.here && <span className="shrink-0 font-mono text-xs text-primary-text">here</span>}
-              </span>
-            ))}
-          </span>
-
-          {detail.footnote && (
-            <span className="mt-2 block text-xs text-text-muted">{detail.footnote}</span>
-          )}
-        </span>
-      )}
-    </span>
+            {detail.footnote && <p className="mt-2 text-xs text-text-muted">{detail.footnote}</p>}
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

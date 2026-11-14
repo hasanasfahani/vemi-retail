@@ -6,7 +6,7 @@
    counts — because a file that quietly differs from the screen wins
    the argument in somebody's inbox a week later. */
 
-import { Toasts, useToasts } from "./ui";
+import { pushToast } from "./ui";
 import { gapFileName, gapReportCsv } from "@/lib/market/gapReport";
 import { KPI_LABEL, type Issue, type IssueKpi } from "@/lib/market/issues";
 import type { MarketView } from "@/lib/market/filters";
@@ -24,7 +24,6 @@ export default function DownloadGaps({
   full: MarketView;
   label?: string;
 }) {
-  const { toasts, push, dismiss } = useToasts();
 
   const download = () => {
     const csv = gapReportCsv(issues, kpi, view, full);
@@ -35,7 +34,7 @@ export default function DownloadGaps({
     link.download = `${gapFileName(kpi, view.month)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-    push(
+    pushToast(
       `${new Set(issues.map((i) => i.posId)).size} affected POS · ${issues.length} issues downloaded, filtered as shown.`
     );
   };
@@ -53,7 +52,6 @@ export default function DownloadGaps({
         </svg>
         {label ?? `Download ${KPI_LABEL[kpi]} gaps`}
       </button>
-      <Toasts toasts={toasts} onDismiss={dismiss} />
     </>
   );
 }

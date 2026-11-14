@@ -15,7 +15,7 @@
 import { LOCALE } from "@/lib/format";
 import { useEffect, useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
-import { Card, DataTable, StatCard, Toasts, useToasts, type Column } from "@/components/market/ui";
+import { Card, DataTable, StatCard, pushToast, type Column } from "@/components/market/ui";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { useFollowUps } from "@/components/market/useFollowUps";
 import {
@@ -31,7 +31,6 @@ export default function UsersView() {
 
 function Users({ view }: { view: MarketView }) {
   const queue = useFollowUps();
-  const { toasts, push, dismiss } = useToasts();
   const [notifications, setNotifications] =
     useState<Record<NotificationId, boolean>>(DEFAULT_NOTIFICATIONS);
 
@@ -53,7 +52,7 @@ function Users({ view }: { view: MarketView }) {
     setNotifications(next);
     saveNotifications(next);
     const meta = NOTIFICATIONS.find((n) => n.id === id)!;
-    push(`${meta.label} ${next[id] ? "on" : "off"}.`, "info");
+    pushToast(`${meta.label} ${next[id] ? "on" : "off"}.`, "info");
   };
 
   /* Follow-up requests live in flight. They are not assigned to a
@@ -194,8 +193,6 @@ function Users({ view }: { view: MarketView }) {
           })}
         </ul>
       </Card>
-
-      <Toasts toasts={toasts} onDismiss={dismiss} />
     </div>
   );
 }

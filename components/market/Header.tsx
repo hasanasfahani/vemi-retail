@@ -11,6 +11,7 @@
    the lot. */
 
 import { useEffect, useState } from "react";
+import { Popover } from "@base-ui/react/popover";
 import Icon from "@/components/vemi/Icon";
 import { Button, IconButton } from "@/components/vemi/Button";
 import { BAND_COLOR, BAND_EDGE } from "./ui/health";
@@ -23,6 +24,7 @@ import { months, contract } from "@/lib/market";
 import Dropdown from "./Dropdown";
 import MobileNav from "./MobileNav";
 import ClientMark from "@/components/portal/ClientMark";
+import { usePortalContainer } from "@/components/vemi/Surface";
 import { FILTER_OPTIONS as OPTIONS, FILTER_VALUE_LABEL as LABEL } from "@/lib/market/filterOptions";
 
 
@@ -43,7 +45,6 @@ export default function Header({
   searchPlaceholder?: string;
 }) {
   const pathname = usePathname();
-  const [notifOpen, setNotifOpen] = useState(false);
   const active = activeCount(filters);
 
   const toggle = (key: FilterKey, value: string) => {
@@ -117,12 +118,7 @@ export default function Header({
             </label>
           )}
 
-          <span className="relative">
-            <IconButton label="Notifications, 1 unread" aria-expanded={notifOpen} onClick={() => setNotifOpen((v) => !v)}>
-              <Icon name="bell" />
-            </IconButton>
-            <span className="pointer-events-none absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-primary ring-2 ring-white" aria-hidden />
-          </span>
+          <Notifications />
 
           <span
             className="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-primary-tint text-sm font-semibold text-primary-text"
@@ -204,8 +200,6 @@ export default function Header({
           )}
         </div>
       )}
-
-      {notifOpen && <NotificationPanel onClose={() => setNotifOpen(false)} />}
     </header>
   );
 }
@@ -226,7 +220,12 @@ function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
   );
 }
 
-function NotificationPanel({ onClose }: { onClose: () => void }) {
+/* The bell and its panel. A popover rather than a menu: the rows are
+   things to read, not actions to take, and a menu would promise each
+   one does something. Escape and a click elsewhere close it, and focus
+   returns to the bell. */
+function Notifications() {
+  const container = usePortalContainer();
   const items = [
     { band: "critical", title: "Pepsi 500ml out of stock in 91 audited POS", when: "2h ago" },
     { band: "attention", title: "Coca-Cola gained shelf share in Basra", when: "Yesterday" },
@@ -234,29 +233,39 @@ function NotificationPanel({ onClose }: { onClose: () => void }) {
     { band: "strong", title: "12 flagged POS were revisited and verified", when: "3 days ago" },
   ] as const;
   return (
-    <>
-      <button
-        type="button"
-        aria-label="Close notifications"
-        onClick={onClose}
-        className="fixed inset-0 z-20 cursor-default"
-      />
-      <div className="absolute right-4 top-[60px] z-30 w-[340px] rounded-md border border-line bg-surface p-2 shadow-[var(--vm-shadow-overlay)] sm:right-6">
-        <div className="vm-label px-2 py-2">Notifications</div>
-        {items.map((n) => (
-          <div key={n.title} className="flex gap-3 rounded-md px-2 py-2.5 hover:bg-bg">
-            <span
-              className="mt-[6px] h-2 w-2 shrink-0 rounded-full"
-              style={{ background: BAND_COLOR[n.band], boxShadow: `inset 0 0 0 1px ${BAND_EDGE[n.band]}` }}
-              aria-hidden
-            />
-            <span className="min-w-0">
-              <span className="block text-sm text-text">{n.title}</span>
-              <span className="block font-mono text-xs text-text-muted">{n.when}</span>
-            </span>
-          </div>
-        ))}
-      </div>
-    </>
+    <Popover.Root>
+      <span className="relative">
+        <Popover.Trigger
+          render={
+            <IconButton label="Notifications, 1 unread">
+              <Icon name="bell" />
+            </IconButton>
+          }
+        />
+        <span className="pointer-events-none absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-primary ring-2 ring-white" aria-hidden />
+      </span>
+      <Popover.Portal container={container}>
+        <Popover.Positioner className="vm-positioner" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
+          <Popover.Popup className="w-[340px] max-w-[calc(100vw-16px)] rounded-md border border-line bg-surface p-2 shadow-[var(--vm-shadow-overlay)] outline-none">
+            <Popover.Title className="vm-label px-2 py-2">Notifications</Popover.Title>
+            <ul>
+              {items.map((n) => (
+                <li key={n.title} className="flex gap-3 rounded-md px-2 py-2.5">
+                  <span
+                    className="mt-[6px] h-2 w-2 shrink-0 rounded-full"
+                    style={{ background: BAND_COLOR[n.band], boxShadow: `inset 0 0 0 1px ${BAND_EDGE[n.band]}` }}
+                    aria-hidden
+                  />
+                  <span className="min-w-0">
+                    <span className="block text-sm text-text">{n.title}</span>
+                    <span className="block font-mono text-xs text-text-muted">{n.when}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

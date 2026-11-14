@@ -8,7 +8,6 @@
 import { Skeleton } from "@/components/vemi/Skeleton";
 import { Suspense, useMemo, useState, type ReactNode } from "react";
 import Header from "./Header";
-import ToastHost from "./ToastHost";
 import { useFilters } from "./useFilters";
 import { applyFilters, type MarketView } from "@/lib/market/filters";
 import { cachedMonth, current, loadMonth } from "@/lib/market";
@@ -103,8 +102,6 @@ function Shell({ children, search, searchPlaceholder }: ShellProps) {
       <main className="mx-auto w-full min-w-0 max-w-[1360px] flex-1 overflow-x-hidden px-4 pb-16 pt-8 sm:px-6">
         {children(view, query, data)}
       </main>
-      {/* One host for every confirmation on the page — see toastBus. */}
-      <ToastHost />
     </>
   );
 }

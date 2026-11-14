@@ -1,5 +1,5 @@
 "use client";
 
-/* Confirmations, bottom-end — the brand toast. */
+/* Confirmations, bottom-end — the brand toast, on Sonner. */
 
-export { useToasts, Toasts as default, type Toast, type ToastKind } from "@/components/vemi/Toast";
+export { pushToast, type ToastKind } from "@/components/vemi/Toast";

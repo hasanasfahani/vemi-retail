@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Popover } from "@base-ui/react/popover";
+import type { ReactNode } from "react";
 import { cx } from "./cx";
 import Icon from "./Icon";
-
-const WIDTH = 340;
+import { usePortalContainer } from "./Surface";
 
 /**
  * A click-to-open explanation: "how this is measured", "why this band".
- * Opens on click (and keyboard), closes on Escape or a click elsewhere,
- * and opens toward whichever side of the content area has room.
+ * Opens on click (and Enter or Space), closes on Escape or a click
+ * elsewhere, returns focus to the button, and stays inside the viewport
+ * on whichever side has room (base-ui positions it; this used to be two
+ * hand-written copies of "which side has room").
  */
 export function InfoPopover({
   label = "How this is measured", title, align = "end", children, className,
@@ -22,73 +24,32 @@ export function InfoPopover({
   children: ReactNode;
   className?: string;
 }) {
-  const [open, setOpen] = useState(false);
-  const [side, setSide] = useState<"start" | "end">(align);
-  /* When neither side has room (a button mid-line on a phone), the panel
-     is shifted along the line so it stays inside the content area. */
-  const [shift, setShift] = useState<number | null>(null);
-  const box = useRef<HTMLSpanElement>(null);
-  const id = useId();
-
-  useLayoutEffect(() => {
-    if (!open || !box.current) return;
-    const r = box.current.getBoundingClientRect();
-    const main = box.current.closest("main")?.getBoundingClientRect();
-    const left = (main?.left ?? 0) + 8;
-    const right = (main?.right ?? window.innerWidth) - 8;
-    /* The rendered width: the CSS caps it at 80vw on a narrow screen. */
-    const width = Math.min(WIDTH, window.innerWidth * 0.8);
-    const roomEnd = r.right - width >= left;
-    const roomStart = r.left + width <= right;
-    if (!roomEnd && !roomStart) {
-      setSide("start");
-      setShift(Math.max(left, Math.min(r.left, right - width)) - r.left);
-      return;
-    }
-    setShift(null);
-    setSide(align === "end" ? (roomEnd ? "end" : "start") : roomStart ? "start" : "end");
-  }, [open, align]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => box.current && !box.current.contains(e.target as Node) && setOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
-
+  const container = usePortalContainer();
   return (
-    <span className={cx("relative inline-flex", className)} ref={box}>
-      <button
-        type="button"
-        className="vm-infobtn"
+    <Popover.Root>
+      <Popover.Trigger
+        className={cx("vm-infobtn", className)}
         aria-label={label}
         title={label}
-        aria-expanded={open}
-        aria-controls={open ? id : undefined}
+        /* The button sits on cards that are clickable as a whole; the
+           click is the explanation's, not the card's. */
         onClick={(e) => {
           e.preventDefault();
           e.stopPropagation();
-          setOpen((v) => !v);
         }}
       >
         <Icon name="info" size={16} />
-      </button>
-      {open && (
-        <span
-          id={id}
-          role="note"
-          className={cx("vm-pop", side === "end" ? "vm-pop--end" : "vm-pop--start")}
-          style={shift === null ? undefined : { insetInlineStart: shift }}
-        >
-          {title && <span className="vm-pop__label">{title}</span>}
-          {children}
-        </span>
-      )}
-    </span>
+      </Popover.Trigger>
+      <Popover.Portal container={container}>
+        <Popover.Positioner className="vm-positioner" side="bottom" align={align} sideOffset={8} collisionPadding={8}>
+          {/* Without a title the panel takes the button's name, so a
+              screen reader announces what it opened, not just "dialog". */}
+          <Popover.Popup className="vm-pop" aria-label={title ? undefined : label}>
+            {title && <Popover.Title className="vm-pop__label">{title}</Popover.Title>}
+            {children}
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

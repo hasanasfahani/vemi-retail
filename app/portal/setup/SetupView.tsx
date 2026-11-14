@@ -15,7 +15,7 @@ import { PageHeader } from "@/components/vemi/PageHeader";
 import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
 import { useState } from "react";
 import PageShell from "@/components/market/PageShell";
-import { Card, DataTable, StatCard, Toasts, useToasts, type Column } from "@/components/market/ui";
+import { Card, DataTable, StatCard, pushToast, type Column } from "@/components/market/ui";
 import Bar from "@/components/market/ui/Bar";
 import { useTargets } from "@/components/market/useTargets";
 import { brandSwatch } from "@/components/market/charts";
@@ -35,7 +35,6 @@ export default function SetupView() {
 
 function Setup({ view }: { view: MarketView }) {
   const targets = useTargets();
-  const { toasts, push, dismiss } = useToasts();
   const [dirty, setDirty] = useState(false);
 
   const change = (id: keyof Targets, value: number) => {
@@ -130,7 +129,7 @@ function Setup({ view }: { view: MarketView }) {
               onClick={() => {
                 resetTargets();
                 setDirty(false);
-                push("Targets restored to the contracted values.");
+                pushToast("Targets restored to the contracted values.");
               }}
               className="vm-btn vm-btn--secondary vm-btn--sm"
             >
@@ -338,8 +337,6 @@ function Setup({ view }: { view: MarketView }) {
           ))}
         </ul>
       </Card>
-
-      <Toasts toasts={toasts} onDismiss={dismiss} />
     </div>
   );
 }

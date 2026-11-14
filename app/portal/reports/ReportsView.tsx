@@ -23,7 +23,7 @@ import InsightCard from "@/components/market/InsightCard";
 import { classify } from "@/lib/market/insightModel";
 import MarketMap, { type MapPoint } from "@/components/market/map/MarketMap";
 import MapLegend from "@/components/market/map/legend";
-import { Card, ScoreRing, StatCard, Toasts, useToasts } from "@/components/market/ui";
+import { Card, ScoreRing, StatCard, pushToast } from "@/components/market/ui";
 import Bar from "@/components/market/ui/Bar";
 import Delta from "@/components/market/ui/Delta";
 import { ChartLegend, StackedBars, brandColor, brandSwatch, SERIES3, threeSeriesRows } from "@/components/market/charts";
@@ -41,7 +41,6 @@ export default function ReportsView() {
 }
 
 function Reports({ view }: { view: MarketView }) {
-  const { toasts, push, dismiss } = useToasts();
   const report = useMemo(() => buildReport(view), [view]);
   const s = useMemo(() => shelf(view), [view]);
 
@@ -84,11 +83,11 @@ function Reports({ view }: { view: MarketView }) {
     link.download = `${reportFileName(report)}.csv`;
     link.click();
     URL.revokeObjectURL(url);
-    push(`${reportFileName(report)}.csv downloaded — every figure in this report.`);
+    pushToast(`${reportFileName(report)}.csv downloaded — every figure in this report.`);
   };
 
   const exportPdf = () => {
-    push("Opening the print dialogue — choose “Save as PDF”.", "info");
+    pushToast("Opening the print dialogue — choose “Save as PDF”.", "info");
     /* Let the toast paint before the print dialogue blocks the thread. */
     window.setTimeout(() => window.print(), 220);
   };
@@ -122,7 +121,7 @@ function Reports({ view }: { view: MarketView }) {
             <button
               type="button"
               onClick={() =>
-                push("Sharing is not wired up in this build — export the file and send it on.", "info")
+                pushToast("Sharing is not wired up in this build — export the file and send it on.", "info")
               }
               className="vm-btn vm-btn--text"
             >
@@ -391,8 +390,6 @@ function Reports({ view }: { view: MarketView }) {
         against a bootstrapped detection floor; anything below the floor for its slice is reported
         as flat rather than given a direction.
       </p>
-
-      <Toasts toasts={toasts} onDismiss={dismiss} />
     </div>
   );
 }

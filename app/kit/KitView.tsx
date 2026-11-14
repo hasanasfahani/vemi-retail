@@ -5,7 +5,7 @@ import {
   AlertChip, BandChip, Button, Card, ChartCard, ConfidenceBadge, Dialog, Drawer, EmptyState, Gauge,
   Icon, ICON_NAMES, IconButton, InfoPopover, KpiCard, LockedRegion, Logo, LogoBilingual, LogoDescriptor,
   Mark, PageHeader, SegmentedControl, SelectField, SignalField, Skeleton, Tabs, TextField, TextareaField,
-  Toasts, useToasts, buttonClass,
+  VmToaster, pushToast, buttonClass,
 } from "@/components/vemi";
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -24,7 +24,6 @@ export default function KitView() {
   const [win, setWin] = useState<"m" | "q" | "y">("m");
   const [dialog, setDialog] = useState(false);
   const [drawer, setDrawer] = useState(false);
-  const { toasts, push, dismiss } = useToasts();
 
   return (
     <main className="mx-auto flex max-w-[1360px] flex-col gap-12 px-4 py-8 sm:px-6">
@@ -185,7 +184,7 @@ export default function KitView() {
         <Row>
           <Button variant="secondary" onClick={() => setDialog(true)}>Open dialog</Button>
           <Button variant="secondary" onClick={() => setDrawer(true)}>Open drawer</Button>
-          <Button variant="secondary" onClick={() => push("Follow-up audit requested for 12 outlets.")}>Show toast</Button>
+          <Button variant="secondary" onClick={() => pushToast("Follow-up audit requested for 12 outlets.")}>Show toast</Button>
         </Row>
       </Section>
 
@@ -228,7 +227,7 @@ export default function KitView() {
       <Drawer open={drawer} onClose={() => setDrawer(false)} eyebrow="POS-0148 · Basra" title="Al Noor Market" badge={<BandChip band="critical" size="sm" />}>
         <p className="text-sm text-text">Drawer body: outlet detail, shelf evidence and history.</p>
       </Drawer>
-      <Toasts toasts={toasts} onDismiss={dismiss} />
+      <VmToaster />
     </main>
   );
 }

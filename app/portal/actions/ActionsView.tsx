@@ -25,7 +25,7 @@ import { useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
 import PosDrawer from "@/components/market/PosDrawer";
 import FollowUpResult from "@/components/market/FollowUpResult";
-import { Card, EmptyState, InfoTip, StatCard, Toasts, useToasts } from "@/components/market/ui";
+import { Card, EmptyState, InfoTip, StatCard, pushToast } from "@/components/market/ui";
 import { useFollowUps } from "@/components/market/useFollowUps";
 import { useFollowUpMonths } from "@/components/market/useFollowUpMonths";
 import { useTargets } from "@/components/market/useTargets";
@@ -59,7 +59,6 @@ export default function ActionsView() {
 function FollowUpCenter({ view }: { view: MarketView }) {
   const queue = useFollowUps();
   const targets = useTargets();
-  const { toasts, push, dismiss } = useToasts();
 
   const [kpiFilter, setKpiFilter] = useState<IssueKpi | "">("");
   const [cycleFilter, setCycleFilter] = useState("");
@@ -210,7 +209,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
                     onOpenPos={(posId) => setOpenPos({ posId, requestId: row.request.id })}
                     onCancel={(reason) => {
                       queue.cancel(row.request.id, reason);
-                      push(`Request cancelled — ${reason.toLowerCase()}.`, "info");
+                      pushToast(`Request cancelled — ${reason.toLowerCase()}.`, "info");
                     }}
                     onShare={() => {
                       const subject = `Vemi follow-up: ${KPI_LABEL[row.kpi]} — ${clientBrand.name}`;
@@ -224,7 +223,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
                         `Governorates: ${row.governorates.map((g) => `${g.name} (${g.scope.affectedPos})`).join(", ")}`,
                       ].join("\n");
                       window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-                      push("Opening your mail client — nothing is sent from the portal.", "info");
+                      pushToast("Opening your mail client — nothing is sent from the portal.", "info");
                     }}
                   />
                 ))}
@@ -250,7 +249,6 @@ function FollowUpCenter({ view }: { view: MarketView }) {
             : undefined
         }
       />
-      <Toasts toasts={toasts} onDismiss={dismiss} />
     </div>
   );
 }

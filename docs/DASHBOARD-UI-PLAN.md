@@ -1,6 +1,6 @@
 # Executive Dashboard — UI enhancement plan
 
-Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0–2 built, and D9 resolved (§9); Phases 3–4 not started.**
+Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0–3 built, and D9 resolved (§9); Phase 4 (motion) not started.**
 
 Scope: the client portal's Executive Dashboard (`/portal`, `app/portal/ExecutiveView.tsx`)
 and the shared pieces it renders (`components/market/*`, `components/vemi/*`). Fixes to
@@ -290,3 +290,44 @@ Still open after Phase 2:
   every card in the common case. Not done.
 - An insight headline that runs to three lines still sets that card's figure lower than its
   neighbours.
+
+### Phase 3 — primitives on base-ui, plus Sonner
+
+Two dependencies, pinned: `@base-ui/react` 1.9.0 and `sonner` 2.0.8. Same `vm-*` look; every
+control below had a keyboard pass in the browser (open, move, pick, Escape, focus return).
+
+- **Popover (InfoTip).** `InfoPopover` is a base-ui Popover. base-ui keeps the panel inside the
+  viewport, so the Phase 2 shift code and the old "which side has room" code are gone. A panel
+  without a title takes the button's label as its name.
+- **Tooltip (StatusChip) → a Popover that opens on hover, not a Tooltip.** base-ui disables
+  tooltips on touch, and its guidance is a hover-opening Popover for explanations. The chip's
+  reasoning is something a phone user needs, so the chip is now a button (`vm-chipbtn`): hover
+  opens it after 250 ms; a click, tap, Enter or Space opens it too. A click on the chip no
+  longer reaches the row or tile it sits in. The delay group went with the Tooltip.
+- **Menu (notifications) → a Popover, not a Menu.** The rows are things to read, not actions; a
+  menu would promise each one does something. Escape and an outside click now close it, and
+  focus returns to the bell (the original bug).
+- **Select (filter Dropdown).** A base-ui Select, single or multiple. Arrow keys, typing to
+  jump, Enter or Space to pick, Escape to close; the list stays open while picking several.
+  The callers' toggle API is unchanged.
+  - `BlockMenu` (custom reports) holds Dropdowns, so it moved to a Popover too. The hand-built
+    one closed itself whenever one of its Dropdown options was picked; now picking keeps it
+    open, and Escape closes one layer at a time.
+- **Dialog / Drawer.** Both on base-ui Dialog; `useOverlay` is deleted. Focus lands on the panel
+  (not the close button), stays in, and returns to the opener. A click on the empty area beside
+  a centred dialog still closes it, as before.
+- **Sonner.** `pushToast(text, kind)` in `components/vemi/Toast.tsx` renders the brand
+  `vm-toast` through `toast.custom`. One `<VmToaster />` in the portal layout replaces
+  `ToastHost` and the six per-page `useToasts` hosts. `lib/market/toastBus.ts` re-exports
+  `pushToast`, so its call sites did not change. Hover pauses the timer; swipe dismisses.
+- **`Surface` (new, `components/vemi/Surface.tsx`).** base-ui portals popups to `<body>`, outside
+  `[data-surface="portal"]`, where the status colours would resolve to the website's. The
+  portal layout's scope element is now a `Surface`, which is also the container every kit
+  popup mounts into.
+
+Still open after Phase 3:
+
+- Toasts pushed just before a full page load are lost (e.g. "Deleted …" on custom reports,
+  which navigates with `location.href`). Same as before; a client-side navigation would keep it.
+- The kit's `data-surface="portal"` specimen on `/kit` has no popups, so it stays a plain div.
+

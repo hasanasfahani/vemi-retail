@@ -6,10 +6,18 @@
    selected" — because that is what a reader needs when they open a
    filtered link somebody sent them. The detail belongs behind a click:
    six filters rendered open would be a permanent block of furniture
-   above every page. */
+   above every page.
 
+   A base-ui Select: arrow keys move through the options, typing jumps
+   to one, Enter or Space picks it, Escape closes, and the list stays
+   inside the viewport. The hand-built version declared a listbox and
+   supported none of that from the keyboard. */
+
+import { Select } from "@base-ui/react/select";
 import Icon from "@/components/vemi/Icon";
-import { useEffect, useRef, useState } from "react";
+import { usePortalContainer } from "@/components/vemi/Surface";
+
+type Option = { value: string; label: string };
 
 export default function Dropdown({
   label,
@@ -23,75 +31,53 @@ export default function Dropdown({
   label: string;
   summary: string;
   active: boolean;
-  options: { value: string; label: string }[];
+  options: Option[];
   selected: string[];
   onToggle: (value: string) => void;
   single?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
+  const container = usePortalContainer();
 
-  useEffect(() => {
-    if (!open) return;
-    const onDown = (e: MouseEvent) => {
-      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [open]);
+  const trigger = (
+    <Select.Trigger
+      aria-label={`${label}: ${summary}`}
+      className={`group flex h-11 max-w-[260px] items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-colors ${
+        active
+          ? "border-primary-tint bg-primary-tint font-semibold text-primary-text"
+          : "border-line-strong bg-surface text-text hover:bg-bg"
+      }`}
+    >
+      {/* The default summaries name themselves ("All governorates"); the
+          label joins once a specific value is chosen ("GOVERNORATE Basra"). */}
+      {active && (
+        <span className="shrink-0 font-mono text-xs font-medium uppercase tracking-[0.08em] text-primary-text">{label}</span>
+      )}
+      <span className="min-w-0 truncate">{summary}</span>
+      <span className="shrink-0 text-text-muted group-data-[popup-open]:rotate-180">
+        <Icon name="chevron-down" size={16} />
+      </span>
+    </Select.Trigger>
+  );
 
-  return (
-    <div className="relative min-w-0" ref={box}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-haspopup="listbox"
-        aria-label={`${label}: ${summary}`}
-        className={`flex h-11 max-w-[260px] items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-colors ${
-          active
-            ? "border-primary-tint bg-primary-tint font-semibold text-primary-text"
-            : "border-line-strong bg-surface text-text hover:bg-bg"
-        }`}
+  const list = (
+    <Select.Portal container={container}>
+      <Select.Positioner
+        className="vm-positioner"
+        alignItemWithTrigger={false}
+        side="bottom"
+        align="start"
+        sideOffset={4}
+        collisionPadding={8}
       >
-        {/* The default summaries name themselves ("All governorates"); the
-            label joins once a specific value is chosen ("GOVERNORATE Basra"). */}
-        {active && (
-          <span className="shrink-0 font-mono text-xs font-medium uppercase tracking-[0.08em] text-primary-text">{label}</span>
-        )}
-        <span className="min-w-0 truncate">{summary}</span>
-        <span className="shrink-0 text-text-muted" style={{ transform: open ? "rotate(180deg)" : "none" }}>
-          <Icon name="chevron-down" size={16} />
-        </span>
-      </button>
-
-      {open && (
-        <div
-          role="listbox"
-          aria-multiselectable={!single}
-          className="absolute left-0 z-40 mt-1 max-h-[320px] w-[248px] overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-[var(--vm-shadow-overlay)]"
-        >
+        <Select.Popup className="max-h-[min(320px,var(--available-height))] w-[248px] overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-[var(--vm-shadow-overlay)] outline-none">
           {options.map((option) => {
             const on = selected.includes(option.value);
             return (
-              <button
+              <Select.Item
                 key={option.value}
-                type="button"
-                role="option"
-                aria-selected={on}
-                onClick={() => {
-                  onToggle(option.value);
-                  if (single) setOpen(false);
-                }}
-                className={`flex min-h-9 w-full items-center gap-2 rounded-sm px-2 text-left text-sm transition-colors hover:bg-bg ${
-                  on ? "font-semibold text-text" : "text-text"
+                value={option.value}
+                className={`flex min-h-9 w-full cursor-default items-center gap-2 rounded-sm px-2 text-left text-sm text-text outline-none data-[highlighted]:bg-bg ${
+                  on ? "font-semibold" : ""
                 }`}
               >
                 {!single && (
@@ -108,17 +94,49 @@ export default function Dropdown({
                     )}
                   </span>
                 )}
-                <span className="min-w-0 truncate">{option.label}</span>
+                <Select.ItemText className="min-w-0 truncate">{option.label}</Select.ItemText>
                 {single && on && (
                   <svg viewBox="0 0 12 12" className="ml-auto h-3 w-3 shrink-0 text-primary-text" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M2.5 6.2 5 8.5l4.5-5" />
                   </svg>
                 )}
-              </button>
+              </Select.Item>
             );
           })}
-        </div>
-      )}
-    </div>
+        </Select.Popup>
+      </Select.Positioner>
+    </Select.Portal>
+  );
+
+  if (single) {
+    return (
+      <Select.Root
+        value={selected[0] ?? null}
+        onValueChange={(next) => {
+          if (typeof next === "string" && next !== selected[0]) onToggle(next);
+        }}
+      >
+        {trigger}
+        {list}
+      </Select.Root>
+    );
+  }
+
+  /* The callers own the value as a list of toggles, so the new list is
+     read back as the one value that changed. */
+  return (
+    <Select.Root
+      multiple
+      value={selected}
+      onValueChange={(next) => {
+        const added = next.find((v) => !selected.includes(v));
+        const removed = selected.find((v) => !next.includes(v));
+        const changed = added ?? removed;
+        if (changed !== undefined) onToggle(changed);
+      }}
+    >
+      {trigger}
+      {list}
+    </Select.Root>
   );
 }

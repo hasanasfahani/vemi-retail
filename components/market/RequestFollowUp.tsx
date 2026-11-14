@@ -16,7 +16,7 @@ import { LOCALE } from "@/lib/format";
 import { useMemo, useState } from "react";
 import Drawer from "./ui/Drawer";
 import Badge from "./ui/Badge";
-import { Toasts, useToasts } from "./ui";
+import { pushToast } from "./ui";
 import { useFollowUps } from "./useFollowUps";
 import {
   KPI_LABEL, RECOMMENDATION_RULE, recommendedPos, scopeOf,
@@ -43,7 +43,6 @@ export default function RequestFollowUp({
   const [query, setQuery] = useState("");
   const cycles = useMemo(() => futureCycles(view.month), [view.month]);
   const [cycle, setCycle] = useState(cycles[0] ?? "");
-  const { toasts, push, dismiss } = useToasts();
   const queue = useFollowUps();
 
   const scope = useMemo(() => scopeOf(issues), [issues]);
@@ -99,7 +98,7 @@ export default function RequestFollowUp({
       posIds: selected,
       issueIds: selectedIssues.map((i) => i.id),
     });
-    push(
+    pushToast(
       `${selected.length} POS added to the ${cycleLabel(cycle)} follow-up audit queue.`
     );
     setOpen(false);
@@ -313,8 +312,6 @@ export default function RequestFollowUp({
           </section>
         </div>
       </Drawer>
-
-      <Toasts toasts={toasts} onDismiss={dismiss} />
     </>
   );
 }
