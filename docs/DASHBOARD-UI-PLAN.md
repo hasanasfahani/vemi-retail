@@ -1,6 +1,6 @@
 # Executive Dashboard — UI enhancement plan
 
-Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0–3 built, and D9 resolved (§9); Phase 4 (motion) not started.**
+Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0–4 built, and D9 resolved (§9). The plan is complete; open items are listed at the end of §9.**
 
 Scope: the client portal's Executive Dashboard (`/portal`, `app/portal/ExecutiveView.tsx`)
 and the shared pieces it renders (`components/market/*`, `components/vemi/*`). Fixes to
@@ -330,4 +330,46 @@ Still open after Phase 3:
 - Toasts pushed just before a full page load are lost (e.g. "Deleted …" on custom reports,
   which navigates with `location.href`). Same as before; a client-side navigation would keep it.
 - The kit's `data-surface="portal"` specimen on `/kit` has no popups, so it stays a plain div.
+
+### Phase 4 — motion
+
+Checked frame by frame in the browser (computed opacity, transform and clip-path sampled each
+frame), with the pane in view: a hidden pane throttles frames and gives false readings.
+
+- **Tokens.** `--vm-ease-out` (the existing strong ease-out) and `--vm-ease-drawer` in
+  `brand/tokens.css`. The five inline `cubic-bezier`s now use them.
+- **Press feedback.** `scale(0.97)` on `:active`, 160ms, for `.vm-btn`, `.vm-iconbtn`,
+  `.vm-infobtn`, the status chip, the filter triggers and WatchEye.
+- **Popovers grow from their trigger.** `.vm-pop` and the new `.vm-float` (notifications, block
+  menu, filter list) use base-ui's `--transform-origin`: opacity and `scale(0.97)`, 150ms in,
+  100ms out. Measured: in over ~150ms, out over ~100ms. base-ui marks a keyboard dismissal
+  (Escape) instant, and the CSS honours `data-instant`, so Escape closes without motion.
+- **Status chips.** The delay group from §3, kept in `StatusChip.tsx` (base-ui's Popover has
+  none): the first chip opens after 400ms; while one is open, and for 300ms after, a neighbour
+  opens at once with no animation. Measured: 422ms, then 16ms.
+- **Dialog, drawer, scrim exits.** On `data-starting-style` / `data-ending-style`. The drawer
+  slides in over 260ms on the drawer curve and out in 160ms (measured 163–169ms); the dialog
+  scales from its centre; the scrim fades.
+  - Found while checking: drawers that rendered `null` until opened (InsightDrawer,
+    BlockPicker) mounted already open, so base-ui had no change to animate, and PosDrawer
+    cleared its content on close, so it would have slid out empty. They now stay mounted and
+    read their content through `useLastPresent()` (new, `components/vemi/useLastPresent.ts`),
+    which holds the last selection while the exit plays.
+- **Gauges.** The fill spans the track and is revealed by `clip-path` to `--pct`, gliding over
+  240ms when a filter changes (measured: 60.5% → 74.2% in ~240ms). Nothing moves on first paint.
+  RTL clips from the other side.
+- **Hover gating.** Kit `:hover` rules sit in `@media (hover: hover) and (pointer: fine)`, so a
+  tap on a phone no longer leaves a hover state behind.
+- **Sidebar.** The collapse snaps; it no longer animates `width`.
+- **Reduced motion.** Fades and colour stay; press scale, popover scale, dialog scale and the
+  drawer slide go (the drawer fades instead); gauges jump.
+
+Still open after Phase 4:
+
+- Opening or closing an insight drawer re-renders the whole dashboard, about 200ms in a dev
+  build before the drawer starts to move. It was the same before this phase. Holding the open
+  insight outside `ExecutiveView`'s render (or memoising the sections) would fix it; not
+  measured in a production build.
+- On the yellow (average) band, the clipped fill loses its 1px edge at the moving end. The top,
+  bottom and start edges still carry it.
 

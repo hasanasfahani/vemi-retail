@@ -76,7 +76,7 @@ export default function WatchEye({
          row, but the hit area reaches past it (a 36–40px target) through
          an invisible ::after. Watching is Violet; not watching is the
          Line-strong outline. */
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-sm transition-colors after:absolute after:-inset-2 after:content-[''] disabled:opacity-30 ${box} ${
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 after:absolute after:-inset-2 after:content-[''] disabled:opacity-30 ${box} ${
         watching
           ? "text-primary hover:bg-primary-tint"
           : "text-line-strong hover:bg-bg hover:text-text"

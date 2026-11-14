@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { cx } from "./cx";
 
 /** A value against a target: 2px Ink target tick, and the fill Violet on
@@ -25,7 +26,10 @@ export function Gauge({
       role="img"
       aria-label={label ?? (target !== undefined ? `${value} against a target of ${target}` : `${value} of ${max}`)}
     >
-      <div className="vm-gauge__fill" style={{ width: `${pct(value)}%`, ...(fill ? { background: fill } : null) }} />
+      <div
+        className="vm-gauge__fill"
+        style={{ "--pct": `${pct(value)}%`, ...(fill ? { background: fill } : null) } as CSSProperties}
+      />
       {target !== undefined && <span className="vm-gauge__target" style={{ insetInlineStart: `${pct(target)}%` }} />}
     </div>
   );

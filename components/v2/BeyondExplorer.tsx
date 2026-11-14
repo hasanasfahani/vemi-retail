@@ -18,7 +18,7 @@ export default function BeyondExplorer() {
   return (
     <div>
       <div
-        className={`grid grid-cols-1 gap-6 transition-[grid-template-columns] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:h-[570px] ${desktopColumns[active]}`}
+        className={`grid grid-cols-1 gap-6 transition-[grid-template-columns] duration-500 ease-[var(--vm-ease-out)] motion-reduce:transition-none lg:h-[570px] ${desktopColumns[active]}`}
       >
         {pillars.map((pillar, index) => {
           const on = index === active;
@@ -43,7 +43,7 @@ export default function BeyondExplorer() {
                   alt={pillar.image.alt}
                   fill
                   sizes="(max-width: 1023px) 100vw, 54vw"
-                  className={`transform-gpu object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none ${
+                  className={`transform-gpu object-cover transition-transform duration-500 ease-[var(--vm-ease-out)] will-change-transform motion-reduce:transition-none ${
                     on ? "scale-100" : "scale-[1.01] group-hover:scale-[1.025]"
                   }`}
                   style={{ objectPosition: pillar.image.position }}

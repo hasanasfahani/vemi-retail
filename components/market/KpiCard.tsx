@@ -13,7 +13,7 @@
    The whole card is the link, because a KPI you cannot open is a
    headline rather than a starting point. */
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
 import Delta from "./ui/Delta";
 import InfoTip from "./ui/InfoTip";
@@ -153,7 +153,7 @@ export default function KpiCard({
             : `No reading against a target of ${target}${unit}`
         }
       >
-        <div className="vm-gauge__fill" style={{ width: `${fill}%` }} />
+        <div className="vm-gauge__fill" style={{ "--pct": `${fill}%` } as CSSProperties} />
         <span className="vm-gauge__target" style={{ insetInlineStart: `${mark}%` }} />
       </div>
 

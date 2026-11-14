@@ -339,6 +339,13 @@
   /* Radius */
   --vm-radius-sm: 6px; --vm-radius-md: 10px; --vm-radius-lg: 16px; --vm-radius-xl: 24px; --vm-radius-pill: 999px;
 
+  /* Motion (docs/DASHBOARD-UI-PLAN.md, phase 4). One curve per job, tuned
+     once. ease-out for anything entering, leaving or answering a press;
+     the drawer curve (iOS-like, from Ionic) for the side panel. Durations
+     stay under 300ms; exits run faster than entries. */
+  --vm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --vm-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   /* Controls */
   --vm-control-height: 44px;
   --vm-focus-ring: 0 0 0 2px var(--vm-surface), 0 0 0 4px var(--vm-focus);

@@ -13,7 +13,7 @@
 import { BAND_GAUGE } from "./ui/health";
 import { BandChip } from "@/components/vemi/BandChip";
 import { count, fmt } from "@/lib/format";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export default function CoverageStrip({
   audited,
@@ -75,8 +75,8 @@ export default function CoverageStrip({
         aria-label={`${pct}% of the contracted outlets audited`}
       >
         <div
-          className="h-full rounded-full"
-          style={{ width: `${Math.max(0, Math.min(100, pct))}%`, background: color }}
+          className="vm-gauge__fill"
+          style={{ "--pct": `${Math.max(0, Math.min(100, pct))}%`, background: color } as CSSProperties}
         />
         {/* Quarter marks, kept from the ring — they are what turn a bar
             into a plan rather than a decoration. */}

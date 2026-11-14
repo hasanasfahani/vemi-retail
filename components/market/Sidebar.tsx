@@ -90,7 +90,7 @@ export default function Sidebar() {
 
   return (
     <nav
-      className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface transition-[width] duration-200 lg:flex ${
+      className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface lg:flex ${
         collapsed ? "w-[72px]" : "w-[256px]"
       }`}
       aria-label="Sections"

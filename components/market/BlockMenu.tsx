@@ -97,7 +97,7 @@ export default function BlockMenu({
 
       <Popover.Portal container={container}>
         <Popover.Positioner className="vm-positioner" side="bottom" align="end" sideOffset={4} collisionPadding={8}>
-        <Popover.Popup className="w-[248px] rounded-md border border-line bg-surface p-1 text-left shadow-[var(--vm-shadow-overlay)] outline-none">
+        <Popover.Popup className="vm-float w-[248px] rounded-md border border-line bg-surface p-1 text-left shadow-[var(--vm-shadow-overlay)] outline-none">
           {pane === "menu" && (
             <>
               <button type="button" className={item} onClick={() => setPane("scope")}>

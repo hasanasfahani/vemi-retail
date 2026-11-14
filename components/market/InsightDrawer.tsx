@@ -16,6 +16,7 @@
 
 import { LOCALE } from "@/lib/format";
 import { useMemo } from "react";
+import { useLastPresent } from "@/components/vemi/useLastPresent";
 import Drawer from "./ui/Drawer";
 import DataTable, { type Column } from "./ui/DataTable";
 import Badge from "./ui/Badge";
@@ -60,9 +61,9 @@ type OutletRow = {
 };
 
 export default function InsightDrawer({
-  insight,
+  insight: selected,
   view,
-  childrenFindings,
+  childrenFindings: selectedChildren,
   onClose,
   onOpenPos,
 }: {
@@ -75,6 +76,16 @@ export default function InsightDrawer({
   onClose: () => void;
   onOpenPos: (posId: string) => void;
 }) {
+  /* The finding (and what it absorbed) stays on the panel while it
+     slides out: the caller clears its selection the moment it asks to
+     close. Keyed by id, so a finding rebuilt each render is the same one. */
+  const held = useLastPresent(
+    selected ? { insight: selected, childrenFindings: selectedChildren } : null,
+    (h) => h.insight.id
+  );
+  const insight = held?.insight ?? null;
+  const childrenFindings = held?.childrenFindings ?? [];
+
   /* The issue records behind this finding, narrowed to the outlets it
      actually names. RequestFollowUp works in issues rather than in
      outlets, because a request is raised against what was WRONG, not
@@ -103,7 +114,15 @@ export default function InsightDrawer({
       }));
   }, [insight, view]);
 
-  if (!insight) return null;
+  /* Nothing opened yet: still render the (closed) drawer, so the first
+     open is a false → true change base-ui can animate. */
+  if (!insight) {
+    return (
+      <Drawer open={false} onClose={onClose} title="">
+        {null}
+      </Drawer>
+    );
+  }
 
   const columns: Column<OutletRow>[] = [
     {
@@ -141,7 +160,7 @@ export default function InsightDrawer({
 
   return (
     <Drawer
-      open
+      open={selected !== null}
       onClose={onClose}
       width={720}
       title={insight.headline}

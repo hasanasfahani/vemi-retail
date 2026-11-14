@@ -78,11 +78,11 @@ export default function BlockPicker({
     step(document.activeElement as HTMLElement, e.key === "ArrowDown" ? 1 : -1);
   };
 
-  if (!open) return null;
-
+  /* Always rendered, so base-ui sees open go false → true and plays the
+     drawer's entry (a drawer mounted already open just appears). */
   return (
     <Drawer
-      open
+      open={open}
       onClose={onClose}
       width={420}
       title="Add a block"

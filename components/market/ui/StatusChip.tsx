@@ -15,14 +15,55 @@
 
    It is a base-ui Popover that opens on hover, not a Tooltip. base-ui
    disables tooltips on touch, and this panel carries the reasoning
-   behind a verdict, which a phone user needs as much as anyone. */
+   behind a verdict, which a phone user needs as much as anyone.
+
+   The chips share a delay group (below): the first waits before it
+   opens, so a pointer crossing a row of cards does not set off a run
+   of panels; once one is open, its neighbours open at once. */
 
 import { Popover } from "@base-ui/react/popover";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { BAND_COLOR, BAND_EDGE, BAND_LABEL, type Band } from "./health";
 import { BandChip } from "@/components/vemi/BandChip";
 import type { BandDetail } from "@/lib/market/bandDetail";
 import { usePortalContainer } from "@/components/vemi/Surface";
+
+/* ---------- the delay group ----------
+   base-ui's Tooltip has a delay group; its Popover does not, so the
+   chips keep one here. "Warm" while any chip's panel is open and for a
+   moment after the last one closes. A warm group opens on hover with no
+   delay and no animation, so moving along a row of chips feels like
+   one panel following the pointer. */
+const OPEN_DELAY = 400;
+const GROUP_GRACE = 300;
+let openChips = 0;
+let warm = false;
+let cooling: number | undefined;
+const listeners = new Set<() => void>();
+
+function setWarm(next: boolean) {
+  if (warm === next) return;
+  warm = next;
+  for (const listener of listeners) listener();
+}
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+const getWarm = () => warm;
+const getServerWarm = () => false;
+
+function chipOpened() {
+  openChips += 1;
+  window.clearTimeout(cooling);
+  setWarm(true);
+}
+function chipClosed() {
+  openChips = Math.max(0, openChips - 1);
+  if (openChips === 0) cooling = window.setTimeout(() => setWarm(false), GROUP_GRACE);
+}
 
 export default function StatusChip({
   band,
@@ -43,6 +84,17 @@ export default function StatusChip({
   children?: ReactNode;
 }) {
   const container = usePortalContainer();
+  const groupWarm = useSyncExternalStore(subscribe, getWarm, getServerWarm);
+  /* Decided as this panel opens: a panel that opens into a warm group
+     appears at once; the first one of a run fades in. */
+  const [instant, setInstant] = useState(false);
+  const isOpen = useRef(false);
+  useEffect(
+    () => () => {
+      if (isOpen.current) chipClosed();
+    },
+    []
+  );
 
   const chip = (
     <BandChip band={band} label={label} size={size} className={detail ? "cursor-help" : undefined}>
@@ -53,10 +105,21 @@ export default function StatusChip({
   if (!detail) return chip;
 
   return (
-    <Popover.Root>
+    <Popover.Root
+      onOpenChange={(open) => {
+        if (open === isOpen.current) return;
+        isOpen.current = open;
+        if (open) {
+          setInstant(warm);
+          chipOpened();
+        } else {
+          chipClosed();
+        }
+      }}
+    >
       <Popover.Trigger
         openOnHover
-        delay={250}
+        delay={groupWarm ? 0 : OPEN_DELAY}
         closeDelay={100}
         className="vm-chipbtn"
         /* Chips sit in clickable rows and cards; a click on the chip
@@ -67,7 +130,7 @@ export default function StatusChip({
       </Popover.Trigger>
       <Popover.Portal container={container}>
         <Popover.Positioner className="vm-positioner" side="bottom" align="start" sideOffset={8} collisionPadding={8}>
-          <Popover.Popup className="vm-pop vm-pop--narrow">
+          <Popover.Popup className={instant ? "vm-pop vm-pop--narrow vm-pop--instant" : "vm-pop vm-pop--narrow"}>
             <Popover.Title className="vm-pop__label">{title ?? `Why ${BAND_LABEL[band].toLowerCase()}`}</Popover.Title>
             <p className="text-sm text-text">{detail.lead}</p>
 

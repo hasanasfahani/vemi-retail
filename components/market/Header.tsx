@@ -246,7 +246,7 @@ function Notifications() {
       </span>
       <Popover.Portal container={container}>
         <Popover.Positioner className="vm-positioner" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
-          <Popover.Popup className="w-[340px] max-w-[calc(100vw-16px)] rounded-md border border-line bg-surface p-2 shadow-[var(--vm-shadow-overlay)] outline-none">
+          <Popover.Popup className="vm-float w-[340px] max-w-[calc(100vw-16px)] rounded-md border border-line bg-surface p-2 shadow-[var(--vm-shadow-overlay)] outline-none">
             <Popover.Title className="vm-label px-2 py-2">Notifications</Popover.Title>
             <ul>
               {items.map((n) => (

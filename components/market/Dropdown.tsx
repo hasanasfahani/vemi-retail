@@ -41,7 +41,7 @@ export default function Dropdown({
   const trigger = (
     <Select.Trigger
       aria-label={`${label}: ${summary}`}
-      className={`group flex h-11 max-w-[260px] items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-colors ${
+      className={`group flex h-11 max-w-[260px] items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 ${
         active
           ? "border-primary-tint bg-primary-tint font-semibold text-primary-text"
           : "border-line-strong bg-surface text-text hover:bg-bg"
@@ -69,7 +69,7 @@ export default function Dropdown({
         sideOffset={4}
         collisionPadding={8}
       >
-        <Select.Popup className="max-h-[min(320px,var(--available-height))] w-[248px] overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-[var(--vm-shadow-overlay)] outline-none">
+        <Select.Popup className="vm-float max-h-[min(320px,var(--available-height))] w-[248px] overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-[var(--vm-shadow-overlay)] outline-none">
           {options.map((option) => {
             const on = selected.includes(option.value);
             return (

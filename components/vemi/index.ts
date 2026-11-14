@@ -17,6 +17,7 @@ export { Dialog } from "./Dialog";
 export { Drawer } from "./Drawer";
 export { VmToaster, pushToast, type ToastKind } from "./Toast";
 export { Surface, usePortalContainer } from "./Surface";
+export { useLastPresent } from "./useLastPresent";
 export { InfoPopover } from "./Popover";
 export { EmptyState } from "./EmptyState";
 export { Skeleton } from "./Skeleton";

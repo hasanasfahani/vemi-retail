@@ -14,6 +14,7 @@
 
 import { LOCALE } from "@/lib/format";
 import { useState } from "react";
+import { useLastPresent } from "@/components/vemi/useLastPresent";
 import Link from "next/link";
 import Drawer from "./ui/Drawer";
 import Badge from "./ui/Badge";
@@ -67,13 +68,16 @@ export default function PosDrawer({
   const [zoom, setZoom] = useState(false);
   const [overlays, setOverlays] = useState(true);
 
-  const all = rows ?? (posId ? posRows(view) : []);
-  const row = posId ? all.find((r) => r.pos.id === posId) ?? null : null;
+  /* The outlet stays on the panel while it slides out; the caller clears
+     posId the moment it asks to close. */
+  const shownId = useLastPresent(posId);
+  const all = rows ?? (shownId ? posRows(view) : []);
+  const row = shownId ? all.find((r) => r.pos.id === shownId) ?? null : null;
 
   return (
     <>
       <Drawer
-        open={Boolean(row)}
+        open={posId !== null && row !== null}
         onClose={onClose}
         width={620}
         title={row?.pos.name ?? ""}
