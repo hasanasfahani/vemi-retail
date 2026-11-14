@@ -366,10 +366,14 @@ frame), with the pane in view: a hidden pane throttles frames and gives false re
 
 Still open after Phase 4:
 
-- Opening or closing an insight drawer re-renders the whole dashboard, about 200ms in a dev
-  build before the drawer starts to move. It was the same before this phase. Holding the open
-  insight outside `ExecutiveView`'s render (or memoising the sections) would fix it; not
-  measured in a production build.
+- ~~Opening or closing an insight drawer took about 200ms in a dev build before the drawer
+  moved.~~ Fixed after Phase 4: `useDecisions(view, rows = [])` made a new array each render,
+  so its `useMemo` never hit and the whole insight engine re-ran on every render of the
+  Dashboard, Insights and Competition pages. A shared empty list fixes it. Measured with React
+  Profilers in the dev build: the dashboard's own render went from 50–124ms to 0.3ms; open,
+  close and the map's measure switch went from ~210–225ms to 52–67ms. What remains is the
+  sections re-rendering (KPI tiles the largest, ~12–18ms in dev); not measured in a production
+  build.
 - On the yellow (average) band, the clipped fill loses its 1px edge at the moving end. The top,
   bottom and start edges still carry it.
 
