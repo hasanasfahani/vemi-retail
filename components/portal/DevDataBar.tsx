@@ -40,7 +40,7 @@ export default function DevDataBar() {
           type="button"
           aria-pressed={mode === dataMode}
           onClick={() => pick(mode)}
-          className={`rounded-full px-3 py-1.5 ${
+          className={`whitespace-nowrap rounded-full px-2.5 py-1.5 ${
             mode === dataMode ? "border border-line bg-surface text-text" : "border border-transparent text-text-muted hover:text-text"
           }`}
         >

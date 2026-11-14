@@ -12,9 +12,8 @@
    score over two hundred, and a reader deciding where to send someone
    needs to know which one they are looking at. */
 
-import { LOCALE } from "@/lib/format";
+import { fmt } from "@/lib/format";
 import { Gauge } from "@/components/vemi/Gauge";
-import { vsPrior } from "@/lib/market/asOf";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { BAND_WORD } from "@/lib/market/brandHealth";
@@ -22,12 +21,16 @@ import type { GovernorateHealth } from "@/lib/market/governorateHealth";
 import StatusChip from "./ui/StatusChip";
 import { componentDetail } from "@/lib/market/bandDetail";
 import Delta from "./ui/Delta";
+import MainGap from "./MainGap";
 
 export default function GovernorateHealthCard({
   health,
   watch,
+  deltaLabel,
 }: {
   health: GovernorateHealth;
+  /* "vs Aug 2026", or null when there is no earlier cycle. */
+  deltaLabel: string | null;
   size?: number;
   watch?: ReactNode;
 }) {
@@ -51,7 +54,7 @@ export default function GovernorateHealthCard({
         </h3>
         <span className="flex shrink-0 items-center gap-1">
           <span className="mono text-xs text-text-muted">
-            {health.outlets.toLocaleString(LOCALE)} audited
+            {fmt(health.outlets)} audited
           </span>
           {watch}
         </span>
@@ -72,17 +75,18 @@ export default function GovernorateHealthCard({
           title={`${health.name}: what makes the score`}
           detail={componentDetail(health.score, health.components)}
         />
-        {health.delta === null ? (
+        {deltaLabel === null ? (
+          <span className="font-mono text-xs text-text-muted">no earlier cycle</span>
+        ) : health.delta === null ? (
           <span className="font-mono text-xs text-text-muted">loading last cycle…</span>
         ) : (
-          <Delta value={health.delta} unit="" floor={1} better="up" label={vsPrior()} />
+          <Delta value={health.delta} unit="" floor={1} better="up" label={deltaLabel} />
         )}
       </div>
 
-      <p className="mt-4 border-t border-line pt-3 text-sm text-text-muted">
-        <span className="font-semibold text-text">{health.weakest.label}</span>{" "}
-        {health.weakest.display} · main gap
-      </p>
+      <div className="mt-4 border-t border-line pt-3">
+        <MainGap part={health.weakest} />
+      </div>
 
       <p className="mono mt-1.5 flex items-center justify-between gap-2 text-xs text-text-muted">
         <span>{covered}% of the city covered</span>

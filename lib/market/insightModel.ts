@@ -322,7 +322,7 @@ export function scopeWeight(insight: Insight, view: MarketView): number {
    of the panel: below roughly that share, a rate computed over the
    affected set moves by more than the thresholds that judge it.
 ------------------------------------------------------------------ */
-const LIMITED_OUTLETS = 5;
+export const LIMITED_OUTLETS = 5;
 
 export function qualityOf(insight: Insight, view: MarketView): EvidenceQuality {
   /* `view.outlets` is already the audited set — applyFilters keeps

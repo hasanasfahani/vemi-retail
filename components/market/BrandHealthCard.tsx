@@ -11,21 +11,25 @@
    as in tint. */
 
 import { Gauge } from "@/components/vemi/Gauge";
-import { vsPrior } from "@/lib/market/asOf";
 import type { ReactNode } from "react";
 import { BAND_WORD, type BrandHealth } from "@/lib/market/brandHealth";
 import StatusChip from "./ui/StatusChip";
 import { componentDetail } from "@/lib/market/bandDetail";
 import { brandSwatch } from "./charts/theme";
 import Delta from "./ui/Delta";
+import MainGap from "./MainGap";
 
 export default function BrandHealthCard({
   health,
   focused,
   onSelect,
   watch,
+  deltaLabel,
 }: {
   health: BrandHealth;
+  /* The named comparison window ("vs Aug 2026"), or null when the
+     month on screen has no earlier cycle to compare with. */
+  deltaLabel: string | null;
   /* The brand the global filter has narrowed to, if any. */
   focused?: boolean;
   size?: number;
@@ -41,15 +45,20 @@ export default function BrandHealthCard({
       <div className="flex items-start justify-between gap-2">
         {/* The brand's role sits under its name rather than beside it:
             sharing the row, it truncated "Pepsi" to "Pe…" at 1280. Every
-            card carries one, so the scores line up across the row. */}
+            card carries one, so the scores line up across the row. The
+            name wraps to two lines rather than truncating (plan D5): it
+            is what identifies the card, and "Pepsi Black Z…" did not. */}
         <span className="min-w-0">
-          <span className="flex min-w-0 items-center gap-2">
+          <span className="flex min-w-0 items-start gap-2">
             <span
-              className="h-2.5 w-2.5 shrink-0 rounded-[3px]"
+              className="mt-[9px] h-2.5 w-2.5 shrink-0 rounded-[3px]"
               style={brandSwatch(health.brandId)}
               aria-hidden
             />
-            <span className="truncate text-lg font-semibold text-text">
+            <span
+              title={health.name}
+              className="line-clamp-2 text-lg font-semibold leading-7 text-text [overflow-wrap:anywhere]"
+            >
               {health.name}
             </span>
           </span>
@@ -74,10 +83,12 @@ export default function BrandHealthCard({
           title={`${health.name}: what makes the score`}
           detail={componentDetail(health.score, health.components)}
         />
-        {health.delta === null ? (
+        {deltaLabel === null ? (
+          <span className="font-mono text-xs text-text-muted">no earlier cycle</span>
+        ) : health.delta === null ? (
           <span className="font-mono text-xs text-text-muted">loading last cycle…</span>
         ) : (
-          <Delta value={health.delta} unit="" floor={1} better="up" label={vsPrior()} />
+          <Delta value={health.delta} unit="" floor={1} better="up" label={deltaLabel} />
         )}
       </div>
 
@@ -91,10 +102,9 @@ export default function BrandHealthCard({
         <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
           <div className="h-full rounded-full" style={{ ...brandSwatch(health.brandId), width: `${Math.min(100, health.share)}%` }} />
         </div>
-        <p className="mt-3 text-sm text-text-muted">
-          <span className="font-semibold text-text">{health.weakest.label}</span>{" "}
-          {health.weakest.display} · main gap
-        </p>
+        <div className="mt-3">
+          <MainGap part={health.weakest} showFigure={health.weakest.id !== "shelfShare"} />
+        </div>
       </div>
     </>
   );

@@ -24,6 +24,9 @@ export function InfoPopover({
 }) {
   const [open, setOpen] = useState(false);
   const [side, setSide] = useState<"start" | "end">(align);
+  /* When neither side has room (a button mid-line on a phone), the panel
+     is shifted along the line so it stays inside the content area. */
+  const [shift, setShift] = useState<number | null>(null);
   const box = useRef<HTMLSpanElement>(null);
   const id = useId();
 
@@ -33,9 +36,17 @@ export function InfoPopover({
     const main = box.current.closest("main")?.getBoundingClientRect();
     const left = (main?.left ?? 0) + 8;
     const right = (main?.right ?? window.innerWidth) - 8;
-    const roomEnd = r.right - WIDTH >= left;
-    const roomStart = r.left + WIDTH <= right;
-    setSide(align === "end" ? (roomEnd ? "end" : roomStart ? "start" : "end") : roomStart ? "start" : roomEnd ? "end" : "start");
+    /* The rendered width: the CSS caps it at 80vw on a narrow screen. */
+    const width = Math.min(WIDTH, window.innerWidth * 0.8);
+    const roomEnd = r.right - width >= left;
+    const roomStart = r.left + width <= right;
+    if (!roomEnd && !roomStart) {
+      setSide("start");
+      setShift(Math.max(left, Math.min(r.left, right - width)) - r.left);
+      return;
+    }
+    setShift(null);
+    setSide(align === "end" ? (roomEnd ? "end" : "start") : roomStart ? "start" : "end");
   }, [open, align]);
 
   useEffect(() => {
@@ -68,7 +79,12 @@ export function InfoPopover({
         <Icon name="info" size={16} />
       </button>
       {open && (
-        <span id={id} role="note" className={cx("vm-pop", side === "end" ? "vm-pop--end" : "vm-pop--start")}>
+        <span
+          id={id}
+          role="note"
+          className={cx("vm-pop", side === "end" ? "vm-pop--end" : "vm-pop--start")}
+          style={shift === null ? undefined : { insetInlineStart: shift }}
+        >
           {title && <span className="vm-pop__label">{title}</span>}
           {children}
         </span>

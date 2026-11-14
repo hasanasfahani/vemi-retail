@@ -1,6 +1,6 @@
 # Executive Dashboard — UI enhancement plan
 
-Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0 and 1 built, and D9 resolved (§9); Phases 2–4 not started.**
+Status: **D1–D8 approved as recommended (14 Nov 2026). Phases 0–2 built, and D9 resolved (§9); Phases 3–4 not started.**
 
 Scope: the client portal's Executive Dashboard (`/portal`, `app/portal/ExecutiveView.tsx`)
 and the shared pieces it renders (`components/market/*`, `components/vemi/*`). Fixes to
@@ -254,3 +254,39 @@ Still open after Phase 1:
 - In the `empty` and `one` fixtures, a Basra competition insight still appears. It reads the
   shipped trends, not the reshaped month. Check whether the rule should require outlets in
   scope.
+
+### Phase 2 — layout polish
+
+- **B4 (D5).** Brand names wrap to two lines (`line-clamp-2`, full name on hover) instead of
+  truncating to one.
+- **B5.** The insight impact figure sits on its own line at 28px. The unit goes beneath it at
+  14px. The worst fixture now carries three times the facings, so impacts reach seven digits
+  ("1,643,580 contested facing-days"). Shares and rates are unchanged.
+- **B6.** The insight label ("High · Respond to competition") is one line: the outlet count
+  moved to the badge row and the letter-spacing is 0.06em. It fits at 1280, the narrowest
+  three-column width.
+- **B9 (D4).** KPI tiles carry "Limited sample" below `LIMITED_OUTLETS` (5), the insight rules'
+  own floor.
+- **B10.** On touch devices the map no longer captures one-finger drags, so the page scrolls
+  past it. Panning there is by the zoom controls only; the gesture overlay stays deferred.
+- **Coverage strip.** The ⓘ sits in the strip's header row, and the bar runs to the card edge.
+- **Section heads.** A new `info` slot keeps the ⓘ after the title's last word at every width.
+  Actions stay at the end when they wrap.
+  - Found while checking: a mid-line ⓘ on a phone opened its panel off-screen. `InfoPopover`
+    now shifts the panel inside the content area when neither side has room.
+- **D2.** Three insight cards, one row.
+- **Main gap.** One label/value row (`MainGap`) on the brand and governorate cards. The brand
+  card drops the figure when the main gap is shelf share, which the row above already shows.
+- **Whole insight card opens the analysis.** The overlay is hidden from keyboard and screen
+  readers, so "Open analysis" stays the one control they reach.
+- **In passing.** The brand and governorate cards named their window "vs Aug 2026" whatever the
+  month filter said. They now take the dashboard's window, and say "no earlier cycle" for April.
+
+Still open after Phase 2:
+
+- In the worst case, a brand name that needs both lines ("Mountain Dew Code Red Zero Sugar"
+  at 1280) is still cut on the second line. That card's score row then sits one line below
+  its neighbours. Holding two lines open on every card would fix it, but it costs 28px on
+  every card in the common case. Not done.
+- An insight headline that runs to three lines still sets that card's figure lower than its
+  neighbours.

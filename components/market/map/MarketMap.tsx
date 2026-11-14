@@ -90,6 +90,11 @@ export default function MarketMap({
         center: view.center,
         zoom: view.zoom,
         scrollWheelZoom: false,
+        /* On a touch screen a one-finger drag would pan the map and the
+           page could not be scrolled past it. Panning there is left to
+           the zoom controls; a two-finger gesture overlay is deferred
+           (plan §7). */
+        dragging: !L.Browser.mobile,
         attributionControl: true,
       });
       /* A basemap with no place names (plan D7). The standard OSM tiles

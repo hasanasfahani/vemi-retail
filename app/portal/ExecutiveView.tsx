@@ -40,7 +40,7 @@ import { ChartCard } from "@/components/vemi/ChartCard";
 import { asOf, vsPrior, monthShort, priorMonthId } from "@/lib/market/asOf";
 import { RankedBars } from "@/components/market/charts";
 import { scoreBand, rateBand, type Band } from "@/components/market/ui/health";
-import { topCards, type DecisionInsight } from "@/lib/market/insightModel";
+import { LIMITED_OUTLETS, topCards, type DecisionInsight } from "@/lib/market/insightModel";
 import InsightDrawer from "@/components/market/InsightDrawer";
 import WatchEye from "@/components/market/WatchEye";
 import { KPI_NAME } from "@/lib/market/kpiLabels";
@@ -429,6 +429,9 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
           ? `, in ${worstGovName}`
           : `, all in ${worstGovName}`;
   const basis = `${asOf(view.month)} · ${count(view.posCount, "outlet")}`;
+  /* Below the insight rules' own floor for "limited", a tile still
+     states its figure but says the sample is thin (plan D4). */
+  const limited = view.posCount < LIMITED_OUTLETS;
   const deltaLabel = vsPrior(view.month);
 
   const mapMetricDef = metricOf(mapMetric);
@@ -529,17 +532,17 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
           </div>
         )}
       {/* ---------- coverage, demoted to a strip ---------- */}
-      <div className="relative">
-        <CoverageStrip {...coverage} />
-        <span className="absolute right-4 top-4">
+      <CoverageStrip
+        {...coverage}
+        info={
           <InfoTip label="How coverage is measured">
             Outlets audited against the outlets the current filter selects — not against the
             national contract — so a filtered view answers the question it appears to ask.{" "}
             <strong>On track</strong> is arithmetic, not a mood: the rate achieved so far against
             the rate the remaining days require.
           </InfoTip>
-        </span>
-      </div>
+        }
+      />
       </div>
 
       {/* ---------- 1 · market health ---------- */}
@@ -547,8 +550,8 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         <SectionHead
           title="Market health"
           lead="Which execution dimension is weak, across everything audited."
-          actions={
-            <InfoTip label="How these figures are measured">
+          info={
+            <InfoTip label="How these figures are measured" align="left">
               Each tile is a rate over what was actually observed this cycle across{" "}
               {count(view.posCount, "audited outlet")}, with the target drawn on the track
               and through the trend. {EXPLAIN.movement}
@@ -558,14 +561,14 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         {/* Hero row: the three measures the business is judged on, at the
             brand's 56px. The rest sit in a compact row beneath. */}
         <div className="grid gap-6 lg:grid-cols-3">
-          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.availability} label={KPI_NAME.availability} value={readings.availability} target={targets.availability} trend={series.availability} spread={spread.availability} watch={{ kpi: "availability", month: view.month }} delta={movement.availability} deltaFloor={1.73} href="/portal/performance?tab=availability" />
-          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.shelfShare} label={KPI_NAME.shelfShare} value={readings.shelfShare} target={targets.shelfShare} trend={series.shelfShare} spread={spread.shelfShare} watch={{ kpi: "shelfShare", month: view.month }} delta={movement.shelfShare} deltaFloor={1.81} href="/portal/performance?tab=shelf" />
-          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} isScore explain={EXPLAIN.score} label={KPI_NAME.score} value={readings.score} unit="" target={targets.score} trend={series.score} watch={{ kpi: "score", month: view.month }} delta={movement.score} deltaFloor={1.8} band={readings.score === null ? undefined : scoreBand(readings.score)} href="/portal/performance" />
+          <KpiCard size="hero" limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.availability} label={KPI_NAME.availability} value={readings.availability} target={targets.availability} trend={series.availability} spread={spread.availability} watch={{ kpi: "availability", month: view.month }} delta={movement.availability} deltaFloor={1.73} href="/portal/performance?tab=availability" />
+          <KpiCard size="hero" limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.shelfShare} label={KPI_NAME.shelfShare} value={readings.shelfShare} target={targets.shelfShare} trend={series.shelfShare} spread={spread.shelfShare} watch={{ kpi: "shelfShare", month: view.month }} delta={movement.shelfShare} deltaFloor={1.81} href="/portal/performance?tab=shelf" />
+          <KpiCard size="hero" limited={limited} basis={basis} deltaLabel={deltaLabel} isScore explain={EXPLAIN.score} label={KPI_NAME.score} value={readings.score} unit="" target={targets.score} trend={series.score} watch={{ kpi: "score", month: view.month }} delta={movement.score} deltaFloor={1.8} band={readings.score === null ? undefined : scoreBand(readings.score)} href="/portal/performance" />
         </div>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.assortment} label={KPI_NAME.assortment} value={readings.assortment} target={targets.assortment} trend={series.assortment} spread={spread.assortment} watch={{ kpi: "assortment", month: view.month }} delta={movement.assortment} deltaFloor={1.8} href="/portal/performance?tab=assortment" />
-          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.price} label={KPI_NAME.price} value={readings.price} target={targets.price} trend={series.price} spread={spread.price} watch={{ kpi: "price", month: view.month }} delta={movement.price} deltaFloor={1.8} href="/portal/performance?tab=pricing" />
-          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.posm} label={KPI_NAME.posm} value={readings.posm} target={targets.posm} trend={series.posm} spread={spread.posm} watch={{ kpi: "posm", month: view.month }} delta={movement.posm} deltaFloor={1.8} href="/portal/performance?tab=posm" />
+          <KpiCard limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.assortment} label={KPI_NAME.assortment} value={readings.assortment} target={targets.assortment} trend={series.assortment} spread={spread.assortment} watch={{ kpi: "assortment", month: view.month }} delta={movement.assortment} deltaFloor={1.8} href="/portal/performance?tab=assortment" />
+          <KpiCard limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.price} label={KPI_NAME.price} value={readings.price} target={targets.price} trend={series.price} spread={spread.price} watch={{ kpi: "price", month: view.month }} delta={movement.price} deltaFloor={1.8} href="/portal/performance?tab=pricing" />
+          <KpiCard limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.posm} label={KPI_NAME.posm} value={readings.posm} target={targets.posm} trend={series.posm} spread={spread.posm} watch={{ kpi: "posm", month: view.month }} delta={movement.posm} deltaFloor={1.8} href="/portal/performance?tab=posm" />
         </div>
       </section>
 
@@ -574,9 +577,8 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         <SectionHead
           title="Portfolio brand health"
           lead={`${possessive(contract.clientShort)} own brands on the portal's composite score.`}
-          actions={
-            <>
-              <InfoTip label="How this is scored">
+          info={
+            <InfoTip label="How this is scored" align="left">
                 Each brand takes the portal&apos;s own composite — availability 30, shelf 25,
                 assortment 20, price 15, POSM 10.{" "}
                 <strong className="font-semibold text-text">Shelf is scored as conversion</strong>{" "}
@@ -585,7 +587,10 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
                 would rate a small brand as failing for being small, which is size rather than
                 health. POSM is recorded per outlet, not per brand, so each brand takes the material
                 compliance of the outlets that stock it.
-              </InfoTip>
+            </InfoTip>
+          }
+          actions={
+            <>
               <p className="flex items-baseline gap-2">
                 <span className="vm-label">Portfolio</span>
                 <span className="tnum text-[28px] leading-8">{companyScore}</span>
@@ -612,6 +617,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
             <BrandHealthCard
               key={row.brandId}
               health={row}
+              deltaLabel={priorId ? deltaLabel : null}
               focused={focusBrand === row.brandId}
               size={focusBrand ? 148 : 128}
               watch={
@@ -667,24 +673,24 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         <SectionHead
           title="Key decision insights"
           lead="The findings to act on first, each from a named rule with a stated threshold."
-          actions={
-            <>
-              <InfoTip label="How findings are chosen and ranked" align="left">
+          info={
+            <InfoTip label="How findings are chosen and ranked" align="left">
                 Every card comes from a named rule with a stated formula and a threshold it had to
                 clear to appear at all. Ranking weighs three measured things: how large the finding
                 is by its own rule&rsquo;s scale, how much of the market&rsquo;s trading weight it
                 touches, and how strong the evidence behind it is. No card is chosen by hand. The
                 board takes one finding per rule, so it cannot fill with five versions of the same
                 stockout.
-              </InfoTip>
-              <Link href="/portal/insights" className={buttonClass("text")}>
-                All {count(report.cards.length, "finding")}
-              </Link>
-            </>
+            </InfoTip>
+          }
+          actions={
+            <Link href="/portal/insights" className={buttonClass("text")}>
+              All {count(report.cards.length, "finding")}
+            </Link>
           }
         />
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {topCards(report, 5).map((insight) => (
+          {topCards(report, 3).map((insight) => (
             <InsightCard
               key={insight.id}
               insight={insight}
@@ -700,8 +706,8 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         <SectionHead
           title="Market health by governorate"
           lead="Which market to look at, before opening the map to find where inside it."
-          actions={
-            <InfoTip label="How this is scored">
+          info={
+            <InfoTip label="How this is scored" align="left">
               Governorates take the same composite as the brands — availability 30, shelf 25, assortment
               20, price 15, POSM 10 — but shelf is scored against the contracted{" "}
               {targets.shelfShare}% par rather than as conversion. This is one brand across several
@@ -715,6 +721,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
             <GovernorateHealthCard
               key={row.governorateId}
               health={row}
+              deltaLabel={priorId ? deltaLabel : null}
               watch={
                 <WatchEye
                   kpi="score"

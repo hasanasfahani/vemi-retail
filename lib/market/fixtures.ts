@@ -7,7 +7,9 @@
    against the data it will actually meet:
 
      ?data=worst   long brand, SKU, outlet, retailer and auditor names,
-                   an Arabic competitor name, a client name ending in "s"
+                   an Arabic competitor name, a client name ending in "s",
+                   and facings at three times the shipped counts (so
+                   impact figures run to seven digits; shares unchanged)
      ?data=empty   the first day of a cycle: no outlet audited yet
      ?data=one     one audited outlet, one day left, one follow-up
      ?data=demo    the payload as shipped (clears the switch)
@@ -183,12 +185,24 @@ export function shapeMarket(m: Market, current: RawMonth): Market {
   }
 }
 
-/* Only the CURRENT cycle is reshaped. History stays as shipped: on the
+/* For `empty` and `one`, only the CURRENT cycle is reshaped. History
+   stays as shipped: on the
    first day of a cycle last month's audits still exist, and a single
    outlet this month is still compared against a full panel last month
    — which is exactly the comparison the portal has to handle. */
 export function shapeMonth(raw: RawMonth, isCurrent: boolean, market: Market, shipped: RawMonth): RawMonth {
-  if (!isCurrent || dataMode === "demo" || dataMode === "worst") return raw;
+  /* Worst case: a large-format panel holding three times the facings.
+     Every facing count scales by the same factor, so every share and
+     rate is unchanged and only the absolute figures grow — which is
+     what pushes an insight's "contested facing-days" past a million. */
+  if (dataMode === "worst") {
+    return {
+      ...raw,
+      matrix: raw.matrix.map(([p, k, state, facings, position]) => [p, k, state, facings * 3, position]),
+      oos: raw.oos.map(([p, k, normal, reason]) => [p, k, normal * 3, reason]),
+    };
+  }
+  if (!isCurrent || dataMode === "demo") return raw;
   if (dataMode === "empty") {
     return { month: raw.month, audited: [], matrix: [], oos: [], prices: [], posm: [], promos: [], scores: [] };
   }

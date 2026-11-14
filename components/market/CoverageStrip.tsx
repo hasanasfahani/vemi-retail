@@ -13,6 +13,7 @@
 import { BAND_GAUGE } from "./ui/health";
 import { BandChip } from "@/components/vemi/BandChip";
 import { count, fmt } from "@/lib/format";
+import type { ReactNode } from "react";
 
 export default function CoverageStrip({
   audited,
@@ -23,6 +24,7 @@ export default function CoverageStrip({
   perDaySoFar,
   perDayRequired,
   onTrack,
+  info,
 }: {
   audited: number;
   contracted: number;
@@ -32,13 +34,17 @@ export default function CoverageStrip({
   perDaySoFar: number;
   perDayRequired: number;
   onTrack: boolean;
+  /* The "how is coverage measured" control, at the end of the header
+     row. It used to be placed absolutely over the strip, which needed
+     56px of right padding and stopped the bar short of the edge. */
+  info?: ReactNode;
 }) {
   /* Progress carries the verdict with the chip: Violet on the Vemi
      surface, green on track or orange behind plan in the client portal. */
   const color = onTrack ? BAND_GAUGE.strong : BAND_GAUGE.attention;
 
   return (
-    <section className="rounded-lg border border-line bg-surface py-5 pl-6 pr-14">
+    <section className="rounded-lg border border-line bg-surface px-6 py-5">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
         <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-sm text-text-muted">
           <span className="vm-label mr-1">Audit coverage</span>
@@ -55,8 +61,11 @@ export default function CoverageStrip({
 
         <BandChip band={onTrack ? "strong" : "attention"} label={onTrack ? "On track" : "Behind plan"} size="sm" />
 
-        <span className="ml-auto shrink-0 font-mono text-xs text-text-muted">
-          {perDaySoFar}/day so far · {perDayRequired}/day needed
+        <span className="ml-auto flex shrink-0 items-center gap-3">
+          <span className="font-mono text-xs text-text-muted">
+            {perDaySoFar}/day so far · {perDayRequired}/day needed
+          </span>
+          {info}
         </span>
       </div>
 

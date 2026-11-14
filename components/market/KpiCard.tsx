@@ -23,6 +23,7 @@ import { rateBand, type Band } from "./ui/health";
 import { distributionDetail, rateBandDetail, scoreBandDetail } from "@/lib/market/bandDetail";
 import WatchEye from "./WatchEye";
 import { count } from "@/lib/format";
+import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
 import type { Watch as WatchRecord, WatchScope } from "@/lib/market/watchlist";
 
 export default function KpiCard({
@@ -42,6 +43,7 @@ export default function KpiCard({
   size = "compact",
   deltaLabel,
   basis,
+  limited,
 }: {
   label: string;
   /* Null when the scope has nothing to measure: the tile then says
@@ -75,6 +77,9 @@ export default function KpiCard({
   deltaLabel?: string;
   /* The basis line: "As of 21 Sep 2026 · 742 outlets". */
   basis?: string;
+  /* Too few audited outlets for the figure to be read as the market
+     (plan D4: the same floor the insight rules use for "limited"). */
+  limited?: boolean;
 }) {
   const measured = value !== null;
   const level = value ?? 0;
@@ -198,7 +203,16 @@ export default function KpiCard({
         </span>
       </div>
 
-      {basis && <div className="vm-kpi__foot">{basis}</div>}
+      {(basis || limited) && (
+        <div className="vm-kpi__foot flex flex-wrap items-center justify-between gap-2">
+          {basis && <span>{basis}</span>}
+          {limited && (
+            <span className="relative z-10">
+              <ConfidenceBadge level="stale" size="sm">Limited sample</ConfidenceBadge>
+            </span>
+          )}
+        </div>
+      )}
     </article>
   );
 }
