@@ -12,6 +12,7 @@
    score over two hundred, and a reader deciding where to send someone
    needs to know which one they are looking at. */
 
+import { LOCALE } from "@/lib/format";
 import { Gauge } from "@/components/vemi/Gauge";
 import { vsPrior } from "@/lib/market/asOf";
 import type { ReactNode } from "react";
@@ -50,7 +51,7 @@ export default function GovernorateHealthCard({
         </h3>
         <span className="flex shrink-0 items-center gap-1">
           <span className="mono text-xs text-text-muted">
-            {health.outlets.toLocaleString()} audited
+            {health.outlets.toLocaleString(LOCALE)} audited
           </span>
           {watch}
         </span>

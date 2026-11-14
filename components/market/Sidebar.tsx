@@ -20,6 +20,7 @@
    header row in BOTH states, because a control that disappears in the
    state it is meant to undo is not a control. */
 
+import { LOCALE } from "@/lib/format";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -217,7 +218,7 @@ export default function Sidebar() {
         {collapsed ? (
           <div
             className="flex flex-col items-center gap-1.5 py-1"
-            title={`${coverage.audited.toLocaleString()} of ${coverage.contracted.toLocaleString()} audited · ${coverage.pct}%`}
+            title={`${coverage.audited.toLocaleString(LOCALE)} of ${coverage.contracted.toLocaleString(LOCALE)} audited · ${coverage.pct}%`}
           >
             <span className="font-mono text-xs font-medium text-text">{coverage.pct}%</span>
             <Gauge value={coverage.pct} band={coverage.onTrack ? "strong" : "attention"} className="w-9" label={`${coverage.pct}% of contracted outlets audited`} />
@@ -229,8 +230,8 @@ export default function Sidebar() {
               <BandChip band={coverage.onTrack ? "strong" : "attention"} label={coverage.onTrack ? "On track" : "Behind"} size="sm" />
             </div>
             <div className="mt-2 font-mono text-sm font-medium text-text">
-              {coverage.audited.toLocaleString()}
-              <span className="text-text-muted"> / {coverage.contracted.toLocaleString()}</span>
+              {coverage.audited.toLocaleString(LOCALE)}
+              <span className="text-text-muted"> / {coverage.contracted.toLocaleString(LOCALE)}</span>
             </div>
             <Gauge
               band={coverage.onTrack ? "strong" : "attention"}

@@ -1,5 +1,6 @@
 "use client";
 
+import { LOCALE } from "@/lib/format";
 import { useMemo } from "react";
 
 /* AVAILABILITY — is the product on the shelf where it is listed.
@@ -42,7 +43,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
 
 
   /* ---------- what each chart found (brand: every chart says it) ---------- */
-  const basis = { asOf: asOf(view.month), base: `${a.listings.toLocaleString()} listings` };
+  const basis = { asOf: asOf(view.month), base: `${a.listings.toLocaleString(LOCALE)} listings` };
   const govSorted = [...a.byGovernorate].sort((x, y) => x.value - y.value);
   const govLow = govSorted[0];
   const govHigh = govSorted[govSorted.length - 1];
@@ -63,7 +64,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
   const reasonTotal = a.byReason.reduce((t, r) => t + r.value, 0) || 1;
   const reasonTop = [...a.byReason].sort((x, y) => y.value - x.value)[0];
   const reasonSoWhat = reasonTop
-    ? `${reasonTop.name} explains ${Math.round((reasonTop.value / reasonTotal) * 1000) / 10}% of the ${a.gaps.toLocaleString()} gaps, the first conversation to have.`
+    ? `${reasonTop.name} explains ${Math.round((reasonTop.value / reasonTotal) * 1000) / 10}% of the ${a.gaps.toLocaleString(LOCALE)} gaps, the first conversation to have.`
     : "No gaps were found in this view.";
   let hot = { sku: "", gov: "", n: 0 };
   for (const sku of a.bySku)
@@ -190,7 +191,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
                 />
               ),
               value: row.value,
-              meta: `${row.listings.toLocaleString()} listings across ${row.outlets.toLocaleString()} outlets`,
+              meta: `${row.listings.toLocaleString(LOCALE)} listings across ${row.outlets.toLocaleString(LOCALE)} outlets`,
             }))}
             max={100}
             par={targets.availability}
@@ -289,7 +290,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
           lead="Reason recorded by the auditor who found the gap."
           soWhat={reasonSoWhat}
           asOf={basis.asOf}
-          base={`${a.gaps.toLocaleString()} gaps`}
+          base={`${a.gaps.toLocaleString(LOCALE)} gaps`}
           confidence="measured"
           footnote="Each segment is the share of gaps the auditor attributed to that reason; the list carries every value."
           action={
@@ -309,7 +310,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
           <ShareDonut
             palette="category"
             slices={a.byReason.map((row) => ({ id: row.id, name: row.name, value: row.value }))}
-            centerValue={a.gaps.toLocaleString()}
+            centerValue={a.gaps.toLocaleString(LOCALE)}
             centerLabel="gaps"
           />
         </Card>

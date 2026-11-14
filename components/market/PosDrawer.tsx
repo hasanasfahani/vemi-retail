@@ -12,6 +12,7 @@
    disagree. Enlarging it turns on the detection overlay, which labels
    observations rather than guessing at a photograph. */
 
+import { LOCALE } from "@/lib/format";
 import { useState } from "react";
 import Link from "next/link";
 import Drawer from "./ui/Drawer";
@@ -249,7 +250,7 @@ export default function PosDrawer({
               <ShelfScene cells={row.cells} height={190} />
               <p className="mt-1.5 text-xs leading-snug text-text-muted">
                 Drawn from this visit&apos;s rows: {row.cells.length} lines checked,{" "}
-                {row.gaps} out of stock, {row.facings.toLocaleString()} client facings counted.
+                {row.gaps} out of stock, {row.facings.toLocaleString(LOCALE)} client facings counted.
               </p>
             </section>
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { LOCALE } from "@/lib/format";
 import SectionHead from "@/components/market/SectionHead";
 import { asOf } from "@/lib/market/asOf";
 import { SegmentedControl } from "@/components/vemi/SegmentedControl";
@@ -78,7 +79,7 @@ export default function ShelfTab({ view }: { view: MarketView }) {
   const eye = s.positions.find((p) => p.id === "eye");
 
   /* ---------- what each chart found ---------- */
-  const basis = { asOf: asOf(view.month), base: `${view.posCount.toLocaleString()} outlets` };
+  const basis = { asOf: asOf(view.month), base: `${view.posCount.toLocaleString(LOCALE)} outlets` };
   const r1 = (n: number) => Math.round(n * 10) / 10;
   const govRows = threeSeriesRows(s.byGovernorate);
   const govWorst = [...govRows].sort((x, y) => (x.portfolio - x.competitor) - (y.portfolio - y.competitor))[0];
@@ -153,7 +154,7 @@ export default function ShelfTab({ view }: { view: MarketView }) {
                       { label: "Below par", value: `under ${par}%`, here: brand.share < par },
                       { label: "Holding now", value: `${brand.share}%`, here: true },
                       { label: "Facings per stocking outlet", value: `${brand.perOutlet}` },
-                      { label: "Outlets stocking", value: brand.outlets.toLocaleString() },
+                      { label: "Outlets stocking", value: brand.outlets.toLocaleString(LOCALE) },
                     ],
                     footnote:
                       "Only the client brand is banded here. A rival's share is a fact about the market, not a shortfall against a contract nobody signed with them.",
@@ -175,7 +176,7 @@ export default function ShelfTab({ view }: { view: MarketView }) {
                 size="sm"
               />
             }
-            footnote={`${brand.perOutlet} facings per stocking outlet · ${brand.outlets.toLocaleString()} outlets`}
+            footnote={`${brand.perOutlet} facings per stocking outlet · ${brand.outlets.toLocaleString(LOCALE)} outlets`}
           />
         ))}
       </div>
@@ -228,7 +229,7 @@ export default function ShelfTab({ view }: { view: MarketView }) {
               label: p.label,
               value: p.clientShare,
               color: brandColor(clientBrand.id),
-              meta: `${p.total.toLocaleString()} facings measured at this height`,
+              meta: `${p.total.toLocaleString(LOCALE)} facings measured at this height`,
               trailing:
                 eye && p.id !== "eye" ? (
                   <span className="shrink-0 font-mono text-xs text-text-muted">

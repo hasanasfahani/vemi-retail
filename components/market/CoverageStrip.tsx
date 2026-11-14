@@ -12,6 +12,7 @@
 
 import { BAND_GAUGE } from "./ui/health";
 import { BandChip } from "@/components/vemi/BandChip";
+import { count, fmt } from "@/lib/format";
 
 export default function CoverageStrip({
   audited,
@@ -42,14 +43,14 @@ export default function CoverageStrip({
         <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-sm text-text-muted">
           <span className="vm-label mr-1">Audit coverage</span>
           <span className="font-medium text-text">
-            {audited.toLocaleString()} / {contracted.toLocaleString()} audited
+            {fmt(audited)} / {fmt(contracted)} audited
           </span>
           <span aria-hidden>·</span>
           <span className="font-medium text-text">{pct}%</span>
           <span aria-hidden>·</span>
-          <span>{remaining.toLocaleString()} remaining</span>
+          <span>{fmt(remaining)} remaining</span>
           <span aria-hidden>·</span>
-          <span>{daysRemaining} days left</span>
+          <span>{count(daysRemaining, "day")} left</span>
         </p>
 
         <BandChip band={onTrack ? "strong" : "attention"} label={onTrack ? "On track" : "Behind plan"} size="sm" />

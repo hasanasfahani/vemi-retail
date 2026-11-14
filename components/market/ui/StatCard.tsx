@@ -5,6 +5,7 @@
    tile bands itself and says the gap. Without a target it stays
    neutral: a count of outlets has no "good". */
 
+import { LOCALE } from "@/lib/format";
 import { ConfidenceBadge, type Confidence } from "@/components/vemi/ConfidenceBadge";
 import type { ReactNode } from "react";
 import Delta from "./Delta";
@@ -83,7 +84,7 @@ export default function StatCard({
 
       <div className="flex items-end justify-between gap-3">
         <span className="vm-kpi__value">
-          {typeof value === "number" ? value.toLocaleString() : value}
+          {typeof value === "number" ? value.toLocaleString(LOCALE) : value}
           {unit && <span className="vm-kpi__unit">{unit}</span>}
         </span>
         {trend && trend.length > 1 && <Sparkline points={trend} />}

@@ -12,6 +12,7 @@
    Whatever the page was filtered to is what the request carries: narrow
    to Pepsi 500ml in Baghdad and the request is Pepsi 500ml in Baghdad. */
 
+import { LOCALE } from "@/lib/format";
 import { useMemo, useState } from "react";
 import Drawer from "./ui/Drawer";
 import Badge from "./ui/Badge";
@@ -129,8 +130,8 @@ export default function RequestFollowUp({
         footer={
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs text-text-muted">
-              {selected.length.toLocaleString()} POS ·{" "}
-              {selectedIssues.length.toLocaleString()} issues ·{" "}
+              {selected.length.toLocaleString(LOCALE)} POS ·{" "}
+              {selectedIssues.length.toLocaleString(LOCALE)} issues ·{" "}
               {cycle ? cycleLabel(cycle) : "no cycle"}
             </span>
             <button
@@ -153,7 +154,7 @@ export default function RequestFollowUp({
               { k: "Audit period", v: monthLabel(view.month) },
               {
                 k: "Issue scope",
-                v: `${scope.affectedPos.toLocaleString()} affected POS · ${scope.issues.toLocaleString()} issues`,
+                v: `${scope.affectedPos.toLocaleString(LOCALE)} affected POS · ${scope.issues.toLocaleString(LOCALE)} issues`,
               },
             ].map((row) => (
               <div key={row.k}>
@@ -172,7 +173,7 @@ export default function RequestFollowUp({
                   varies. */}
               There is already a {cycleLabel(cycle)} request for{" "}
               {KPI_LABEL[kpi].toLowerCase()}, covering{" "}
-              {existing.posIds.length.toLocaleString()} outlets. Confirming again raises a second
+              {existing.posIds.length.toLocaleString(LOCALE)} outlets. Confirming again raises a second
               one rather than replacing it.
             </p>
           )}
@@ -272,7 +273,7 @@ export default function RequestFollowUp({
               </ul>
               {affected.length > listed.length && (
                 <p className="mt-1.5 text-xs text-text-muted">
-                  Showing {listed.length} of {affected.length.toLocaleString()} affected outlets —
+                  Showing {listed.length} of {affected.length.toLocaleString(LOCALE)} affected outlets —
                   search to narrow the list.
                 </p>
               )}

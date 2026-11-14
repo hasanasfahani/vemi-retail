@@ -13,6 +13,7 @@
    list, and carrying it to the dashboard would silently narrow figures
    nobody thought they had filtered. */
 
+import { LOCALE } from "@/lib/format";
 import { useCallback, useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
 import { useTargets } from "@/components/market/useTargets";
@@ -242,7 +243,7 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
     <div className="flex flex-col gap-8">
       <PageHeader
         eyebrow={`${contract.country} · ${contract.category} · ${monthShort(view.month)}`}
-        title={`${withIssues.toLocaleString()} of ${rows.length.toLocaleString()} audited outlets have at least one open issue.`}
+        title={`${withIssues.toLocaleString(LOCALE)} of ${rows.length.toLocaleString(LOCALE)} audited outlets have at least one open issue.`}
         description="Every audited outlet with its score, its issues and its shelf. Open one to see what the auditor found."
       />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -270,7 +271,7 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
             value={mode}
             onChange={setMode}
             options={[
-              { value: "table", label: `Table · ${shown.length.toLocaleString()}` },
+              { value: "table", label: `Table · ${shown.length.toLocaleString(LOCALE)}` },
               { value: "map", label: "Map" },
             ]}
           />

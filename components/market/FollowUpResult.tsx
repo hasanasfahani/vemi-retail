@@ -9,6 +9,7 @@
    partial answer presented as a final one is the failure this page is
    supposed to prevent. */
 
+import { LOCALE } from "@/lib/format";
 import { BandChip, type Tone } from "@/components/vemi/BandChip";
 import { RESULT_LABEL, type Cohort, type RevisitResult } from "@/lib/market/followUp";
 
@@ -46,7 +47,7 @@ export default function FollowUpResult({
       </BandChip>
 
       <p className="mono mt-1 text-xs text-text-muted">
-        {revisited.toLocaleString()} / {requested.toLocaleString()} revisited
+        {revisited.toLocaleString(LOCALE)} / {requested.toLocaleString(LOCALE)} revisited
       </p>
 
       {cohort.baseline !== null && cohort.followUp !== null && !compact && (

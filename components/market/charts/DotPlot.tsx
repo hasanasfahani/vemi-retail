@@ -19,6 +19,7 @@
    normalised, because a dot plot whose rows use different scales is
    just a list of unrelated numbers wearing a chart's clothes. */
 
+import { LOCALE } from "@/lib/format";
 import type { ReactNode } from "react";
 import { MEASURE, MEASURE_PRIOR } from "./theme";
 
@@ -65,7 +66,7 @@ export default function DotPlot({
   const hi = max ?? Math.max(...values, par ?? -Infinity);
   const span = hi - lo || 1;
   const at = (v: number) => Math.max(0, Math.min(100, ((v - lo) / span) * 100));
-  const show = format ?? ((v: number) => `${v.toLocaleString()}${unit}`);
+  const show = format ?? ((v: number) => `${v.toLocaleString(LOCALE)}${unit}`);
 
   return (
     <div className="flex flex-col">

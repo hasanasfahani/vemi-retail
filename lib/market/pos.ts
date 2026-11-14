@@ -15,6 +15,7 @@ import {
   auditorName, channelName, governorateName, clientBrand, requiredSkus, skuOf,
 } from "./index";
 import { THRESHOLDS } from "./insights";
+import { count } from "@/lib/format";
 import { getTargets } from "./settings";
 import type { MarketView } from "./filters";
 import type { Cell, Pos } from "./types";
@@ -106,14 +107,16 @@ export function posRows(view: MarketView): PosRow[] {
       issues.push({
         kind: "dark",
         label: "No client stock",
-        detail: `All ${own.length} listed ${clientBrand.name} lines were out of stock.`,
+        detail: own.length === 1
+          ? `The one listed ${clientBrand.name} line was out of stock.`
+          : `All ${count(own.length, `listed ${clientBrand.name} line`)} were out of stock.`,
         severity: "critical",
       });
     } else if (gaps.length >= THRESHOLDS.r1OutletGaps.warningCount) {
       issues.push({
         kind: "gaps",
-        label: `${gaps.length} lines empty`,
-        detail: `${gaps.length} of ${own.length} listed ${clientBrand.name} SKUs were out of stock on the visit.`,
+        label: `${count(gaps.length, "line")} empty`,
+        detail: `${gaps.length} of ${count(own.length, `listed ${clientBrand.name} SKU`)} ${gaps.length === 1 ? "was" : "were"} out of stock on the visit.`,
         severity:
           gaps.length >= THRESHOLDS.r1OutletGaps.criticalCount ? "critical" : "warning",
       });
@@ -123,7 +126,7 @@ export function posRows(view: MarketView): PosRow[] {
       issues.push({
         kind: "price",
         label: `${breaches.length} mispriced`,
-        detail: `${breaches.length} ${clientBrand.name} lines priced more than 5% away from RRP.`,
+        detail: `${count(breaches.length, `${clientBrand.name} line`)} priced more than 5% away from RRP.`,
         severity:
           breaches.length >= THRESHOLDS.r5PriceCluster.criticalCount ? "critical" : "warning",
       });
@@ -133,8 +136,8 @@ export function posRows(view: MarketView): PosRow[] {
     if (short >= THRESHOLDS.r11AssortmentGap.warningCount) {
       issues.push({
         kind: "range",
-        label: `${short} SKUs short`,
-        detail: `Carries ${own.length} ${clientBrand.name} SKUs against ${required} expected in ${channelName(outlet.channel)}.`,
+        label: `${count(short, "SKU")} short`,
+        detail: `Carries ${count(own.length, `${clientBrand.name} SKU`)} against ${required} expected in ${channelName(outlet.channel)}.`,
         severity:
           short >= THRESHOLDS.r11AssortmentGap.criticalCount ? "critical" : "warning",
       });
@@ -187,7 +190,9 @@ export function recommendationsFor(row: PosRow): string[] {
   const out: string[] = [];
   for (const issue of row.issues) {
     if (issue.kind === "dark") out.push(`Emergency replenishment — the door lists ${clientBrand.name} and sells none of it.`);
-    if (issue.kind === "gaps") out.push(`Prioritise replenishment of the ${row.gaps} empty ${clientBrand.name} lines.`);
+    if (issue.kind === "gaps") out.push(row.gaps === 1
+      ? `Prioritise replenishment of the empty ${clientBrand.name} line.`
+      : `Prioritise replenishment of the ${row.gaps} empty ${clientBrand.name} lines.`);
     if (issue.kind === "price") out.push("Raise the pricing breach with the retailer.");
     if (issue.kind === "range") out.push("Sell the missing range in on the next visit.");
     if (issue.kind === "posm") out.push("Fit the agreed point-of-sale material.");

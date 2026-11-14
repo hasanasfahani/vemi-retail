@@ -25,6 +25,7 @@ import {
   skus, trends,
 } from "./index";
 import { moneyOf } from "./economics";
+import { count, fmt } from "@/lib/format";
 import { getTargets } from "./settings";
 import type { MarketView } from "./filters";
 import type { Cell, Sku } from "./types";
@@ -318,8 +319,7 @@ export const REVISIT_DAYS = 30;
 /* Headlines are built from counts, and counts reach 1 as soon as a
    filter narrows the panel. "1 outlets" in a card that exists to be
    trusted with numbers is a small error that reads as a large one. */
-export const plural = (n: number, one: string, many = `${one}s`) =>
-  `${n} ${n === 1 ? one : many}`;
+export const plural = count;
 
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const pct = (n: number, d: number) => (d === 0 ? 0 : r1((n / d) * 100));
@@ -426,12 +426,12 @@ function r1OutletGaps(ctx: Ctx): RawInsight[] {
       rule: "r1-outlet-gaps",
       severity:
         gaps.length >= THRESHOLDS.r1OutletGaps.criticalCount ? "critical" : "warning",
-      headline: `${gaps.length} ${clientBrand.name} lines empty at ${outlet.name}`,
-      detail: `${outlet.name} lists ${own.length} ${clientBrand.name} SKUs and had ${gaps.length} of them out of stock when it was audited — space that is agreed, held and earning nothing.`,
+      headline: `${plural(gaps.length, `${clientBrand.name} line`)} empty at ${outlet.name}`,
+      detail: `${outlet.name} lists ${plural(own.length, `${clientBrand.name} SKU`)} and had ${fmt(gaps.length)} of them out of stock when it was audited — space that is agreed, held and earning nothing.`,
       impact: {
         value: lost,
         unit: "facing-days",
-        label: `${lost.toLocaleString()} facing-days until the next visit`,
+        label: `${plural(lost, "facing-day")} until the next visit`,
       },
       confidence: "measured",
       scope: { outlets: 1, label: outlet.name },
@@ -510,7 +510,7 @@ function r2DistrictDeficit(ctx: Ctx): RawInsight[] {
       impact: {
         value: short * REVISIT_DAYS,
         unit: "facing-days",
-        label: `${(short * REVISIT_DAYS).toLocaleString()} facing-days below city par`,
+        label: `${plural(short * REVISIT_DAYS, "facing-day")} below city par`,
       },
       confidence: "estimated",
       scope: { outlets: outlets.size, label: `${district}, ${governorateName(governorateId)}` },
@@ -571,8 +571,8 @@ function r3DistributionGap(ctx: Ctx): RawInsight[] {
       rule: "r3-distribution-gap",
       severity: gap >= THRESHOLDS.r3DistributionGap.criticalPt ? "critical" : "warning",
       headline: `${sku.name} is listed in ${gap}pt fewer outlets than its pack rivals`,
-      detail: `${sku.name} is carried by ${own}% of audited outlets against a ${peerMedian}% median for other ${sku.pack.replace("-", " ")} lines — roughly ${missing} outlets where the format sells and this SKU is absent.`,
-      impact: { value: missing, unit: "outlets", label: `${missing} outlets not carrying it` },
+      detail: `${sku.name} is carried by ${own}% of audited outlets against a ${peerMedian}% median for other ${sku.pack.replace("-", " ")} lines — roughly ${plural(missing, "outlet")} where the format sells and this SKU is absent.`,
+      impact: { value: missing, unit: "outlets", label: `${plural(missing, "outlet")} not carrying it` },
       confidence: "estimated",
       scope: { outlets: audited, label: "all audited outlets" },
       cta: { href: `/portal/performance?tab=assortment&sku=${sku.id}`, label: "See assortment" },
@@ -644,11 +644,11 @@ function r4RivalSubstitution(ctx: Ctx): RawInsight[] {
       severity:
         share >= THRESHOLDS.r4RivalSubstitution.criticalSharePct ? "critical" : "warning",
       headline: `${rival.name} holds ${share}% of the shelf where ${clientBrand.name} is out`,
-      detail: `Across ${oosOutlets.size} audited outlets with a ${clientBrand.name} stockout, ${rival.name} occupies ${topFacings.toLocaleString()} of ${all.toLocaleString()} competing facings — the shelf a ${clientBrand.name} shopper meets instead.`,
+      detail: `Across ${plural(oosOutlets.size, "audited outlet")} with a ${clientBrand.name} stockout, ${rival.name} occupies ${fmt(topFacings)} of ${fmt(all)} competing facings — the shelf a ${clientBrand.name} shopper meets instead.`,
       impact: {
         value: topFacings * REVISIT_DAYS,
         unit: "facing-days",
-        label: `${(topFacings * REVISIT_DAYS).toLocaleString()} contested facing-days`,
+        label: `${plural(topFacings * REVISIT_DAYS, "contested facing-day")}`,
       },
       confidence: "measured",
       /* Rival facings, not the client's — not convertible to client
@@ -703,9 +703,9 @@ function r5PriceCluster(ctx: Ctx): RawInsight[] {
       rule: "r5-price-cluster",
       severity:
         rows.length >= THRESHOLDS.r5PriceCluster.criticalCount ? "critical" : "warning",
-      headline: `${rows.length} ${clientBrand.name} lines mispriced at ${outlet.name}`,
-      detail: `${outlet.name} prices ${rows.length} ${clientBrand.name} SKUs more than 5% away from RRP — ${over} above list, ${rows.length - over} below.`,
-      impact: { value: rows.length, unit: "readings", label: `${rows.length} readings off list` },
+      headline: `${plural(rows.length, `${clientBrand.name} line`)} mispriced at ${outlet.name}`,
+      detail: `${outlet.name} prices ${plural(rows.length, `${clientBrand.name} SKU`)} more than 5% away from RRP — ${over} above list, ${rows.length - over} below.`,
+      impact: { value: rows.length, unit: "readings", label: `${plural(rows.length, "reading")} off list` },
       confidence: "measured",
       scope: { outlets: 1, label: outlet.name },
       cta: { href: `/portal/pos?pos=${posId}`, label: "Open outlet" },
@@ -761,11 +761,11 @@ function r6ChannelGap(ctx: Ctx): RawInsight[] {
       rule: "r6-channel-gap",
       severity: gap >= THRESHOLDS.r6ChannelGap.criticalPt ? "critical" : "warning",
       headline: `${channelName(channel)} availability is ${gap}pt behind your own average`,
-      detail: `${clientBrand.name} is on shelf in ${rate}% of ${channelName(channel)} listings against ${overall}% across all audited outlets — ${outlets} outlets in one format, failing the same way.`,
+      detail: `${clientBrand.name} is on shelf in ${rate}% of ${channelName(channel)} listings against ${overall}% across all audited outlets — ${plural(outlets, "outlet")} in one format, failing the same way.`,
       impact: {
         value: short * REVISIT_DAYS,
         unit: "facing-days",
-        label: `${(short * REVISIT_DAYS).toLocaleString()} facing-days behind average`,
+        label: `${plural(short * REVISIT_DAYS, "facing-day")} behind average`,
       },
       confidence: "estimated",
       scope: { outlets, label: channelName(channel) },
@@ -818,7 +818,7 @@ function r7ShelfPosition(ctx: Ctx): RawInsight[] {
       impact: {
         value: short * REVISIT_DAYS,
         unit: "facing-days",
-        label: `${(short * REVISIT_DAYS).toLocaleString()} eye-level facing-days short`,
+        label: `${plural(short * REVISIT_DAYS, "eye-level facing-day")} short`,
       },
       confidence: "estimated",
       scope: { outlets: new Set(eye.map((c) => c.posId)).size, label: "outlets with eye-level shelf" },
@@ -866,11 +866,11 @@ function r9DarkOutlets(ctx: Ctx): RawInsight[] {
       rule: "r9-dark-outlet",
       severity: "critical",
       headline: `${outlet.name} carries no ${clientBrand.name} at all`,
-      detail: `${outlet.name} lists ${own.length} ${clientBrand.name} SKUs and had every one of them out of stock — a listed door selling none of the brand.`,
+      detail: `${outlet.name} lists ${plural(own.length, `${clientBrand.name} SKU`)} and had every one of them out of stock — a listed door selling none of the brand.`,
       impact: {
         value: lost,
         unit: "facing-days",
-        label: `${lost.toLocaleString()} facing-days dark`,
+        label: `${plural(lost, "facing-day")} dark`,
       },
       confidence: "measured",
       scope: { outlets: 1, label: outlet.name },
@@ -927,9 +927,9 @@ function r11AssortmentGap(ctx: Ctx): RawInsight[] {
       rule: "r11-assortment-gap",
       severity:
         short >= THRESHOLDS.r11AssortmentGap.criticalCount ? "critical" : "warning",
-      headline: `${outlet.name} carries ${short} fewer ${clientBrand.name} SKUs than its format`,
-      detail: `${outlet.name} lists ${n} ${clientBrand.name} SKUs against a median of ${norm} across audited ${channelName(outlet.channel)} outlets — range to sell in, not stock to chase.`,
-      impact: { value: short, unit: "outlets", label: `${short} SKUs of headroom` },
+      headline: `${outlet.name} carries ${plural(short, `fewer ${clientBrand.name} SKU`, `fewer ${clientBrand.name} SKUs`)} than its format`,
+      detail: `${outlet.name} lists ${plural(n, `${clientBrand.name} SKU`)} against a median of ${fmt(norm)} across audited ${channelName(outlet.channel)} outlets — range to sell in, not stock to chase.`,
+      impact: { value: short, unit: "outlets", label: `${plural(short, "SKU")} of headroom` },
       confidence: "estimated",
       scope: { outlets: 1, label: outlet.name },
       cta: { href: `/portal/pos?pos=${posId}`, label: "Open outlet" },
@@ -990,9 +990,9 @@ function r13PosmAbsent(ctx: Ctx): RawInsight[] {
       rule: "r13-posm-absent",
       severity:
         bare.length >= THRESHOLDS.r13PosmAbsent.criticalCount ? "critical" : "warning",
-      headline: `${clientBrand.name} is on shelf in ${bare.length} outlets with no POSM at all`,
+      headline: `${clientBrand.name} is on shelf in ${plural(bare.length, "outlet")} with no POSM at all`,
       detail: `${bare.length} audited outlets stock ${clientBrand.name} and carry none of the agreed point-of-sale material — the product is present and unsupported.`,
-      impact: { value: bare.length, unit: "outlets", label: `${bare.length} outlets with zero POSM` },
+      impact: { value: bare.length, unit: "outlets", label: `${plural(bare.length, "outlet")} with zero POSM` },
       confidence: "measured",
       scope: { outlets: bare.length, label: "outlets stocking the client" },
       cta: { href: "/portal/performance?tab=posm", label: "See POSM" },
@@ -1130,7 +1130,7 @@ function r15SkuStockout(ctx: Ctx): RawInsight[] {
       impact: {
         value: lost,
         unit: "facing-days",
-        label: `${lost.toLocaleString()} facing-days lost`,
+        label: `${plural(lost, "facing-day")} lost`,
       },
       confidence: "measured",
       scope: { outlets: empty.length, label: "outlets listing this SKU" },
@@ -1212,7 +1212,7 @@ function r16ShareGap(ctx: Ctx): RawInsight[] {
       rule: "r16-share-gap",
       severity: gap >= THRESHOLDS.r16ShareGap.criticalPt ? "critical" : "warning",
       headline: `${rival?.name ?? leader.id} holds ${gap}pt more ${governorateName(governorateId)} shelf than ${clientBrand.name}`,
-      detail: `Across ${doors} audited ${governorateName(governorateId)} outlets, ${rival?.name ?? leader.id} takes ${leader.share}% of the measured fixture against ${clientBrand.name} at ${mine}%. The city's detection floor is ${floor}pt, so the gap is wider than what this panel could mistake for noise.`,
+      detail: `Across ${plural(doors, `audited ${governorateName(governorateId)} outlet`)}, ${rival?.name ?? leader.id} takes ${leader.share}% of the measured fixture against ${clientBrand.name} at ${mine}%. The city's detection floor is ${floor}pt, so the gap is wider than what this panel could mistake for noise.`,
       impact: { value: gap, unit: "outlets", label: `${gap}pt of city shelf` },
       confidence: "measured",
       scope: { outlets: doors, label: governorateName(governorateId) },
@@ -1366,7 +1366,7 @@ function c1StockedNotShown(ctx: Ctx): RawInsight[] {
         both.length >= THRESHOLDS.conjunction.criticalOutlets ? "critical" : "warning",
       headline: `${plural(both.length, "outlet")} stock${both.length === 1 ? "s" : ""} ${clientBrand.name} well and still give${both.length === 1 ? "s" : ""} it ${avgShare}% of the shelf`,
       detail: `${both.length} audited outlets hold ${clientBrand.name} at ${avgAvail}% availability — at or above the ${targets.availability}% target — while giving it ${avgShare}% of their fixture against a ${targets.shelfShare}% par. The listing is won and the delivery is arriving; what is missing is space.`,
-      impact: { value: both.length, unit: "outlets", label: `${both.length} outlets with space to argue for` },
+      impact: { value: both.length, unit: "outlets", label: `${plural(both.length, "outlet")} with space to argue for` },
       confidence: "measured",
       scope: { outlets: both.length, label: `${both.length} audited outlets` },
       cta: { href: "/portal/pos", label: "Open POS explorer" },
@@ -1443,9 +1443,9 @@ function c2CoreRangeMissing(ctx: Ctx): RawInsight[] {
         missing.length >= THRESHOLDS.conjunction.criticalOutlets ? "critical" : "warning",
       headline: `${sku?.name ?? skuId} is missing from ${plural(missing.length, "outlet")} that carr${missing.length === 1 ? "ies" : "y"} the rest of the range`,
       detail: `${missing.length} of the ${carriesRest.length} audited outlets stocking every other core ${clientBrand.name} line do not list ${sku?.name ?? skuId} — ${share}% of doors that have already said yes to the range.`,
-      impact: { value: missing.length, unit: "outlets", label: `${missing.length} listings to win` },
+      impact: { value: missing.length, unit: "outlets", label: `${plural(missing.length, "listing")} to win` },
       confidence: "measured",
-      scope: { outlets: carriesRest.length, label: `${carriesRest.length} outlets carrying the core range` },
+      scope: { outlets: carriesRest.length, label: `${plural(carriesRest.length, "outlet")} carrying the core range` },
       cta: { href: `/portal/performance?kpi=assortment`, label: "Open assortment" },
       affected: missing,
       evidence: {
@@ -1597,11 +1597,11 @@ export function generateInsights(view: MarketView): InsightReport {
       criticalOutlets: 45,
       headline: (n) => `${plural(n, "outlet")} ${n === 1 ? "has" : "have"} two or more ${clientBrand.name} lines empty`,
       detail: (n, v) =>
-        `${n} audited outlets were carrying at least two empty ${clientBrand.name} facings on the day they were visited — ${v.toLocaleString()} facing-days of agreed space earning nothing before the next cycle.`,
-      impactLabel: (v) => `${v.toLocaleString()} facing-days until the next visit`,
+        `${plural(n, "audited outlet")} ${n === 1 ? "was" : "were"} carrying at least two empty ${clientBrand.name} facings on the day ${n === 1 ? "it was" : "they were"} visited — ${plural(v, "facing-day")} of agreed space earning nothing before the next cycle.`,
+      impactLabel: (v) => `${plural(v, "facing-day")} until the next visit`,
       formula: "outlets with ≥2 empty client lines; facing-days summed across them",
       column: "Facing-days",
-      valueOf: (c) => c.impact.value.toLocaleString(),
+      valueOf: (c) => fmt(c.impact.value),
     }),
     ...r2DistrictDeficit(ctx),
     ...r3DistributionGap(ctx),
@@ -1613,8 +1613,8 @@ export function generateInsights(view: MarketView): InsightReport {
       criticalOutlets: 25,
       headline: (n) => `${plural(n, "outlet")} ${n === 1 ? "is" : "are"} selling two or more ${clientBrand.name} lines off list`,
       detail: (n, v) =>
-        `${n} audited outlets had at least two ${clientBrand.name} lines priced more than 5% away from list — ${v} readings in total.`,
-      impactLabel: (v) => `${v} readings off list`,
+        `${plural(n, "audited outlet")} had at least two ${clientBrand.name} lines priced more than 5% away from list — ${plural(v, "reading")} in total.`,
+      impactLabel: (v) => `${plural(v, "reading")} off list`,
       formula: "outlets with ≥2 client readings more than 5% from RRP",
       column: "Readings off list",
       valueOf: (c) => c.impact.value,
@@ -1628,11 +1628,11 @@ export function generateInsights(view: MarketView): InsightReport {
       criticalOutlets: 8,
       headline: (n) => `${plural(n, "outlet")} ${n === 1 ? "lists" : "list"} ${clientBrand.name} and stock${n === 1 ? "s" : ""} none of it`,
       detail: (n, v) =>
-        `${n} audited outlets have a ${clientBrand.name} listing and had nothing on shelf at all — ${v.toLocaleString()} facing-days of a relationship that already exists.`,
-      impactLabel: (v) => `${v.toLocaleString()} facing-days dark`,
+        `${plural(n, "audited outlet")} ${n === 1 ? "has" : "have"} a ${clientBrand.name} listing and had nothing on shelf at all — ${plural(v, "facing-day")} of a relationship that already exists.`,
+      impactLabel: (v) => `${plural(v, "facing-day")} dark`,
       formula: "outlets listing the client with zero client facings in stock",
       column: "Facing-days",
-      valueOf: (c) => c.impact.value.toLocaleString(),
+      valueOf: (c) => fmt(c.impact.value),
     }),
     ...range,
     ...rollup(range, {
@@ -1642,7 +1642,7 @@ export function generateInsights(view: MarketView): InsightReport {
       criticalOutlets: 100,
       headline: (n) => `${plural(n, "outlet")} carr${n === 1 ? "ies" : "y"} a thinner ${clientBrand.name} range than ${n === 1 ? "its" : "their"} format`,
       detail: (n, v) =>
-        `${n} audited outlets list at least two ${clientBrand.name} SKUs fewer than the median for their own channel — ${v} listings of headroom in doors the brand already sells to.`,
+        `${plural(n, "audited outlet")} ${n === 1 ? "lists" : "list"} at least two ${clientBrand.name} SKUs fewer than the median for its own channel — ${plural(v, "listing")} of headroom in doors the brand already sells to.`,
       impactLabel: (v) => `${v} SKU listings of headroom`,
       formula: "outlets ≥2 client SKUs below their own channel's median listing count",
       column: "SKUs short",

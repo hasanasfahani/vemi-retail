@@ -1,5 +1,6 @@
 "use client";
 
+import { LOCALE } from "@/lib/format";
 import { asOf } from "@/lib/market/asOf";
 import { useMemo } from "react";
 
@@ -58,14 +59,14 @@ export default function PosmTab({ view }: { view: MarketView }) {
   };
 
   /* ---------- what each chart found ---------- */
-  const basis = { asOf: asOf(view.month), base: `${p.checked.toLocaleString()} material checks` };
+  const basis = { asOf: asOf(view.month), base: `${p.checked.toLocaleString(LOCALE)} material checks` };
   const typeLow = p.byType[p.byType.length - 1];
   const typeSoWhat = typeLow
     ? `${typeLow.label} is the material most often missing: present in ${typeLow.value}% of the outlets where it was checked.`
     : "No material was checked in this view.";
   const govMost = [...p.byGovernorate].sort((x, y) => y.missing - x.missing)[0];
   const govSoWhat = govMost
-    ? `${govMost.label} has the most missing material (${govMost.missing.toLocaleString()} items), so a deployment run pays most there.`
+    ? `${govMost.label} has the most missing material (${govMost.missing.toLocaleString(LOCALE)} items), so a deployment run pays most there.`
     : "No governorate had material checked in this view.";
   const chLow = p.byChannel[p.byChannel.length - 1];
   const chSoWhat = chLow
@@ -173,7 +174,7 @@ export default function PosmTab({ view }: { view: MarketView }) {
               id: row.id,
               label: row.label,
               value: row.value,
-              meta: `${row.present.toLocaleString()} present of ${row.checked.toLocaleString()} checked`,
+              meta: `${row.present.toLocaleString(LOCALE)} present of ${row.checked.toLocaleString(LOCALE)} checked`,
               trailing: (
                 <StatusChip
                   band={rateBand(row.value, targets.posm)}
@@ -181,7 +182,7 @@ export default function PosmTab({ view }: { view: MarketView }) {
                   title={`${row.label}: where it was checked`}
                   detail={{
                     ...rateBandDetail(row.value, targets.posm),
-                    footnote: `${row.present.toLocaleString()} present of ${row.checked.toLocaleString()} checked. The denominator counts only the outlets where this material is expected — a cooler is not missing from a door that could never take one.`,
+                    footnote: `${row.present.toLocaleString(LOCALE)} present of ${row.checked.toLocaleString(LOCALE)} checked. The denominator counts only the outlets where this material is expected — a cooler is not missing from a door that could never take one.`,
                   }}
                 />
               ),

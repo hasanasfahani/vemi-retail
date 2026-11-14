@@ -11,6 +11,7 @@
    Findings that only restate a wider one are not here — they are the
    breakdown behind it. The count on each card says how many. */
 
+import { LOCALE } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import SectionHead from "@/components/market/SectionHead";
 import { monthShort } from "@/lib/market/asOf";
@@ -109,7 +110,7 @@ function Insights({ view }: { view: MarketView }) {
         <StatCard
           label="Findings"
           value={report.cards.length}
-          footnote={`Across ${view.posCount.toLocaleString()} audited outlets`}
+          footnote={`Across ${view.posCount.toLocaleString(LOCALE)} audited outlets`}
         />
         <StatCard
           label="High priority"

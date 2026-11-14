@@ -14,6 +14,7 @@
    a cut-off is a second chance to disagree with the first.
    ============================================================ */
 
+import { LOCALE } from "@/lib/format";
 import { SCORE_BANDS, BAND_LABEL, rateBand, scoreBand, type Band } from "@/components/market/ui/health";
 
 export type BandRow = {
@@ -160,12 +161,12 @@ export function distributionDetail(
   const order: Band[] = ["strong", "average", "attention", "critical"];
 
   return {
-    lead: `${usable.length.toLocaleString()} audited outlets, by where each one sits against the ${target}${unit} target.`,
+    lead: `${usable.length.toLocaleString(LOCALE)} audited outlets, by where each one sits against the ${target}${unit} target.`,
     rows: order.map((band) => {
       const n = counts.get(band) ?? 0;
       return {
         label: BAND_LABEL[band],
-        value: `${n.toLocaleString()} · ${r1((n / usable.length) * 100)}%`,
+        value: `${n.toLocaleString(LOCALE)} · ${r1((n / usable.length) * 100)}%`,
         band,
       };
     }),
@@ -200,20 +201,20 @@ export function countDetail(args: {
   const share = args.total === 0 ? 0 : r1((args.count / args.total) * 100);
 
   const rows: BandRow[] = [
-    { label: "Found", value: args.count.toLocaleString(), here: true },
-    { label: `Out of ${args.of}`, value: args.total.toLocaleString() },
+    { label: "Found", value: args.count.toLocaleString(LOCALE), here: true },
+    { label: `Out of ${args.of}`, value: args.total.toLocaleString(LOCALE) },
     { label: "Share", value: `${share}%` },
   ];
 
   if (args.against) {
     rows.push({
       label: args.against.label,
-      value: args.against.count.toLocaleString(),
+      value: args.against.count.toLocaleString(LOCALE),
     });
   }
 
   return {
-    lead: `${args.count.toLocaleString()} of ${args.total.toLocaleString()} ${args.of} — ${share}%.`,
+    lead: `${args.count.toLocaleString(LOCALE)} of ${args.total.toLocaleString(LOCALE)} ${args.of} — ${share}%.`,
     rows,
     footnote: args.footnote,
   };

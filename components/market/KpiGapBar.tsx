@@ -15,6 +15,7 @@
    issues; showing only the larger reads as reach the audit does not
    have, and showing only the smaller hides the work. */
 
+import { LOCALE } from "@/lib/format";
 import { Gauge } from "@/components/vemi/Gauge";
 import type { ReactNode } from "react";
 import InfoTip from "./ui/InfoTip";
@@ -118,11 +119,11 @@ export default function KpiGapBar({
         <div className="min-w-[200px]">
           <p className="vm-label">Issue scope</p>
           <p className="mt-2 text-base">
-            <span className="tnum text-[28px] leading-8">{affectedPos.toLocaleString()}</span>
+            <span className="tnum text-[28px] leading-8">{affectedPos.toLocaleString(LOCALE)}</span>
             <span className="ml-2 text-sm text-text-muted">affected POS</span>
           </p>
           <p className="mt-1 font-mono text-sm text-text">
-            {issues.toLocaleString()}
+            {issues.toLocaleString(LOCALE)}
             <span className="ml-1.5 font-sans text-text-muted">{issueNoun}</span>
           </p>
         </div>

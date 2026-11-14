@@ -1,5 +1,6 @@
 "use client";
 
+import { LOCALE } from "@/lib/format";
 import { asOf } from "@/lib/market/asOf";
 import { useMemo } from "react";
 
@@ -45,10 +46,10 @@ export default function AssortmentTab({ view }: { view: MarketView }) {
   const worstSku = a.penetration[a.penetration.length - 1];
 
   /* ---------- what each chart found ---------- */
-  const basis = { asOf: asOf(view.month), base: `${view.posCount.toLocaleString()} outlets` };
+  const basis = { asOf: asOf(view.month), base: `${view.posCount.toLocaleString(LOCALE)} outlets` };
   const thin = a.penetration[a.penetration.length - 1];
   const penSoWhat = thin
-    ? `${thin.label} is the thinnest line: listed in ${thin.value}% of audited outlets, missing from ${thin.missing.toLocaleString()}.`
+    ? `${thin.label} is the thinnest line: listed in ${thin.value}% of audited outlets, missing from ${thin.missing.toLocaleString(LOCALE)}.`
     : "No client line is listed in this view.";
   const chLow = a.byChannel[a.byChannel.length - 1];
   const chSoWhat = chLow
@@ -225,7 +226,7 @@ export default function AssortmentTab({ view }: { view: MarketView }) {
               id: row.id,
               label: row.label,
               value: row.value,
-              meta: `${row.listed} listed on average · ${row.required} expected in this format · ${row.outlets.toLocaleString()} outlets`,
+              meta: `${row.listed} listed on average · ${row.required} expected in this format · ${row.outlets.toLocaleString(LOCALE)} outlets`,
               trailing: (
                 <StatusChip
                   band={rateBand(row.value, targets.assortment)}

@@ -43,11 +43,14 @@ export default function KpiCard({
   basis,
 }: {
   label: string;
-  value: number;
+  /* Null when the scope has nothing to measure: the tile then says
+     "No reading" rather than reporting 0% and a Critical band. */
+  value: number | null;
   unit?: string;
   target: number;
   trend: number[];
-  delta: number;
+  /* Null when either cycle has no reading for this scope. */
+  delta: number | null;
   deltaFloor: number;
   href: string;
   band?: Band;
@@ -72,15 +75,17 @@ export default function KpiCard({
   /* The basis line: "As of 21 Sep 2026 · 742 outlets". */
   basis?: string;
 }) {
-  const resolved = band ?? rateBand(value, target);
-  const gap = Math.round((target - value) * 10) / 10;
+  const measured = value !== null;
+  const level = value ?? 0;
+  const resolved = band ?? rateBand(level, target);
+  const gap = Math.round((target - level) * 10) / 10;
   const met = gap <= 0;
 
   /* The track runs to the target, not to 100 — the reader is being
      asked about the distance to the goal, and a bar that always has
      empty space to the right of a met target reads as failure. */
-  const ceiling = Math.max(target, value) * 1.06;
-  const fill = Math.max(0, Math.min(100, (value / ceiling) * 100));
+  const ceiling = Math.max(target, level) * 1.06;
+  const fill = measured ? Math.max(0, Math.min(100, (level / ceiling) * 100)) : 0;
   const mark = Math.max(0, Math.min(100, (target / ceiling) * 100));
 
   return (
@@ -108,7 +113,7 @@ export default function KpiCard({
             <WatchEye
               kpi={watch.kpi}
               scope={watch.scope ?? {}}
-              value={value}
+              value={level}
               target={target}
               month={watch.month}
               size="sm"
@@ -119,8 +124,14 @@ export default function KpiCard({
 
       <div className="pointer-events-none flex items-end justify-between gap-3">
         <span className="vm-kpi__value">
-          {value}
-          {unit && <span className="vm-kpi__unit">{unit}</span>}
+          {measured ? (
+            <>
+              {value}
+              {unit && <span className="vm-kpi__unit">{unit}</span>}
+            </>
+          ) : (
+            <span className="text-text-muted">—</span>
+          )}
         </span>
         <TargetSpark points={trend} target={target} width={size === "hero" ? 140 : 112} height={size === "hero" ? 52 : 40} />
       </div>
@@ -128,18 +139,28 @@ export default function KpiCard({
       {/* value against target, drawn: the track runs past the target so
           a met goal does not read as an empty bar */}
       <div
-        className={`vm-gauge vm-gauge--${resolved} mt-1`}
+        className={`vm-gauge ${measured ? `vm-gauge--${resolved}` : ""} mt-1`}
         role="img"
-        aria-label={`${value}${unit} against a target of ${target}${unit}`}
+        aria-label={
+          measured
+            ? `${value}${unit} against a target of ${target}${unit}`
+            : `No reading against a target of ${target}${unit}`
+        }
       >
         <div className="vm-gauge__fill" style={{ width: `${fill}%` }} />
         <span className="vm-gauge__target" style={{ insetInlineStart: `${mark}%` }} />
       </div>
 
       <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-sm">
-        <span className={`font-medium ${met ? "text-delta-better" : "text-text"}`}>
-          {met ? `${Math.abs(gap)}${unit} above target` : `${gap}${unit} to target`}
-        </span>
+        {/* The distance between two rates is in points, not percent:
+            92.6% against a 95% target is 2.4 pts short, not "2.4%". */}
+        {measured ? (
+          <span className={`font-medium ${met ? "text-delta-better" : "text-text"}`}>
+            {met ? `${Math.abs(gap)} pts above target` : `${gap} pts to target`}
+          </span>
+        ) : (
+          <span className="font-medium text-text-muted">No reading in this scope</span>
+        )}
         <span className="font-mono text-xs text-text-muted">
           target {target}
           {unit}
@@ -149,22 +170,30 @@ export default function KpiCard({
       <div className="vm-kpi__meta">
         {/* Above the overlay link, so the chip can be hovered and
             focused without navigating. */}
-        <span className="relative z-10">
-          <StatusChip
-            band={resolved}
-            size="sm"
-            detail={
-              isScore
-                ? scoreBandDetail(value)
-                : spread && spread.length
-                  ? distributionDetail(spread, target, unit)
-                  : rateBandDetail(value, target, unit)
-            }
-            title={spread && spread.length && !isScore ? `${label}: where the market sits` : undefined}
-          />
-        </span>
+        {measured && (
+          <span className="relative z-10">
+            <StatusChip
+              band={resolved}
+              size="sm"
+              detail={
+                isScore
+                  ? scoreBandDetail(level)
+                  : spread && spread.length
+                    ? distributionDetail(spread, target, unit)
+                    : rateBandDetail(level, target, unit)
+              }
+              title={spread && spread.length && !isScore ? `${label}: where the market sits` : undefined}
+            />
+          </span>
+        )}
         <span className="pointer-events-none">
-          <Delta value={delta} floor={deltaFloor} better="up" label={deltaLabel ?? "vs the prior cycle"} />
+          {delta === null ? (
+            <span className="mono text-xs text-text-muted">
+              No comparison {deltaLabel ?? "vs the prior cycle"}
+            </span>
+          ) : (
+            <Delta value={delta} floor={deltaFloor} better="up" label={deltaLabel ?? "vs the prior cycle"} />
+          )}
         </span>
       </div>
 

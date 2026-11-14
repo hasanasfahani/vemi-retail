@@ -92,9 +92,17 @@ export default function MarketMap({
         scrollWheelZoom: false,
         attributionControl: true,
       });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: "© OpenStreetMap contributors",
-        maxZoom: 18,
+      /* A basemap with no place names (plan D7). The standard OSM tiles
+         print each country's names in its own language, so the default
+         frame over Iraq showed Hebrew city labels to the west, and
+         tile.openstreetmap.org is not meant for production traffic.
+         The outlets and governorates on top carry the names that
+         matter. CARTO's terms must be confirmed before production
+         (docs/DASHBOARD-UI-PLAN.md §7). */
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png", {
+        attribution: "© OpenStreetMap contributors © CARTO",
+        subdomains: "abcd",
+        maxZoom: 19,
       }).addTo(created);
       map.current = created;
       setReady(true);

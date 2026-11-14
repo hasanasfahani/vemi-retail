@@ -16,6 +16,7 @@
    convertible, so the card states the unit rather than normalising
    findings into a single invented score. */
 
+import { LOCALE } from "@/lib/format";
 import type { DecisionInsight } from "@/lib/market/insightModel";
 import { OUTCOME_LABEL } from "@/lib/market/insightModel";
 import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
@@ -83,7 +84,7 @@ export default function InsightCard({
         {/* The count, not the rule's own scope wording, so every card
             prints the same field in the same corner. */}
         <span className="shrink-0 font-mono text-xs text-text-muted">
-          {insight.scope.outlets.toLocaleString()} {insight.scope.outlets === 1 ? "outlet" : "outlets"}
+          {insight.scope.outlets.toLocaleString(LOCALE)} {insight.scope.outlets === 1 ? "outlet" : "outlets"}
         </span>
       </div>
 

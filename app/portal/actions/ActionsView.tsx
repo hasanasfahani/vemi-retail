@@ -19,6 +19,7 @@
    follow-up and the change together rather than leaving a filtered row
    list under an unfiltered headline. */
 
+import { LOCALE } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
@@ -127,7 +128,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
         eyebrow={`${contract.country} · ${contract.category} · Follow-up audits`}
         title={
           stats.posRequested > 0
-            ? `${stats.posRevisited.toLocaleString()} of ${stats.posRequested.toLocaleString()} requested outlets have been revisited.`
+            ? `${stats.posRevisited.toLocaleString(LOCALE)} of ${stats.posRequested.toLocaleString(LOCALE)} requested outlets have been revisited.`
             : "No follow-up audit is live yet."
         }
         description="Gaps you asked Vemi to check again, and whether the fix held. Verification comes only from re-running the rule that raised the request."
@@ -298,8 +299,8 @@ function RequestRows({
           </p>
         </td>
         <td className="px-3 py-2.5 align-top">
-          <p className="mono text-text">{row.scope.affectedPos.toLocaleString()} POS</p>
-          <p className="mono text-xs text-text-muted">{row.scope.issues.toLocaleString()} issues</p>
+          <p className="mono text-text">{row.scope.affectedPos.toLocaleString(LOCALE)} POS</p>
+          <p className="mono text-xs text-text-muted">{row.scope.issues.toLocaleString(LOCALE)} issues</p>
         </td>
         <td className="px-3 py-2.5 align-top">
           <span className="mono text-text">

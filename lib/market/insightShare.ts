@@ -10,6 +10,7 @@
    same numbers.
    ============================================================ */
 
+import { LOCALE } from "@/lib/format";
 import type { DecisionInsight } from "./insightModel";
 import { OUTCOME_LABEL } from "./insightModel";
 import { monthLabel } from "./index";
@@ -24,7 +25,7 @@ export function mailtoFor(insight: DecisionInsight, month: string, url: string):
     insight.headline,
     "",
     insight.impact.label,
-    `${insight.scope.outlets.toLocaleString()} ${
+    `${insight.scope.outlets.toLocaleString(LOCALE)} ${
       insight.scope.outlets === 1 ? "outlet" : "outlets"
     } · ${insight.scope.label} · ${monthLabel(month)}`,
     "",

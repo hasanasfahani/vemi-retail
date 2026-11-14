@@ -14,6 +14,7 @@
    filtered view. If a number appears twice on this screen it is the
    same number, read twice from the same place. */
 
+import { LOCALE } from "@/lib/format";
 import { useMemo } from "react";
 import Drawer from "./ui/Drawer";
 import DataTable, { type Column } from "./ui/DataTable";
@@ -211,7 +212,7 @@ export default function InsightDrawer({
                   <tr key={i} className="border-b border-line last:border-0">
                     {row.map((cell, j) => (
                       <td key={j} className="px-3 py-1.5 text-text">
-                        {typeof cell === "number" ? cell.toLocaleString() : cell}
+                        {typeof cell === "number" ? cell.toLocaleString(LOCALE) : cell}
                       </td>
                     ))}
                   </tr>

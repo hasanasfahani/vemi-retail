@@ -9,6 +9,7 @@
    Every tab reads the same filtered view. The five are different
    questions about one month of fieldwork, not five datasets. */
 
+import { LOCALE } from "@/lib/format";
 import { useCallback } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import PageShell from "@/components/market/PageShell";
@@ -82,7 +83,7 @@ function Performance({ view }: { view: MarketView }) {
       <PageHeader
         eyebrow={`${scopeName} · ${contract.category} · ${monthShort(view.month)}`}
         title={title}
-        description={`How ${clientBrand.name} executes on the shelf across ${view.posCount.toLocaleString()} audited outlets, one measure per tab.`}
+        description={`How ${clientBrand.name} executes on the shelf across ${view.posCount.toLocaleString(LOCALE)} audited outlets, one measure per tab.`}
       />
       <Tabs tabs={TABS} active={active} onChange={setTab} label="Performance measures" />
       {/* Availability and Shelf & visibility are the open modules; the

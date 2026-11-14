@@ -19,6 +19,7 @@
    than a rewrite.
    ============================================================ */
 
+import { LOCALE } from "@/lib/format";
 import type { ReactNode } from "react";
 import {
   DotPlot, GapBars, Heatmap, RankedBars, ShareDonut, SplitBars, StackedBars,
@@ -208,7 +209,7 @@ export const BLOCKS: BlockDef[] = [
             id: row.id,
             label: row.label,
             value: row.value,
-            meta: `${row.listings.toLocaleString()} listings across ${row.outlets} outlets`,
+            meta: `${row.listings.toLocaleString(LOCALE)} listings across ${row.outlets} outlets`,
           }))}
           max={100}
           par={targets.availability}
@@ -294,7 +295,7 @@ export const BLOCKS: BlockDef[] = [
         <ShareDonut
           palette="category"
           slices={a.byReason.map((row) => ({ id: row.id, name: row.name, value: row.value }))}
-          centerValue={a.gaps.toLocaleString()}
+          centerValue={a.gaps.toLocaleString(LOCALE)}
           centerLabel="gaps"
         />
       );
@@ -590,7 +591,7 @@ export const BLOCKS: BlockDef[] = [
             id: row.id,
             label: row.label,
             value: row.value,
-            meta: `${row.present.toLocaleString()} present of ${row.checked.toLocaleString()} checked`,
+            meta: `${row.present.toLocaleString(LOCALE)} present of ${row.checked.toLocaleString(LOCALE)} checked`,
           }))}
           max={100}
           par={targets.posm}
@@ -809,7 +810,7 @@ export const BLOCKS: BlockDef[] = [
           id: row.governorateId,
           label: row.name,
           value: row.score,
-          meta: `${row.outlets.toLocaleString()} audited · weakest: ${row.weakest.label}`,
+          meta: `${row.outlets.toLocaleString(LOCALE)} audited · weakest: ${row.weakest.label}`,
         }))}
         max={100}
         par={targets.score}

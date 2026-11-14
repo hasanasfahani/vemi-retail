@@ -10,6 +10,7 @@
    "On track" is arithmetic, not a mood: outlets remaining ÷ days
    remaining against the rate achieved so far. */
 
+import { LOCALE } from "@/lib/format";
 import { BandChip } from "@/components/vemi/BandChip";
 import { Gauge } from "@/components/vemi/Gauge";
 
@@ -50,13 +51,13 @@ export default function CoverageRing({
           ))}
         </div>
         <span className="mono mt-2 text-xs text-text-muted">
-          {audited.toLocaleString()} / {contracted.toLocaleString()}
+          {audited.toLocaleString(LOCALE)} / {contracted.toLocaleString(LOCALE)}
         </span>
       </div>
 
       <div className="min-w-[220px] flex-1">
         <p className="font-sans text-lg font-semibold tracking-tight text-text">
-          {audited.toLocaleString()} of {contracted.toLocaleString()} outlets audited
+          {audited.toLocaleString(LOCALE)} of {contracted.toLocaleString(LOCALE)} outlets audited
         </p>
         <p className="mt-2">
           <BandChip band={onTrack ? "strong" : "attention"} label={`${pct}% coverage · ${onTrack ? "on track" : "behind plan"}`} />
@@ -64,7 +65,7 @@ export default function CoverageRing({
 
         <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
           {[
-            { k: "Remaining", v: remaining.toLocaleString(), s: "outlets" },
+            { k: "Remaining", v: remaining.toLocaleString(LOCALE), s: "outlets" },
             { k: "Days left", v: daysRemaining, s: "in the cycle" },
             { k: "Rate so far", v: perDaySoFar, s: "outlets / day" },
             { k: "Rate needed", v: perDayRequired, s: "outlets / day" },

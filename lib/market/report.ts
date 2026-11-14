@@ -12,6 +12,7 @@
    figures should get the figures.
    ============================================================ */
 
+import { LOCALE } from "@/lib/format";
 import {
   clientBrand, governorates, governorateName, contract, monthLabel,
 } from "./index";
@@ -232,4 +233,4 @@ export const reportFileName = (report: Report) =>
   `vemi-${contract.brand.toLowerCase()}-${report.month}-report`;
 
 export const headline = (report: Report) =>
-  `${clientBrand.name} scored ${report.score.value}/100 across ${report.coverage.audited.toLocaleString()} audited outlets, with ${formatIqd(report.exposed)} IQD of modelled value in the top five opportunities.`;
+  `${clientBrand.name} scored ${report.score.value}/100 across ${report.coverage.audited.toLocaleString(LOCALE)} audited outlets, with ${formatIqd(report.exposed)} IQD of modelled value in the top five opportunities.`;

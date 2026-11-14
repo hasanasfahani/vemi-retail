@@ -8,6 +8,7 @@
    Every bubble is labelled on the plot, so identity never rests on
    colour alone. */
 
+import { LOCALE } from "@/lib/format";
 import {
   CartesianGrid, Cell, ResponsiveContainer, Scatter, ScatterChart,
   Tooltip, XAxis, YAxis, ZAxis, LabelList,
@@ -57,7 +58,7 @@ export default function BubbleScatter({
           <XAxis
             type="number" dataKey="x" name={xLabel} domain={pad(xs, 0.18)}
             {...AXIS}
-            tickFormatter={(v: number) => `${Math.round(v).toLocaleString()}${xUnit}`}
+            tickFormatter={(v: number) => `${Math.round(v).toLocaleString(LOCALE)}${xUnit}`}
             label={{
               value: xLabel, position: "insideBottom", offset: -12,
               fill: "var(--vm-text-muted)", fontSize: 12, fontFamily: "var(--vm-font-mono)",
@@ -76,7 +77,7 @@ export default function BubbleScatter({
               <ChartTooltip
                 format={(value, name) =>
                   name === xLabel
-                    ? `${Math.round(value).toLocaleString()}${xUnit}`
+                    ? `${Math.round(value).toLocaleString(LOCALE)}${xUnit}`
                     : `${value}%`
                 }
               />

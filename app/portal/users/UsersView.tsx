@@ -12,6 +12,7 @@
    are Vemi's field team, not the client's staff, and conflating the
    two would misrepresent who works for whom. */
 
+import { LOCALE } from "@/lib/format";
 import { useEffect, useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
 import { Card, DataTable, StatCard, Toasts, useToasts, type Column } from "@/components/market/ui";
@@ -186,7 +187,7 @@ function Users({ view }: { view: MarketView }) {
                   {auditor.governorates.map((c) => governorates.find((x) => x.id === c)?.name ?? c).join(" · ")}
                 </p>
                 <p className="mono mt-1 text-xs text-text-muted">
-                  {covered.toLocaleString()} visits this cycle
+                  {covered.toLocaleString(LOCALE)} visits this cycle
                 </p>
               </li>
             );

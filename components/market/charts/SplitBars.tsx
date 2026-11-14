@@ -17,6 +17,7 @@
    items that gap represents. The two belong on the same page, on
    different cards, answering different halves of the same problem. */
 
+import { LOCALE } from "@/lib/format";
 import type { ReactNode } from "react";
 
 export type SplitRow = {
@@ -76,7 +77,7 @@ export default function SplitBars({
                 </span>
                 <span className="flex shrink-0 items-baseline gap-2">
                   <span className="mono text-sm font-semibold text-text">
-                    {missing.toLocaleString()}
+                    {missing.toLocaleString(LOCALE)}
                     {unit} {missingLabel.toLowerCase()}
                   </span>
                   <span className="mono text-xs text-text-muted">{share}% there</span>
@@ -86,7 +87,7 @@ export default function SplitBars({
                 className="mt-1.5 h-2.5 overflow-hidden rounded-[3px] border border-line-strong bg-bg"
                 style={{ width: `${Math.max(4, width)}%` }}
                 role="img"
-                aria-label={`${row.label}: ${row.present.toLocaleString()} of ${row.total.toLocaleString()} present, ${missing.toLocaleString()} missing`}
+                aria-label={`${row.label}: ${row.present.toLocaleString(LOCALE)} of ${row.total.toLocaleString(LOCALE)} present, ${missing.toLocaleString(LOCALE)} missing`}
               >
                 <div
                   className="h-full bg-chart-1"

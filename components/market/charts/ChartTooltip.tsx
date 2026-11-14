@@ -5,6 +5,7 @@
    Ink with the series swatch beside them — a value stays legible
    whatever its series colour is. */
 
+import { LOCALE } from "@/lib/format";
 import type { TooltipContentProps } from "recharts";
 
 export type Fmt = (value: number, name: string) => string;
@@ -26,7 +27,7 @@ export default function ChartTooltip({
             />
             <span className="text-text-muted">{row.name}</span>
             <span className="mono ml-auto pl-3 font-semibold text-text">
-              {format ? format(Number(row.value), String(row.name)) : Number(row.value).toLocaleString()}
+              {format ? format(Number(row.value), String(row.name)) : Number(row.value).toLocaleString(LOCALE)}
             </span>
           </li>
         ))}

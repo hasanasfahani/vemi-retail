@@ -37,7 +37,7 @@ import SectionHead from "@/components/market/SectionHead";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { AlertChip } from "@/components/vemi/AlertChip";
 import { ChartCard } from "@/components/vemi/ChartCard";
-import { asOf, vsPrior, monthShort } from "@/lib/market/asOf";
+import { asOf, vsPrior, monthShort, priorMonthId } from "@/lib/market/asOf";
 import { RankedBars } from "@/components/market/charts";
 import { scoreBand, rateBand, type Band } from "@/components/market/ui/health";
 import { topCards, type DecisionInsight } from "@/lib/market/insightModel";
@@ -49,9 +49,13 @@ import {
   isPortfolio, portfolioHealth, portfolioScore, BAND_WORD,
 } from "@/lib/market/brandHealth";
 import { governorateHealth } from "@/lib/market/governorateHealth";
-import { applyFilters, type MarketView } from "@/lib/market/filters";
 import {
-  governorates, governorateName, clientBrand, contract, loadMonth, trends,
+  EMPTY_FILTERS, FILTER_KEYS, applyFilters, filtersToQuery, kpiMovement, kpiReadings,
+  type KpiKey, type MarketView,
+} from "@/lib/market/filters";
+import { count, fmt, possessive } from "@/lib/format";
+import {
+  governorateName, clientBrand, contract, loadMonth, monthLabel, trends,
 } from "@/lib/market";
 import type { MonthData } from "@/lib/market/types";
 import type { Targets } from "@/lib/market/settings";
@@ -74,9 +78,6 @@ function metricsFor(targets: Targets) {
     { id: "price" as const, label: KPI_NAME.price, unit: "%", target: targets.price },
   ];
 }
-
-/* The cycle the health cards compare against. */
-const PRIOR = "2026-08";
 
 /* What each headline figure actually counts. Written out because a
    rate without its denominator is a number a reader has to take on
@@ -177,19 +178,25 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
     };
   }, [view]);
 
-  /* Last cycle's rows, for the movement figure on each ring. They are
+  /* The cycle before the one on screen, for every movement figure on
+     the page: the KPI tiles, the brand rings and the city cards. It
+     follows the month filter, so a reader looking at August is shown
+     August against July, not August against itself. The rows are
      fetched rather than shipped, so the cards state a level first and
      gain their delta a moment later. */
-  const [prior, setPrior] = useState<MonthData | null>(null);
+  const priorId = priorMonthId(view.month);
+  const [loaded, setLoaded] = useState<MonthData | null>(null);
   useEffect(() => {
+    if (!priorId) return;
     let live = true;
-    loadMonth(PRIOR).then((held) => {
-      if (live) setPrior(held);
+    loadMonth(priorId).then((held) => {
+      if (live) setLoaded(held);
     });
     return () => {
       live = false;
     };
-  }, []);
+  }, [priorId]);
+  const prior = priorId && loaded?.month === priorId ? loaded : null;
 
   /* Brand health is computed WITHOUT the brand and SKU filters, and
      deliberately so: the section is the company's portfolio, and a
@@ -204,7 +211,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
   const priorPortfolioView = useMemo(
     () =>
       prior
-        ? applyFilters({ ...view.filters, brands: [], skus: [], month: PRIOR }, prior)
+        ? applyFilters({ ...view.filters, brands: [], skus: [], month: prior.month }, prior)
         : null,
     [view.filters, prior]
   );
@@ -212,7 +219,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
      brand filter is set — unlike the portfolio section, which is about
      the company's brands and cannot be narrowed to one of them. */
   const priorView = useMemo(
-    () => (prior ? applyFilters({ ...view.filters, month: PRIOR }, prior) : null),
+    () => (prior ? applyFilters({ ...view.filters, month: prior.month }, prior) : null),
     [view.filters, prior]
   );
 
@@ -264,12 +271,40 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
     };
   }, [view]);
 
-  /* The trailing six months of each KPI, for the sparklines. Market
-     breadth, not the core panel: these tiles state levels, and levels
-     come from every outlet audited. */
+  /* Each tile's reading, with "nothing measured in this scope" kept
+     apart from zero, and its movement against the SAME scope a cycle
+     earlier. Both used to come from the national trend line, so a
+     Baghdad tile showed Baghdad's level beside Iraq's movement. */
+  const readings = useMemo(() => kpiReadings(view), [view]);
+  const movement = useMemo(
+    () => kpiMovement(readings, priorView ? kpiReadings(priorView) : null),
+    [readings, priorView]
+  );
+
+  /* The closed cycles before this one, ending on the tile's own
+     figure, for the sparklines. Market breadth, not the core panel:
+     these tiles state levels, and levels come from every outlet
+     audited. A trend line exists for the whole market, one
+     governorate or one channel; any narrower scope has no line, so the
+     tile shows none rather than borrowing the national one. Planned
+     cycles are never drawn: the line stops at the month on screen. */
   const series = useMemo(() => {
-    const of = (key: "score" | "availability" | "shelfShare" | "assortment" | "price" | "posm") =>
-      trends.market.map((p) => p[key]);
+    const f = view.filters;
+    const narrowed = f.retailers.length > 0 || f.brands.length > 0 || f.skus.length > 0;
+    const line = narrowed
+      ? null
+      : f.governorates.length === 0 && f.channels.length === 0
+        ? trends.market
+        : f.governorates.length === 1 && f.channels.length === 0
+          ? trends.byGovernorate[f.governorates[0]]
+          : f.channels.length === 1 && f.governorates.length === 0
+            ? trends.byChannel[f.channels[0]]
+            : null;
+    const closed = (line ?? []).filter((p) => p.month < view.month);
+    const of = (key: KpiKey) => {
+      const now = readings[key];
+      return line && now !== null ? [...closed.map((p) => p[key]), now] : [];
+    };
     return {
       score: of("score"),
       availability: of("availability"),
@@ -278,7 +313,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       price: of("price"),
       posm: of("posm"),
     };
-  }, []);
+  }, [view, readings]);
 
   const points = useMemo<MapPoint[]>(() => {
     const scoreById = new Map(view.scores.map((s) => [s.posId, s]));
@@ -313,45 +348,34 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
     return counts;
   }, [points]);
 
+  /* The comparison reads the governorate cards' own figures rather
+     than averaging outlet scores itself. It used to take the mean of
+     per-outlet scores, a different statistic from the card composite,
+     so the same city could be 85 and fourth on its card and 83.3 and
+     first in the bars beneath it. Now the composite, its components and
+     the KPI tiles share one definition each. */
   const governorateRows = useMemo(() => {
     const metric = METRICS.find((m) => m.id === governorateMetric)!;
-    const scoreById = new Map(view.scores.map((s) => [s.posId, s]));
-    return governorates
-      .map((city) => {
-        const outlets = view.outlets.filter((p) => p.governorateId === city.id);
-        const values = outlets.flatMap((p) => {
-          const s = scoreById.get(p.id);
-          const v = s ? s[governorateMetric] : null;
-          return v === null || v === undefined ? [] : [v];
-        });
-        const mean = values.length
-          ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10
-          : 0;
+    return governorateHealthRows
+      .map((row) => {
+        const value =
+          governorateMetric === "score"
+            ? row.score
+            : governorateMetric === "shelfShare"
+              ? row.share
+              : row.components.find((c) => c.id === governorateMetric)?.score ?? 0;
         return {
-          id: city.id,
-          label: city.name,
-          value: mean,
-          outlets: outlets.length,
-          band: governorateMetric === "score" ? scoreBand(mean) : rateBand(mean, metric.target),
+          id: row.governorateId,
+          label: row.name,
+          value,
+          outlets: row.outlets,
+          band: governorateMetric === "score" ? scoreBand(value) : rateBand(value, metric.target),
         };
       })
-      .filter((row) => row.outlets > 0)
       .sort((a, b) => b.value - a.value);
-  }, [view, governorateMetric, METRICS]);
+  }, [governorateHealthRows, governorateMetric, METRICS]);
 
   const metricOf = (id: MetricId) => METRICS.find((m) => m.id === id)!;
-
-  /* Month-over-month movement for a KPI tile, from the market trend
-     line. Each tile pairs it with the detection floor for that measure,
-     so anything the panel cannot resolve reads as flat. */
-  const move = (key: keyof (typeof trends.market)[number]) => {
-    const line = trends.market;
-    if (line.length < 2) return 0;
-    const last = line[line.length - 1][key];
-    const prior = line[line.length - 2][key];
-    if (typeof last !== "number" || typeof prior !== "number") return 0;
-    return Math.round((last - prior) * 10) / 10;
-  };
 
   /* ---------- the page's words, computed from the same view ----------
      The title states the decision (brand copy: lead with the finding,
@@ -361,13 +385,15 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
     view.filters.governorates.length === 1 ? governorateName(view.filters.governorates[0]) : contract.country;
   const kpiGaps = (
     [
-      { id: "availability", label: KPI_NAME.availability, value: view.kpi.availability, target: targets.availability, unit: "%" },
-      { id: "shelfShare", label: KPI_NAME.shelfShare, value: view.client?.share ?? 0, target: targets.shelfShare, unit: "%" },
-      { id: "assortment", label: KPI_NAME.assortment, value: view.kpi.assortment, target: targets.assortment, unit: "%" },
-      { id: "price", label: KPI_NAME.price, value: view.kpi.price, target: targets.price, unit: "%" },
-      { id: "posm", label: KPI_NAME.posm, value: view.kpi.posm, target: targets.posm, unit: "%" },
+      { id: "availability", label: KPI_NAME.availability, value: readings.availability, target: targets.availability, unit: "%" },
+      { id: "shelfShare", label: KPI_NAME.shelfShare, value: readings.shelfShare, target: targets.shelfShare, unit: "%" },
+      { id: "assortment", label: KPI_NAME.assortment, value: readings.assortment, target: targets.assortment, unit: "%" },
+      { id: "price", label: KPI_NAME.price, value: readings.price, target: targets.price, unit: "%" },
+      { id: "posm", label: KPI_NAME.posm, value: readings.posm, target: targets.posm, unit: "%" },
     ] as const
   )
+    /* A measure with no reading in this scope has no gap to rank. */
+    .flatMap((k) => (k.value === null ? [] : [{ ...k, value: k.value }]))
     .map((k) => ({ ...k, gap: Math.round((k.target - k.value) * 10) / 10 }))
     /* Ranked by the gap relative to its own target, so a 7-point miss
        on a 95 target and a 7-point miss on a 40 target are not equal. */
@@ -386,26 +412,102 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
   }
   const criticalTotal = [...criticalByGov.values()].reduce((a, b) => a + b, 0);
   const worstGov = [...criticalByGov.entries()].sort((a, b) => b[1] - a[1])[0];
-  const basis = `${asOf(view.month)} · ${view.posCount.toLocaleString()} outlets`;
-  const deltaLabel = vsPrior(contract.currentMonth);
+  /* Where the critical outlets are, in words that survive a count of
+     one and a view already narrowed to one governorate (where naming it
+     again says nothing). */
+  const worstGovName = worstGov ? governorateName(worstGov[0]) : "";
+  const singleGov = view.filters.governorates.length === 1;
+  const criticalWhere =
+    !worstGov || singleGov
+      ? ""
+      : criticalByGov.size > 1
+        ? `, ${fmt(worstGov[1])} in ${worstGovName}`
+        : criticalTotal === 1
+          ? `, in ${worstGovName}`
+          : `, all in ${worstGovName}`;
+  const basis = `${asOf(view.month)} · ${count(view.posCount, "outlet")}`;
+  const deltaLabel = vsPrior(view.month);
 
   const mapMetricDef = metricOf(mapMetric);
   const mapSoWhat =
     bandCounts.critical > 0
-      ? `${bandCounts.critical.toLocaleString()} of ${points.length.toLocaleString()} outlets are critical on ${mapMetricDef.label.toLowerCase()}${
-          worstGov && mapMetric === "score" ? `; ${governorateName(worstGov[0])} holds ${worstGov[1]} of them` : ""
+      ? `${fmt(bandCounts.critical)} of ${count(points.length, "outlet")} ${bandCounts.critical === 1 ? "is" : "are"} critical on ${mapMetricDef.label.toLowerCase()}${
+          worstGov && mapMetric === "score" && !singleGov
+            ? criticalByGov.size > 1
+              ? `; ${worstGovName} holds ${fmt(worstGov[1])} of them`
+              : bandCounts.critical === 1
+                ? `, in ${worstGovName}`
+                : `, all of them in ${worstGovName}`
+            : ""
         }.`
-      : `No outlet is critical on ${mapMetricDef.label.toLowerCase()}; ${bandCounts.attention.toLocaleString()} need attention.`;
+      : `No outlet is critical on ${mapMetricDef.label.toLowerCase()}; ${
+          bandCounts.attention === 0
+            ? "none needs attention"
+            : `${fmt(bandCounts.attention)} ${bandCounts.attention === 1 ? "needs" : "need"} attention`
+        }.`;
 
   const compareDef = metricOf(governorateMetric);
+  /* The composite is a whole number on its card; rates hold one
+     decimal, fixed, so a column never reads 83 above 83.2. */
+  const compareDigits = governorateMetric === "score" ? 0 : 1;
+  const shown = (v: number) => `${fmt(v, compareDigits)}${compareDef.unit}`;
   const lowest = governorateRows[governorateRows.length - 1];
   const highest = governorateRows[0];
+  const compareGap = lowest ? Math.abs(Math.round((compareDef.target - lowest.value) * 10) / 10) : 0;
   const compareSoWhat =
-    lowest && highest
-      ? `${lowest.label} is lowest on ${compareDef.label.toLowerCase()} at ${lowest.value}${compareDef.unit}, ${Math.abs(
-          Math.round((compareDef.target - lowest.value) * 10) / 10
-        )} ${lowest.value < compareDef.target ? "below" : "above"} the ${compareDef.target}${compareDef.unit} target; ${highest.label} leads at ${highest.value}${compareDef.unit}.`
-      : "No governorate has audited outlets in this view.";
+    governorateRows.length > 1 && lowest && highest
+      ? `${lowest.label} is lowest on ${compareDef.label.toLowerCase()} at ${shown(lowest.value)}, ${fmt(compareGap)} pts ${lowest.value < compareDef.target ? "below" : "above"} the ${compareDef.target}${compareDef.unit} target; ${highest.label} leads at ${shown(highest.value)}.`
+      : governorateRows.length === 1 && highest
+        ? `${highest.label} is the only governorate in this view, at ${shown(highest.value)} against the ${compareDef.target}${compareDef.unit} target.`
+        : "No governorate has audited outlets in this view.";
+
+  /* ---------- nothing audited in this scope ----------
+     An empty view used to render the whole dashboard over zeros: a
+     headline 95 pts short, six Critical tiles, coverage "on track" at
+     0 / 0. It now says what is missing and offers the way out. */
+  if (view.posCount === 0) {
+    const filtered = FILTER_KEYS.some((k) => view.filters[k].length > 0);
+    const cycle = monthLabel(view.month);
+    const title = !filtered
+      ? `No outlet has been audited in ${cycle} yet`
+      : view.inScopeCount === 0
+        ? "No outlet matches these filters"
+        : `No outlet in this view has been audited in ${cycle} yet`;
+    const lead = !filtered
+      ? `The cycle covers ${count(view.inScopeCount, "contracted outlet")}. Figures appear here as the first audits are submitted.`
+      : view.inScopeCount === 0
+        ? "No outlet in the panel fits this combination of governorate, channel and retailer, so there is nothing to measure. Remove a filter or start again."
+        : `${count(view.inScopeCount, "outlet")} ${view.inScopeCount === 1 ? "matches" : "match"} these filters, and none has been audited this cycle, so there is nothing to measure yet.`;
+    return (
+      <PageHeader
+        eyebrow={`${scopeName} · ${contract.category} · ${monthShort(view.month)}`}
+        title={title}
+        description={lead}
+        actions={
+          <>
+            {filtered && (
+              <Link
+                href={`/portal${filtersToQuery({ ...EMPTY_FILTERS, month: view.filters.month })}`}
+                className={buttonClass("secondary")}
+              >
+                Reset filters
+              </Link>
+            )}
+            {/* Last cycle only helps where there are outlets to have
+                audited; a filter that matches none matches none then too. */}
+            {priorId && view.inScopeCount > 0 && (
+              <Link
+                href={`/portal${filtersToQuery({ ...view.filters, month: priorId })}`}
+                className={buttonClass(filtered ? "text" : "secondary")}
+              >
+                See {monthShort(priorId)}
+              </Link>
+            )}
+          </>
+        }
+      />
+    );
+  }
 
   return (
     <div className="flex flex-col gap-12">
@@ -413,13 +515,13 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         <PageHeader
           eyebrow={`${scopeName} · ${contract.category} · ${monthShort(view.month)}`}
           title={headline}
-          description={`Where ${contract.clientShort} is winning and losing the shelf across ${view.posCount.toLocaleString()} audited outlets, and what to fix first.`}
+          description={`Where ${contract.clientShort} is winning and losing the shelf across ${count(view.posCount, "audited outlet")}, and what to fix first.`}
         />
         {criticalTotal > 0 && (
           <div>
             <AlertChip band="critical">
-              Critical · {criticalTotal.toLocaleString()} outlets
-              {worstGov ? `, ${worstGov[1]} in ${governorateName(worstGov[0])}` : ""}
+              Critical · {count(criticalTotal, "outlet")}
+              {criticalWhere}
             </AlertChip>
           </div>
         )}
@@ -445,7 +547,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
           actions={
             <InfoTip label="How these figures are measured">
               Each tile is a rate over what was actually observed this cycle across{" "}
-              {view.posCount.toLocaleString()} audited outlets, with the target drawn on the track
+              {count(view.posCount, "audited outlet")}, with the target drawn on the track
               and through the trend. {EXPLAIN.movement}
             </InfoTip>
           }
@@ -453,14 +555,14 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         {/* Hero row: the three measures the business is judged on, at the
             brand's 56px. The rest sit in a compact row beneath. */}
         <div className="grid gap-6 lg:grid-cols-3">
-          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.availability} label={KPI_NAME.availability} value={view.kpi.availability} target={targets.availability} trend={series.availability} spread={spread.availability} watch={{ kpi: "availability", month: view.month }} delta={move("availability")} deltaFloor={1.73} href="/portal/performance?tab=availability" />
-          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.shelfShare} label={KPI_NAME.shelfShare} value={view.client?.share ?? 0} target={targets.shelfShare} trend={series.shelfShare} spread={spread.shelfShare} watch={{ kpi: "shelfShare", month: view.month }} delta={move("shelfShare")} deltaFloor={1.81} href="/portal/performance?tab=shelf" />
-          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} isScore explain={EXPLAIN.score} label={KPI_NAME.score} value={view.kpi.score} unit="" target={targets.score} trend={series.score} watch={{ kpi: "score", month: view.month }} delta={move("score")} deltaFloor={1.8} band={scoreBand(view.kpi.score)} href="/portal/performance" />
+          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.availability} label={KPI_NAME.availability} value={readings.availability} target={targets.availability} trend={series.availability} spread={spread.availability} watch={{ kpi: "availability", month: view.month }} delta={movement.availability} deltaFloor={1.73} href="/portal/performance?tab=availability" />
+          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.shelfShare} label={KPI_NAME.shelfShare} value={readings.shelfShare} target={targets.shelfShare} trend={series.shelfShare} spread={spread.shelfShare} watch={{ kpi: "shelfShare", month: view.month }} delta={movement.shelfShare} deltaFloor={1.81} href="/portal/performance?tab=shelf" />
+          <KpiCard size="hero" basis={basis} deltaLabel={deltaLabel} isScore explain={EXPLAIN.score} label={KPI_NAME.score} value={readings.score} unit="" target={targets.score} trend={series.score} watch={{ kpi: "score", month: view.month }} delta={movement.score} deltaFloor={1.8} band={readings.score === null ? undefined : scoreBand(readings.score)} href="/portal/performance" />
         </div>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.assortment} label={KPI_NAME.assortment} value={view.kpi.assortment} target={targets.assortment} trend={series.assortment} spread={spread.assortment} watch={{ kpi: "assortment", month: view.month }} delta={move("assortment")} deltaFloor={1.8} href="/portal/performance?tab=assortment" />
-          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.price} label={KPI_NAME.price} value={view.kpi.price} target={targets.price} trend={series.price} spread={spread.price} watch={{ kpi: "price", month: view.month }} delta={move("price")} deltaFloor={1.8} href="/portal/performance?tab=pricing" />
-          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.posm} label={KPI_NAME.posm} value={view.kpi.posm} target={targets.posm} trend={series.posm} spread={spread.posm} watch={{ kpi: "posm", month: view.month }} delta={move("posm")} deltaFloor={1.8} href="/portal/performance?tab=posm" />
+          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.assortment} label={KPI_NAME.assortment} value={readings.assortment} target={targets.assortment} trend={series.assortment} spread={spread.assortment} watch={{ kpi: "assortment", month: view.month }} delta={movement.assortment} deltaFloor={1.8} href="/portal/performance?tab=assortment" />
+          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.price} label={KPI_NAME.price} value={readings.price} target={targets.price} trend={series.price} spread={spread.price} watch={{ kpi: "price", month: view.month }} delta={movement.price} deltaFloor={1.8} href="/portal/performance?tab=pricing" />
+          <KpiCard basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.posm} label={KPI_NAME.posm} value={readings.posm} target={targets.posm} trend={series.posm} spread={spread.posm} watch={{ kpi: "posm", month: view.month }} delta={movement.posm} deltaFloor={1.8} href="/portal/performance?tab=posm" />
         </div>
       </section>
 
@@ -468,7 +570,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       <section>
         <SectionHead
           title="Portfolio brand health"
-          lead={`${contract.clientShort}'s own brands on the portal's composite score.`}
+          lead={`${possessive(contract.clientShort)} own brands on the portal's composite score.`}
           actions={
             <>
               <InfoTip label="How this is scored">
@@ -492,7 +594,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
 
         {rivalSelected && (
           <p className="mb-6 rounded-md bg-primary-tint px-4 py-3 text-sm text-text">
-            This section covers {contract.clientShort}&apos;s own brands, so the brand filter is not
+            This section covers {possessive(contract.clientShort)} own brands, so the brand filter is not
             applied to it — a competitor&apos;s price compliance would be judged against a list
             price this company does not set. Everything below the KPI row still follows the filter.
           </p>
@@ -573,7 +675,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
                 stockout.
               </InfoTip>
               <Link href="/portal/insights" className={buttonClass("text")}>
-                All {report.cards.length.toLocaleString()} findings
+                All {count(report.cards.length, "finding")}
               </Link>
             </>
           }
@@ -631,7 +733,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         soWhat={mapSoWhat}
         howToRead="Each point is one audited outlet, placed inside its district rather than surveyed to the street. Colour is the outlet's band on the chosen measure: green strong, yellow average, orange needs attention, red critical. A cluster takes how its outlets typically score and is ringed in red when any of them is critical; hover it for the count. Outlets with nothing to measure on the chosen metric are left off rather than shown at zero."
         asOf={asOf(view.month)}
-        base={`${points.length.toLocaleString()} outlets`}
+        base={count(points.length, "outlet")}
         confidence="measured"
         actions={<MetricSwitch value={mapMetric} onChange={setMapMetric} metrics={METRICS} />}
       >
@@ -655,15 +757,15 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       <ChartCard
         title="Market comparison"
         soWhat={compareSoWhat}
-        howToRead={`The mean of ${compareDef.label.toLowerCase()} across each governorate's audited outlets; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited doors carries a wider margin of error than its bar suggests.`}
+        howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card above and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited doors carries a wider margin of error than its bar suggests.`}
         asOf={asOf(view.month)}
-        base={`${view.posCount.toLocaleString()} outlets`}
+        base={count(view.posCount, "outlet")}
         confidence="measured"
         actions={<MetricSwitch value={governorateMetric} onChange={setGovernorateMetric} metrics={METRICS} />}
         table={{
           columns: ["Governorate", compareDef.label, "Audited outlets"],
           numeric: [false, true, true],
-          rows: governorateRows.map((r) => [r.label, `${r.value}${compareDef.unit}`, r.outlets.toLocaleString()]),
+          rows: governorateRows.map((r) => [r.label, shown(r.value), fmt(r.outlets)]),
         }}
       >
         <RankedBars
@@ -671,7 +773,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
             id: row.id,
             label: row.label,
             value: row.value,
-            meta: `${row.outlets.toLocaleString()} audited outlets`,
+            meta: count(row.outlets, "audited outlet"),
             watch: (
               <WatchEye
                 kpi={governorateMetric}
@@ -686,6 +788,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
           max={100}
           par={metricOf(governorateMetric).target}
           unit={metricOf(governorateMetric).unit}
+          digits={compareDigits}
         />
       </ChartCard>
 

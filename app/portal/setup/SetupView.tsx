@@ -10,6 +10,7 @@
    letting a target silence a finding would mean a problem could be
    made to disappear by shifting a goalpost. */
 
+import { LOCALE } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
 import { useState } from "react";
@@ -70,7 +71,7 @@ function Setup({ view }: { view: MarketView }) {
       header: `RRP (${contract.currency})`,
       align: "right",
       sortValue: (s) => s.rrp,
-      render: (s) => s.rrp.toLocaleString(),
+      render: (s) => s.rrp.toLocaleString(LOCALE),
     },
     {
       id: "monitored",
@@ -92,7 +93,7 @@ function Setup({ view }: { view: MarketView }) {
         title={
           changedCount > 0
             ? `${changedCount} KPI ${changedCount === 1 ? "target has" : "targets have"} been moved from the contracted values.`
-            : `${contract.contractedPos.toLocaleString()} outlets a month, measured against the contracted targets.`
+            : `${contract.contractedPos.toLocaleString(LOCALE)} outlets a month, measured against the contracted targets.`
         }
         description="What every audit cycle covers, and the targets each page of the portal is judged against."
       />
@@ -105,9 +106,9 @@ function Setup({ view }: { view: MarketView }) {
           {[
             { k: "Category", v: contract.category },
             { k: "Market", v: contract.country },
-            { k: "Contracted", v: `${contract.contractedPos.toLocaleString()} POS` },
+            { k: "Contracted", v: `${contract.contractedPos.toLocaleString(LOCALE)} POS` },
             { k: "Frequency", v: "Monthly audit" },
-            { k: "Core panel", v: `${contract.corePanel.toLocaleString()} POS` },
+            { k: "Core panel", v: `${contract.corePanel.toLocaleString(LOCALE)} POS` },
             { k: "Currency", v: contract.currency },
           ].map((item) => (
             <div key={item.k}>
@@ -289,7 +290,7 @@ function Setup({ view }: { view: MarketView }) {
                       )}
                     </span>
                     <span className="mono text-xs text-text">
-                      {audited.toLocaleString()} / {city.pos.toLocaleString()}
+                      {audited.toLocaleString(LOCALE)} / {city.pos.toLocaleString(LOCALE)}
                       <span className="ml-1.5 text-text-muted">{pct}%</span>
                     </span>
                   </div>

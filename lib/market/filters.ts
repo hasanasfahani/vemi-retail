@@ -230,3 +230,43 @@ export function applyFilters(f: Filters, data: MonthData) {
     },
   };
 }
+
+/* ---------- readings, with "nothing measured" kept apart from zero ----------
+
+   `kpi` divides with a guard that returns 0 when there is nothing to
+   divide by, which is safe arithmetic and a false statement: a filter
+   that selects no audited outlet would report availability 0% and a
+   Critical band. Anything that SHOWS a KPI reads it through here, so an
+   empty scope says "no reading" rather than "everything failed". */
+export type KpiKey = "score" | "availability" | "shelfShare" | "assortment" | "price" | "posm";
+export type KpiReadings = Record<KpiKey, number | null>;
+
+export function kpiReadings(view: MarketView): KpiReadings {
+  const skuBrand = new Map(skus.map((s) => [s.id, s.brandId]));
+  const own = (skuId: string) => skuBrand.get(skuId) === clientBrand.id;
+  const audited = view.scores.length > 0;
+  return {
+    score: audited ? view.kpi.score : null,
+    assortment: audited ? view.kpi.assortment : null,
+    availability: view.cells.some((c) => own(c.skuId)) ? view.kpi.availability : null,
+    shelfShare: view.client && view.totalFacings > 0 ? view.kpi.shelfShare : null,
+    price: view.prices.some((p) => own(p.skuId)) ? view.kpi.price : null,
+    posm: view.posm.length > 0 ? view.kpi.posm : null,
+  };
+}
+
+/* Month-on-month movement for the SAME scope: the filtered view against
+   the same filters applied to the prior cycle. Null where either side
+   has no reading — a change from nothing is not a change. */
+export function kpiMovement(
+  now: KpiReadings,
+  before: KpiReadings | null
+): Record<KpiKey, number | null> {
+  const out = {} as Record<KpiKey, number | null>;
+  for (const key of Object.keys(now) as KpiKey[]) {
+    const a = now[key];
+    const b = before?.[key] ?? null;
+    out[key] = a === null || b === null ? null : r1(a - b);
+  }
+  return out;
+}

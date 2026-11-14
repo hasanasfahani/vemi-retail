@@ -8,6 +8,7 @@
    one-row scoreboard would look like a bug. The header still shows the
    filter; this page says out loud that it is not applying it. */
 
+import { LOCALE } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import SectionHead from "@/components/market/SectionHead";
 import { asOf, monthShort } from "@/lib/market/asOf";
@@ -117,7 +118,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
   const headline = leader.isClient
     ? `${clientBrand.name} leads the shelf in ${scopeName} at ${client.share}%, and leads ${clientLeads} of ${leads.length} districts.`
     : `${leader.name} holds ${r1(leader.share - client.share)} pts more of the shelf than ${clientBrand.name} in ${scopeName}; ${clientBrand.name} leads ${clientLeads} of ${leads.length} districts.`;
-  const basis = { asOf: asOf(all.month), base: `${all.posCount.toLocaleString()} outlets` };
+  const basis = { asOf: asOf(all.month), base: `${all.posCount.toLocaleString(LOCALE)} outlets` };
   const battleWorst = [...battleData].sort((x, y) => (x.portfolio - x.competitor) - (y.portfolio - y.competitor))[0];
   const battleSoWhat = battleWorst
     ? battleWorst.portfolio < battleWorst.competitor
@@ -161,7 +162,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
           lead="Every brand measured the same way: the client gets no favourable denominator."
           actions={
             <span className="font-mono text-xs text-text-muted">
-              {all.posCount.toLocaleString()} audited outlets · {all.totalFacings.toLocaleString()} facings
+              {all.posCount.toLocaleString(LOCALE)} audited outlets · {all.totalFacings.toLocaleString(LOCALE)} facings
             </span>
           }
         />
@@ -187,7 +188,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
           value={leader.isClient ? 0 : Math.round((leader.share - client.share) * 10) / 10}
           unit="pt"
           band={leader.isClient ? "strong" : "attention"}
-          explain={`Every facing counted across all ${all.posCount.toLocaleString()} audited outlets, the leading brand's share minus ${clientBrand.name}'s. One national figure — the findings below are per governorate, and only appear where a gap clears that governorate's own detection floor, so the cities where ${clientBrand.name} holds its own never pull this row down.`}
+          explain={`Every facing counted across all ${all.posCount.toLocaleString(LOCALE)} audited outlets, the leading brand's share minus ${clientBrand.name}'s. One national figure — the findings below are per governorate, and only appear where a gap clears that governorate's own detection floor, so the cities where ${clientBrand.name} holds its own never pull this row down.`}
           detail={{
             lead: leader.isClient
               ? `${clientBrand.name} leads the fixture nationally.`
@@ -197,7 +198,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
               { label: clientBrand.name, value: `${client.share}%`, here: true },
               { label: "Gap", value: `${Math.round((leader.share - client.share) * 10) / 10}pt` },
               { label: "Contracted par", value: `${targets.shelfShare}%` },
-              { label: "Outlets measured", value: all.posCount.toLocaleString() },
+              { label: "Outlets measured", value: all.posCount.toLocaleString(LOCALE) },
             ],
             footnote:
               "A national average across governorates of very different sizes. Baghdad contributes far more facings than Karbala, so this leans toward the large markets.",
@@ -215,7 +216,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
           footnote={
             leader.isClient
               ? `${clientBrand.name} leads the fixture across every audited outlet`
-              : `${leader.name} at ${leader.share}% vs ${client.share}% across all ${all.posCount.toLocaleString()} audited outlets — individual governorates run wider and narrower than this`
+              : `${leader.name} at ${leader.share}% vs ${client.share}% across all ${all.posCount.toLocaleString(LOCALE)} audited outlets — individual governorates run wider and narrower than this`
           }
         />
         <StatCard
@@ -259,7 +260,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
               { label: leader.name, value: `${leader.promo}%` },
               { label: clientBrand.name, value: `${client.promo}%`, here: true },
               { label: "Difference", value: `${Math.round((client.promo - leader.promo) * 10) / 10}pt` },
-              { label: "Outlets audited", value: all.posCount.toLocaleString() },
+              { label: "Outlets audited", value: all.posCount.toLocaleString(LOCALE) },
             ],
             footnote:
               "Banded against the rival rather than a target: the audit sets no contracted promotion coverage, so the only honest comparison is what the competition is doing.",
@@ -561,7 +562,7 @@ function ScoreCard({ row, leader, month }: { row: BrandRow; leader: BrandRow; mo
       </dl>
 
       <p className="mt-4 border-t border-line pt-3 font-mono text-xs text-text-muted">
-        {row.outlets.toLocaleString()} outlets stocking · {row.facings.toLocaleString()} facings ·
+        {row.outlets.toLocaleString(LOCALE)} outlets stocking · {row.facings.toLocaleString(LOCALE)} facings ·
         price index {row.priceIndex}
       </p>
     </article>

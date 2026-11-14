@@ -1,5 +1,6 @@
 "use client";
 
+import { LOCALE } from "@/lib/format";
 import { asOf } from "@/lib/market/asOf";
 import { useMemo } from "react";
 
@@ -24,7 +25,7 @@ import { useTargets } from "@/components/market/useTargets";
 import { issuesFor, scopeOf } from "@/lib/market/issues";
 import type { MarketView } from "@/lib/market/filters";
 
-const iqd = (n: number) => `${n.toLocaleString()} ${contract.currency}`;
+const iqd = (n: number) => `${n.toLocaleString(LOCALE)} ${contract.currency}`;
 
 export default function PricingTab({ view }: { view: MarketView }) {
   const targets = useTargets();
@@ -107,11 +108,11 @@ export default function PricingTab({ view }: { view: MarketView }) {
   ];
 
   /* ---------- what each chart found ---------- */
-  const basis = { asOf: asOf(view.month), base: `${p.readings.toLocaleString()} price readings` };
+  const basis = { asOf: asOf(view.month), base: `${p.readings.toLocaleString(LOCALE)} price readings` };
   const clientSkus = p.bySku.filter((row) => row.brandId === clientBrand.id);
   const skuWorst = [...clientSkus].sort((x, y) => x.compliance - y.compliance)[0];
   const skuSoWhat = skuWorst
-    ? `${skuWorst.name} drifts furthest from list: ${skuWorst.compliance}% of readings within 5% of its ${skuWorst.rrp.toLocaleString()} ${contract.currency} RRP.`
+    ? `${skuWorst.name} drifts furthest from list: ${skuWorst.compliance}% of readings within 5% of its ${skuWorst.rrp.toLocaleString(LOCALE)} ${contract.currency} RRP.`
     : "No client price was read in this view.";
   const distTotal = p.distribution.reduce((t, b) => t + b.value, 0) || 1;
   const atList = p.distribution.find((b) => b.id === "at-list");
@@ -122,7 +123,7 @@ export default function PricingTab({ view }: { view: MarketView }) {
   const govSoWhat = govLow
     ? `${govLow.label} has the loosest pricing: ${govLow.compliance}% of readings within 5% of list.`
     : "No governorate has client price readings in this view.";
-  const outlierSoWhat = `${p.outliers.length.toLocaleString()} readings sit furthest from list; the worst is first.`;
+  const outlierSoWhat = `${p.outliers.length.toLocaleString(LOCALE)} readings sit furthest from list; the worst is first.`;
 
   return (
     <div className="flex flex-col gap-6">
@@ -221,7 +222,7 @@ export default function PricingTab({ view }: { view: MarketView }) {
                     { label: "Outlet", value: p.outliers[0].outlet?.name ?? "—" },
                     { label: "Reading", value: `${p.outliers[0].variance > 0 ? "+" : ""}${p.outliers[0].variance}%`, here: true },
                     { label: "Compliant band", value: "within ±5%" },
-                    { label: "Readings outside it", value: (overs + unders).toLocaleString() },
+                    { label: "Readings outside it", value: (overs + unders).toLocaleString(LOCALE) },
                   ],
                   footnote:
                     "One outlet, not a pattern. It is shown because the widest single breach is usually the one somebody can fix on the next visit.",

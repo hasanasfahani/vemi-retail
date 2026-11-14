@@ -9,6 +9,7 @@
 import type { ReactNode } from "react";
 import Bar from "../ui/Bar";
 import { MEASURE } from "./theme";
+import { fmt } from "@/lib/format";
 
 export type RankedRow = {
   id: string;
@@ -30,9 +31,14 @@ export default function RankedBars({
   max,
   par,
   onRowClick,
+  digits,
 }: {
   rows: RankedRow[];
   unit?: string;
+  /* Fixed decimals for every row, so "83.0" sits under "83.2" rather
+     than "83" — a column of figures should not change shape. Omit for
+     counts. */
+  digits?: number;
   /* Defaults to the largest row, so the list fills its width; pass 100
      for rates, where the scale is the point. */
   max?: number;
@@ -51,7 +57,7 @@ export default function RankedBars({
                 {row.label}
               </span>
               <span className="mono shrink-0 text-sm font-semibold text-text">
-                {row.value.toLocaleString()}
+                {fmt(row.value, digits)}
                 {unit}
               </span>
             </div>
@@ -61,7 +67,7 @@ export default function RankedBars({
                 max={ceiling}
                 par={par}
                 color={row.color ?? MEASURE}
-                label={`${row.label}: ${row.value}${unit}`}
+                label={`${row.label}: ${fmt(row.value, digits)}${unit}`}
               />
               {row.trailing}
             </div>

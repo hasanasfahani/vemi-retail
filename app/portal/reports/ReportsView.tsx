@@ -12,6 +12,7 @@
    downloads the report's real numbers. Share is a toast, because
    there is nobody to share with. */
 
+import { LOCALE } from "@/lib/format";
 import { Logo } from "@/components/vemi/Logo";
 import ClientMark from "@/components/portal/ClientMark";
 import { asOf, vsPrior } from "@/lib/market/asOf";
@@ -175,7 +176,7 @@ function Reports({ view }: { view: MarketView }) {
               <p className="text-sm leading-relaxed text-text">
                 The composite weighs availability at 30%, shelf share 25%, assortment 20%, price
                 15% and POSM 10%. It is an average over{" "}
-                {report.coverage.audited.toLocaleString()} audited outlets, so a single door
+                {report.coverage.audited.toLocaleString(LOCALE)} audited outlets, so a single door
                 cannot move it — and it is the figure the rest of this report explains.
               </p>
               <ul className="mt-3 flex flex-col gap-1.5">
@@ -241,7 +242,7 @@ function Reports({ view }: { view: MarketView }) {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-text">{item.headline}</p>
                   <p className="mono truncate text-xs text-text-muted">
-                    {item.scope.outlets.toLocaleString()} outlets ·{" "}
+                    {item.scope.outlets.toLocaleString(LOCALE)} outlets ·{" "}
                     {item.concentration
                       ? `${item.concentration.share}% in ${governorateName(item.concentration.governorateId)}`
                       : "market-wide"}{" "}
@@ -309,7 +310,7 @@ function Reports({ view }: { view: MarketView }) {
             lead="Share of measured facings."
             soWhat={battleSoWhat}
             asOf={asOf(view.month)}
-            base={`${view.posCount.toLocaleString()} outlets`}
+            base={`${view.posCount.toLocaleString(LOCALE)} outlets`}
             confidence="measured"
             action={
               <ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color }))} />
@@ -331,7 +332,7 @@ function Reports({ view }: { view: MarketView }) {
           title="Execution score by outlet"
           soWhat={geoSoWhat}
           asOf={asOf(view.month)}
-          base={`${view.posCount.toLocaleString()} outlets`}
+          base={`${view.posCount.toLocaleString(LOCALE)} outlets`}
           confidence="measured"
           footnote="Outlets are placed within their district rather than surveyed to the street. Green is strong, yellow average, orange needs attention, red critical."
         >
@@ -385,8 +386,8 @@ function Reports({ view }: { view: MarketView }) {
 
       <p className="text-xs leading-relaxed text-text-muted">
         Prepared from the {monthLabel(report.month)} audit of{" "}
-        {report.coverage.audited.toLocaleString()} outlets against a{" "}
-        {report.coverage.contracted.toLocaleString()}-outlet contract. Movement figures are stated
+        {report.coverage.audited.toLocaleString(LOCALE)} outlets against a{" "}
+        {report.coverage.contracted.toLocaleString(LOCALE)}-outlet contract. Movement figures are stated
         against a bootstrapped detection floor; anything below the floor for its slice is reported
         as flat rather than given a direction.
       </p>

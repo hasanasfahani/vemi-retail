@@ -18,6 +18,7 @@
    exposed in the UI: `hidden` lets a page ship a column it doesn't
    want yet without a control nobody asked for. */
 
+import { LOCALE } from "@/lib/format";
 import { useMemo, useState, type ReactNode } from "react";
 import EmptyState from "./EmptyState";
 
@@ -319,9 +320,9 @@ export default function DataTable<T>({
       {sorted.length > pageSize && (
         <div className="flex items-center justify-between gap-3 border-t border-line px-3 py-2.5">
           <span className="mono text-xs text-text-muted">
-            {(current * pageSize + 1).toLocaleString()}–
-            {Math.min(sorted.length, (current + 1) * pageSize).toLocaleString()} of{" "}
-            {sorted.length.toLocaleString()}
+            {(current * pageSize + 1).toLocaleString(LOCALE)}–
+            {Math.min(sorted.length, (current + 1) * pageSize).toLocaleString(LOCALE)} of{" "}
+            {sorted.length.toLocaleString(LOCALE)}
           </span>
           <div className="flex items-center gap-1">
             <PageButton label="Previous" disabled={current === 0} onClick={() => setPage(current - 1)} />
