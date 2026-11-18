@@ -1,7 +1,7 @@
 export { default as TrendChart, type Series } from "./TrendChart";
 export { default as StackedBars, type StackSeries } from "./StackedBars";
 export { default as RankedBars, type RankedRow } from "./RankedBars";
-export { default as DotPlot, type DotRow } from "./DotPlot";
+export { default as DotPlot, rateScale, type DotRow } from "./DotPlot";
 export { default as GapBars, type GapRow } from "./GapBars";
 export { default as SplitBars, type SplitRow } from "./SplitBars";
 export { default as ShareDonut, type Slice } from "./ShareDonut";

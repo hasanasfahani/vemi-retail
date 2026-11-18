@@ -181,7 +181,7 @@ export default function ShelfTab({ view }: { view: MarketView }) {
         ))}
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <div className="grid items-start gap-6 lg:grid-cols-[1.4fr_1fr]">
         <Card
           title="Shelf battle by governorate"
           lead="Share of measured facings, 100% stacked."
@@ -210,7 +210,7 @@ export default function ShelfTab({ view }: { view: MarketView }) {
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card title="Shelf battle by channel" lead="The same fixture question, by retail format." soWhat={chSoWhat} {...basis} confidence="measured" footnote="Each bar is one retail format's measured fixture, in the same three series as above.">
           <StackedBars data={threeSeriesRows(s.byChannel)} series={stack} max={100} height={230} />
         </Card>

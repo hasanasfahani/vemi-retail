@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from "vitest";
 import { EMPTY_FILTERS, applyFilters } from "./filters";
-import { current, clientBrand, kpiTargets, requiredSkus, skus } from "./index";
+import { current, clientBrand, governorates, kpiTargets, loadMonth, requiredSkus, skus } from "./index";
 import {
   assortment, availability, movement, posm, pricing, shelf,
 } from "./performance";
@@ -146,3 +146,27 @@ describe("movement", () => {
     );
   });
 });
+
+describe("availability by SKU and governorate", () => {
+  it("states each cell as a rate of its own listings, and tells empty from unlisted", async () => {
+    const view = applyFilters(EMPTY_FILTERS, await loadMonth(EMPTY_FILTERS.month));
+    const a = availability(view);
+    let cells = 0;
+    for (const sku of a.bySku)
+      for (const g of governorates) {
+        const listed = a.listedAt(sku.id, g.id);
+        const gaps = a.gapAt(sku.id, g.id);
+        const rate = a.gapRateAt(sku.id, g.id);
+        if (listed === null) {
+          expect(gaps).toBeNull();
+          expect(rate).toBeNull();
+          continue;
+        }
+        cells++;
+        expect(gaps).not.toBeNull();
+        expect(rate).toBe(Math.round(((gaps ?? 0) / listed) * 1000) / 10);
+      }
+    expect(cells).toBeGreaterThan(0);
+  });
+});
+

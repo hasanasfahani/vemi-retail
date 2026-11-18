@@ -22,6 +22,10 @@ export type GapRow = {
   meta?: ReactNode;
   trailing?: ReactNode;
   watch?: ReactNode;
+  /* A series colour for the bar, where the centre line is a reference
+     (parLabel) and the rows are brands: the client takes its own colour,
+     rivals stay neutral. Ignored against a target, where the band says. */
+  color?: string;
 };
 
 export default function GapBars({
@@ -95,7 +99,7 @@ export default function GapBars({
                        not the same news, and the portal already has a
                        vocabulary for saying so. */
                     background: parLabel
-                      ? "var(--vm-chart-3)"
+                      ? row.color ?? "var(--vm-chart-3)"
                       : behind
                         ? BAND_COLOR[rateBand(row.value, par)]
                         : BAND_GAUGE.strong,

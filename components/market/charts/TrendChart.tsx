@@ -77,9 +77,14 @@ export default function TrendChart({
             cursor={{ stroke: "var(--vm-line-strong)", strokeWidth: 1 }}
             content={<ChartTooltip format={format ?? ((v) => `${v}${unit}`)} />}
           />
+          {/* Straight segments between monthly readings, a marker on each
+              month, and a labelled solid rule for the target: a smoothed
+              curve invented values between months, and a dashed target
+              looked like the dashed core-panel line (docs/PORTAL-UX-PLAN.md
+              V6). */}
           {single && (
             <Area
-              type="monotone"
+              type="linear"
               dataKey={series[0].key}
               name={series[0].name}
               fill="var(--vm-chart-base)"
@@ -91,18 +96,33 @@ export default function TrendChart({
             />
           )}
           {target !== undefined && (
-            <ReferenceLine y={target} stroke="var(--vm-text)" strokeDasharray="4 3" strokeWidth={1} />
+            <ReferenceLine
+              y={target}
+              stroke="var(--vm-text-muted)"
+              strokeWidth={1}
+              label={{
+                value: `target ${target}${unit}`,
+                position: "insideTopLeft",
+                fill: "var(--vm-text-muted)",
+                fontSize: 12,
+                fontFamily: "var(--vm-font-mono)",
+              }}
+            />
           )}
           {series.map((s) => (
             <Line
               key={s.key}
-              type="monotone"
+              type="linear"
               dataKey={s.key}
               name={s.name}
               stroke={s.color ?? MEASURE}
               strokeWidth={2}
               strokeDasharray={s.dashed ? "4 3" : undefined}
-              dot={false}
+              dot={
+                s.dashed
+                  ? { r: 3.5, strokeWidth: 2, stroke: s.color ?? MEASURE, fill: "var(--vm-surface)" }
+                  : { r: 3.5, strokeWidth: 0, fill: s.color ?? MEASURE }
+              }
               activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--vm-surface)" }}
               isAnimationActive={false}
             />

@@ -19,6 +19,8 @@ export default function Heatmap({
   onCellClick,
   legend,
   tone = "neutral",
+  decimals,
+  sub,
 }: {
   rows: { id: string; label: string }[];
   columns: { id: string; label: string }[];
@@ -33,6 +35,12 @@ export default function Heatmap({
      coverage, price: one data hue, light to dark. "bad" counts failures
      and runs the status ramp (the D1 band ramp on the Vemi surface). */
   tone?: "neutral" | "bad";
+  /* Fixed decimals for a fractional value (a rate: "14.6%"). Whole
+     numbers always print whole. */
+  decimals?: number;
+  /* A second, smaller line in the cell, e.g. the count behind a rate
+     ("23 of 158"). */
+  sub?: (rowId: string, colId: string) => string | null;
 }) {
   const values: number[] = [];
   for (const r of rows)
@@ -102,10 +110,12 @@ export default function Heatmap({
                         —
                       </td>
                     );
+                  const note = sub?.(row.id, col.id);
                   const cell = (
-                    <span className="mono block py-3 text-center text-sm font-semibold tabular-nums">
-                      {Number.isInteger(v) ? v : v.toFixed(v < 10 ? 1 : 0)}
+                    <span className={`mono block text-center text-sm font-semibold tabular-nums ${note ? "py-2" : "py-3"}`}>
+                      {Number.isInteger(v) ? v : v.toFixed(decimals ?? (v < 10 ? 1 : 0))}
                       {unit}
+                      {note && <span className="block text-xs font-normal opacity-80">{note}</span>}
                     </span>
                   );
                   return (

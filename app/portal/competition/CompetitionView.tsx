@@ -390,7 +390,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
       </Card>
 
       {/* ---------- C · price position ---------- */}
-      <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+      <div className="grid items-start gap-6 lg:grid-cols-[1.25fr_1fr]">
         <Card
           title="Price against shelf"
           lead="Average observed price, share of shelf, and availability as the bubble."
@@ -414,13 +414,19 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
           confidence="measured"
           footnote="Bars run out from the 100 index — left is a value position, right is a premium one. Drawn from par rather than from zero because the distance from the category is the whole question, and a bar starting at zero draws that part smallest."
         >
+          {/* 100 is the category average, not a target, so the bars are not
+              judged: no green or yellow, the client in its own colour and
+              rivals neutral (docs/PORTAL-UX-PLAN.md V4). The side of the
+              line and the signed figure carry the direction. */}
           <GapBars
             par={100}
             unit=""
+            parLabel="the category average"
             rows={rows.map((row) => ({
               id: row.id,
               label: row.name,
               value: row.priceIndex,
+              color: row.isClient ? "var(--vm-chart-1)" : undefined,
               /* Every brand, not only the client: a rival drifting to a
                  premium position is exactly the thing worth watching. */
               watch: (

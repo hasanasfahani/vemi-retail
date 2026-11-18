@@ -136,12 +136,17 @@ export function availability(view: MarketView) {
   /* SKU × city out-of-stock counts — where the SKU story is
      concentrated, which is the question the demo narrative turns on. */
   const gapGrid = new Map<string, number>();
+  /* Listings per SKU × city, so a cell can be a RATE. A count of empty
+     listings is mostly a count of listings: Baghdad, with three to four
+     times the outlets, topped every column whatever its shelves were
+     like (docs/PORTAL-UX-PLAN.md V3). */
+  const listedGrid = new Map<string, number>();
   for (const cell of own) {
-    if (cell.state !== "out-of-stock") continue;
     const governorateId = posById.get(cell.posId)?.governorateId;
     if (!governorateId) continue;
     const key = `${cell.skuId}|${governorateId}`;
-    gapGrid.set(key, (gapGrid.get(key) ?? 0) + 1);
+    listedGrid.set(key, (listedGrid.get(key) ?? 0) + 1);
+    if (cell.state === "out-of-stock") gapGrid.set(key, (gapGrid.get(key) ?? 0) + 1);
   }
 
   const totalGaps = own.filter((c) => c.state === "out-of-stock").length;
@@ -155,7 +160,19 @@ export function availability(view: MarketView) {
     byChannel,
     bySku,
     byReason,
-    gapAt: (skuId: string, governorateId: string) => gapGrid.get(`${skuId}|${governorateId}`) ?? null,
+    /* Null where no audited outlet in that city lists the SKU; 0 where it
+       is listed and was never found empty. */
+    gapAt: (skuId: string, governorateId: string) => {
+      const key = `${skuId}|${governorateId}`;
+      return listedGrid.has(key) ? gapGrid.get(key) ?? 0 : null;
+    },
+    listedAt: (skuId: string, governorateId: string) => listedGrid.get(`${skuId}|${governorateId}`) ?? null,
+    /* Share of the SKU's listings in that city found empty, one decimal. */
+    gapRateAt: (skuId: string, governorateId: string) => {
+      const key = `${skuId}|${governorateId}`;
+      const listed = listedGrid.get(key);
+      return listed ? Math.round(((gapGrid.get(key) ?? 0) / listed) * 1000) / 10 : null;
+    },
     /* "Pepsi 500ml accounts for 38% of detected Pepsi OOS cases" — the
        brief's own sentence, computed rather than written. */
     worstSku: worst

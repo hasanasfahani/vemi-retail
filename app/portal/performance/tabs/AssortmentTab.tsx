@@ -165,7 +165,7 @@ export default function AssortmentTab({ view }: { view: MarketView }) {
         />
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card title="SKU penetration" lead="Audited outlets listing each client line." soWhat={penSoWhat} {...basis} confidence="measured">
           <DotPlot
             rows={a.penetration.map((row) => ({

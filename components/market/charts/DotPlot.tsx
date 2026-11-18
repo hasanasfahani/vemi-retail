@@ -23,6 +23,17 @@ import { LOCALE } from "@/lib/format";
 import type { ReactNode } from "react";
 import { MEASURE, MEASURE_PRIOR } from "./theme";
 
+/* A scale for rates that sit close together: from a round number a little
+   below the lowest value (or the target) to 100. A dot carries its value
+   in its position, not its length, so the scale need not start at zero,
+   and a 0–100 scale drew 86% and 88% on the same spot
+   (docs/PORTAL-UX-PLAN.md V1, PD6). Bars keep a zero baseline. */
+export function rateScale(values: number[], target?: number): { min: number; max: number } {
+  const low = Math.min(...values, target ?? Infinity);
+  if (!Number.isFinite(low)) return { min: 0, max: 100 };
+  return { min: Math.max(0, Math.floor((low - 2) / 5) * 5), max: 100 };
+}
+
 export type DotRow = {
   id: string;
   label: string;
@@ -45,6 +56,7 @@ export default function DotPlot({
   unit = "",
   format,
   referenceLabel,
+  valueLabel,
   height = 26,
 }: {
   rows: DotRow[];
@@ -59,6 +71,9 @@ export default function DotPlot({
   unit?: string;
   format?: (value: number) => string;
   referenceLabel?: string;
+  /* Names the filled dot in the legend line, when a row has a reference
+     too ("Pepsi" against "Rest of category"). */
+  valueLabel?: string;
   height?: number;
 }) {
   const values = rows.flatMap((r) => [r.value, ...(r.reference === undefined ? [] : [r.reference])]);
@@ -90,8 +105,9 @@ export default function DotPlot({
                 style={{ minHeight: height }}
               >
                 {row.watch && <span className="shrink-0">{row.watch}</span>}
-                <span className="w-[34%] shrink-0 truncate text-xs text-text" title={row.label}>
+                <span className="w-[34%] shrink-0 break-words text-xs leading-4 text-text">
                   {row.label}
+                  {row.meta && <span className="block text-xs text-text-muted">{row.meta}</span>}
                 </span>
 
                 <span className="relative h-2 min-w-0 flex-1" role="img" aria-label={`${row.label}: ${show(row.value)}`}>
@@ -151,6 +167,12 @@ export default function DotPlot({
           Scale {show(lo)} to {show(hi)}
         </span>
         {par !== undefined && <span>Line marks the {show(par)} target</span>}
+        {valueLabel && (
+          <span className="inline-flex items-center gap-1">
+            <span className="inline-block h-2 w-2 rounded-full" style={{ background: MEASURE }} aria-hidden />
+            {valueLabel}
+          </span>
+        )}
         {referenceLabel && (
           <span className="inline-flex items-center gap-1">
             <span

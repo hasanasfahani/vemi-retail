@@ -15,7 +15,7 @@ import { Card } from "@/components/market/ui";
 import KpiGapBar from "@/components/market/KpiGapBar";
 import DownloadGaps from "@/components/market/DownloadGaps";
 import RequestFollowUp from "@/components/market/RequestFollowUp";
-import { ChartLegend, DotPlot, Heatmap, RankedBars, ShareDonut, StackedBars, brandColor, MEASURE } from "@/components/market/charts";
+import { DotPlot, Heatmap, ShareDonut, brandColor, rateScale } from "@/components/market/charts";
 import { availability } from "@/lib/market/performance";
 import { clientBrand, governorates, governorateName } from "@/lib/market";
 import { asOf } from "@/lib/market/asOf";
@@ -42,6 +42,16 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
 
   /* ---------- what each chart found (brand: every chart says it) ---------- */
   const basis = { asOf: asOf(view.month), base: `${a.listings.toLocaleString(LOCALE)} listings` };
+  /* One scale for the tab's three dot plots, so a governorate, a format
+     and a SKU can be read against each other (docs/PORTAL-UX-PLAN.md V1). */
+  const scale = rateScale(
+    [
+      ...a.byGovernorate.map((r) => r.value),
+      ...a.byChannel.flatMap((r) => [r.client, r.category]),
+      ...a.bySku.map((r) => r.value),
+    ],
+    targets.availability
+  );
   const govSorted = [...a.byGovernorate].sort((x, y) => x.value - y.value);
   const govLow = govSorted[0];
   const govHigh = govSorted[govSorted.length - 1];
@@ -64,14 +74,24 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
   const reasonSoWhat = reasonTop
     ? `${reasonTop.name} explains ${Math.round((reasonTop.value / reasonTotal) * 1000) / 10}% of the ${a.gaps.toLocaleString(LOCALE)} gaps, the first conversation to have.`
     : "No gaps were found in this view.";
-  let hot = { sku: "", gov: "", n: 0 };
+  /* The heat map reads RATES (V3). The finding names the worst rate and,
+     where it differs, the biggest count, so the reader sees why Baghdad
+     used to top the old count map. */
+  let hot = { sku: "", gov: "", rate: 0, n: 0, listed: 0 };
+  let most = { gov: "", n: 0 };
   for (const sku of a.bySku)
     for (const g of governorates) {
+      const rate = a.gapRateAt(sku.id, g.id) ?? 0;
       const n = a.gapAt(sku.id, g.id) ?? 0;
-      if (n > hot.n) hot = { sku: sku.label, gov: g.name, n };
+      if (rate > hot.rate) hot = { sku: sku.label, gov: g.name, rate, n, listed: a.listedAt(sku.id, g.id) ?? 0 };
+      if (n > most.n) most = { gov: g.name, n };
     }
-  const heatSoWhat = hot.n
-    ? `${hot.sku} in ${hot.gov} has the most empty listings (${hot.n}); start the route there.`
+  const heatSoWhat = hot.rate
+    ? `${hot.sku} in ${hot.gov} has the highest empty rate (${hot.rate}%, ${hot.n} of ${hot.listed} listings); start the route there.${
+        most.gov && most.gov !== hot.gov
+          ? ` ${most.gov} has the most empty listings (${most.n}) because it has the most listings.`
+          : ""
+      }`
     : "No listed line was found empty in this view.";
 
   return (
@@ -96,9 +116,9 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
     the outlets affected and the issues, and "Outlets audited" and the
     execution score belong to the dashboard (docs/PORTAL-UX-PLAN.md C4). */}
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card title="Availability by governorate" lead="Client listings on shelf, per governorate." soWhat={govSoWhat} {...basis} confidence="measured" footnote={`Each bar is the share of client listings found in stock; the dark tick marks the ${targets.availability}% target.`}>
-          <RankedBars
+      <div className="grid items-start gap-6 lg:grid-cols-2">
+        <Card title="Availability by governorate" lead="Client listings on shelf, per governorate." soWhat={govSoWhat} {...basis} confidence="measured" footnote={`Each dot is the share of client listings found in stock; the dark line marks the ${targets.availability}% target. The scale starts at ${scale.min}%, not zero, so a gap of a point or two can be seen.`}>
+          <DotPlot
             rows={a.byGovernorate.map((row) => ({
               id: row.id,
               label: row.label,
@@ -113,9 +133,10 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
                 />
               ),
               value: row.value,
-              meta: `${row.listings.toLocaleString(LOCALE)} listings across ${row.outlets.toLocaleString(LOCALE)} outlets`,
+              meta: `${row.listings.toLocaleString(LOCALE)} listings · ${row.outlets.toLocaleString(LOCALE)} outlets`,
             }))}
-            max={100}
+            min={scale.min}
+            max={scale.max}
             par={targets.availability}
             unit="%"
           />
@@ -127,54 +148,43 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
           soWhat={channelSoWhat}
           {...basis}
           confidence="measured"
+          footnote={`Each row is a format: the filled dot is ${clientBrand.name}, the hollow one every other brand in that format, joined by the gap. The scale starts at ${scale.min}%, not zero. A rate is only good or bad relative to what everyone else in that format achieves.`}
           table={{ columns: ["Channel", clientBrand.name, "Rest of category"], numeric: [false, true, true], rows: a.byChannel.map((r) => [r.label, `${r.client}%`, `${r.category}%`]) }}
-          action={
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <ChartLegend
-                items={[
-                  { id: "client", name: "Pepsi", color: MEASURE },
-                  { id: "category", name: "Rest of category", color: "var(--vm-chart-3)" },
-                ]}
-              />
-              {/* Grouped bars have no row to hang a control on, so the
-                  eyes sit beside the legend that names the formats. */}
-              <span className="flex items-center gap-0.5">
-                {a.byChannel.map((row) => (
-                  <span key={row.id} className="inline-flex items-center gap-0.5 text-xs text-text-muted">
-                    {row.label}
-                    <WatchEye
-                      kpi="availability"
-                      scope={{ channel: row.id }}
-                      value={row.client}
-                      target={targets.availability}
-                      month={view.month}
-                      size="sm"
-                    />
-                  </span>
-                ))}
-              </span>
-            </span>
-          }
-          footnote="A rate is only good or bad relative to what everyone else in that format achieves."
         >
-          <StackedBars
-            data={a.byChannel.map((row) => ({
+          {/* A dot plot rather than grouped bars (docs/PORTAL-UX-PLAN.md V1, V2):
+              bars from zero drew 88.7% and 91.1% at the same height, and the
+              legend ran off the card. Each format is a row, so its eye sits on
+              the row again. */}
+          <DotPlot
+            rows={a.byChannel.map((row) => ({
+              id: row.id,
               label: row.label,
-              client: row.client,
-              category: row.category,
+              value: row.client,
+              reference: row.category,
+              meta: `${row.listings.toLocaleString(LOCALE)} listings`,
+              watch: (
+                <WatchEye
+                  kpi="availability"
+                  scope={{ channel: row.id }}
+                  value={row.client}
+                  target={targets.availability}
+                  month={view.month}
+                  size="sm"
+                />
+              ),
+              trailing: <span className="mono w-[3.5rem] shrink-0 text-right text-xs text-text-muted">{row.category}%</span>,
             }))}
-            series={[
-              { key: "client", name: "Pepsi", color: MEASURE },
-              { key: "category", name: "Rest of category", color: "var(--vm-chart-3)" },
-            ]}
-            mode="grouped"
-            max={100}
-            height={230}
+            min={scale.min}
+            max={scale.max}
+            par={targets.availability}
+            unit="%"
+            valueLabel={clientBrand.name}
+            referenceLabel="Rest of category"
           />
         </Card>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+      <div className="grid items-start gap-6 lg:grid-cols-[1.35fr_1fr]">
         <Card
           title="Availability by SKU"
           lead="Worst first — the line to fix, not the range to admire."
@@ -200,8 +210,8 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
                 />
               ),
             }))}
-            min={0}
-            max={100}
+            min={scale.min}
+            max={scale.max}
             par={targets.availability}
             unit="%"
           />
@@ -240,19 +250,29 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
 
       <Card
         title="Where each SKU is failing"
-        lead="Out-of-stock counts by SKU and governorate."
+        lead="Out-of-stock rate by SKU and governorate."
         soWhat={heatSoWhat}
         {...basis}
         confidence="measured"
-        footnote="Cells count listed lines found empty. A dash means no audited outlet in that governorate listed the SKU."
+        footnote="Each cell is the share of that SKU's listings in that governorate found empty on the visit, with the count beneath; darker is a higher rate. A dash means no audited outlet in that governorate listed the SKU."
       >
+        {/* A rate on one neutral hue (docs/PORTAL-UX-PLAN.md V3). A count
+            map was a map of where the listings are; and no threshold sets
+            what rate is "red" here, so the cells show magnitude and leave
+            the verdict to the finding above. */}
         <Heatmap
-          tone="bad"
+          tone="neutral"
+          unit="%"
+          decimals={1}
           rows={a.bySku.map((row) => ({ id: row.id, label: row.label }))}
           columns={governorates.map((c) => ({ id: c.id, label: c.name }))}
-          value={(skuId, governorateId) => a.gapAt(skuId, governorateId)}
+          value={(skuId, governorateId) => a.gapRateAt(skuId, governorateId)}
+          sub={(skuId, governorateId) => {
+            const listed = a.listedAt(skuId, governorateId);
+            return listed ? `${a.gapAt(skuId, governorateId) ?? 0} of ${listed}` : null;
+          }}
           cellLabel={(skuId, governorateId, v) =>
-            `${a.bySku.find((s) => s.id === skuId)?.label} · ${governorateName(governorateId)}: ${v} out of stock`
+            `${a.bySku.find((s) => s.id === skuId)?.label} · ${governorateName(governorateId)}: ${v}% empty, ${a.gapAt(skuId, governorateId) ?? 0} of ${a.listedAt(skuId, governorateId) ?? 0} listings`
           }
         />
       </Card>

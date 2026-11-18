@@ -322,8 +322,11 @@ export const BLOCKS: BlockDef[] = [
     render: ({ view }) => {
       const a = availability(view);
       return (
+        /* Counts, as the block is named, on the neutral ramp, like the
+           Availability tab's grid (docs/PORTAL-UX-PLAN.md V3): no threshold
+           says which count is "red". */
         <Heatmap
-          tone="bad"
+          tone="neutral"
           rows={a.bySku.map((row) => ({ id: row.id, label: row.label }))}
           columns={governorates.map((c) => ({ id: c.id, label: c.name }))}
           value={(skuId, governorateId) => a.gapAt(skuId, governorateId)}

@@ -131,7 +131,7 @@ export default function PosmTab({ view }: { view: MarketView }) {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card
           title="Presence by material"
           lead="Where each type was checked, how often it was there."

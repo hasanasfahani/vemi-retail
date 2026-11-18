@@ -17,7 +17,7 @@ import { KPI_NAME } from "@/lib/market/kpiLabels";
 import KpiGapBar from "@/components/market/KpiGapBar";
 import DownloadGaps from "@/components/market/DownloadGaps";
 import RequestFollowUp from "@/components/market/RequestFollowUp";
-import { DotPlot, GapBars, RankedBars } from "@/components/market/charts";
+import { DotPlot, GapBars, RankedBars, rateScale } from "@/components/market/charts";
 import Badge from "@/components/market/ui/Badge";
 import { pricing } from "@/lib/market/performance";
 import { governorateName, contract , clientBrand } from "@/lib/market";
@@ -228,7 +228,7 @@ export default function PricingTab({ view }: { view: MarketView }) {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card
           title="Average price by SKU"
           lead="How far each line sits from its own recommended price."
@@ -296,8 +296,10 @@ export default function PricingTab({ view }: { view: MarketView }) {
                   />
                 ),
               }))}
-              min={0}
-              max={100}
+              /* Compliance sits within a few points everywhere; a scale
+                 from a little below the lowest value shows the spread
+                 (docs/PORTAL-UX-PLAN.md V1). */
+              {...rateScale(p.byGovernorate.map((row) => row.compliance), targets.price)}
               par={targets.price}
               unit="%"
             />

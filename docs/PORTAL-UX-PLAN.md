@@ -1,6 +1,6 @@
 # Client portal — UX plan
 
-Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–3 built (18 Nov 2026, §11); Phase 4 is next.**
+Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–4 built (18 Nov 2026, §11); Phase 5 is next.**
 
 Scope: all twelve `/portal` pages, as a full-access client and as a prospect. Prospects see seven
 of the pages behind "Not in your plan". This plan comes after the Executive Dashboard plan
@@ -360,4 +360,37 @@ pass.
     changing rather than the market."), and the cycle count is derived.
   - Watchlist: the empty state's title is "Pin a figure to start".
   - Custom reports: one "New report" button, in the empty state while there are no reports.
+
+### Phase 4 — charts (18 Nov 2026)
+
+Checked with screenshots of each changed card at 1280 px. `tsc`, `eslint`, `brand:check`,
+`npm test` (294, one new) and `market:check` pass.
+
+- **PRD note.** The PRD lists "Availability by city — bar chart" and "by channel — grouped
+  bars"; PD6 (approved with the mockups) makes both dot plots, as the PRD's "ranked horizontal
+  bars" for SKUs already were. Market comparison stays a horizontal bar chart (PRD section E),
+  so V1 does not touch it.
+- **V1 / PD6.** Availability by governorate and by channel are `DotPlot`s. Channel rows put
+  Pepsi (filled) against the rest of the category (hollow, joined by the gap). The tab's three
+  dot plots share one scale from `rateScale()` (80–100% today); Pricing's "Compliance by
+  governorate" uses it too (85–100%). `DotPlot` gained a second line per row (`meta`) and a
+  name for the filled dot (`valueLabel`). Bars elsewhere keep a zero baseline.
+- **V2.** Solved by V1: no legend off the card, every format labelled, and each format's
+  watch eye back on its row.
+- **V3.** "Where each SKU is failing" shows the empty rate per SKU × governorate
+  (`gapRateAt`), with "23 of 158" beneath, on the neutral one-hue ramp. The finding now names
+  the worst rate (Pepsi 500ml PET in Karbala, 25%) and says why Baghdad led the old count map.
+  `gapAt` now returns 0, not null, where a SKU is listed but never found empty. The custom-report
+  block of counts moved to the neutral ramp as well.
+  - Correction to the plan's wording: the brand allows status colours on heat cells. The
+    neutral ramp was kept because no threshold says what rate is "red".
+- **V4.** Price position is drawn against the category average as a reference (`parLabel`),
+  so it is not judged: rivals neutral, Pepsi in the client colour (`GapRow.color`).
+- **V5.** `BubbleScatter` runs on round-number axes (`niceAxis`: 700–900 IQD, 0–50%). Each
+  label takes the side of its bubble that covers the fewest bubbles, labels and axis
+  (`placeLabels`).
+- **V6.** `TrendChart` draws straight segments with a marker per month (hollow on the dashed
+  core panel) and a solid, labelled "target 85" rule.
+- **V7.** Paired chart cards on the Performance tabs and Competition size to their content
+  (`items-start`).
 
