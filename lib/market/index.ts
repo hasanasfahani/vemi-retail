@@ -181,21 +181,26 @@ export async function loadMonth(id: string): Promise<MonthData> {
   return hydrated;
 }
 
-/* ---------- coverage ----------
+/* ---------- coverage pace ----------
 
-   The one figure the contract is judged on, and the reason the
-   dashboard opens with a ring rather than a number. */
-export const coverage = {
-  audited: contract.visitedThisMonth,
-  contracted: contract.contractedPos,
-  pct: contract.coveragePct,
-  remaining: contract.remaining,
-  daysRemaining: contract.daysRemaining,
-  daysElapsed: contract.daysElapsed,
-  perDaySoFar: Math.round((contract.visitedThisMonth / contract.daysElapsed) * 10) / 10,
-  perDayRequired:
-    Math.round((contract.remaining / Math.max(1, contract.daysRemaining)) * 10) / 10,
-  get onTrack() {
-    return this.perDaySoFar >= this.perDayRequired;
-  },
-};
+   Outlets a day so far against outlets a day still needed, and whether
+   the first keeps up with the second. "On track" is this arithmetic,
+   not a mood. One copy for the dashboard and the report: the report
+   divided by the days elapsed unguarded, and on a cycle's first day
+   (none elapsed) printed 0 ÷ 0 as "NaN". Both day counts are floored
+   at one. Read at call time, because the dev data switch replaces the
+   contract's days. */
+export function paceOf(
+  audited: number,
+  remaining: number,
+  daysElapsed = contract.daysElapsed,
+  daysRemaining = contract.daysRemaining
+) {
+  const soFar = audited / Math.max(1, daysElapsed);
+  const needed = remaining / Math.max(1, daysRemaining);
+  return {
+    perDaySoFar: Math.round(soFar * 10) / 10,
+    perDayRequired: Math.round(needed * 10) / 10,
+    onTrack: soFar >= needed,
+  };
+}

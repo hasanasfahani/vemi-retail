@@ -151,16 +151,9 @@ function Reports({ view }: { view: MarketView }) {
             pct={report.coverage.pct}
             remaining={report.coverage.remaining}
             daysRemaining={report.coverage.daysRemaining}
-            perDaySoFar={Math.round((report.coverage.audited / contract.daysElapsed) * 10) / 10}
-            perDayRequired={
-              Math.round(
-                (report.coverage.remaining / Math.max(1, report.coverage.daysRemaining)) * 10
-              ) / 10
-            }
-            onTrack={
-              report.coverage.audited / contract.daysElapsed >=
-              report.coverage.remaining / Math.max(1, report.coverage.daysRemaining)
-            }
+            perDaySoFar={report.coverage.perDaySoFar}
+            perDayRequired={report.coverage.perDayRequired}
+            onTrack={report.coverage.onTrack}
           />
         </Card>
       </Section>

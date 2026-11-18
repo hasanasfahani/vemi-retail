@@ -456,5 +456,8 @@ Checked headless at 1280 px and 390 px, as admin and as a visitor, and with `?da
   in the rail and in the phone menu. It is still a link, to the page that says what the
   module holds. `NavItem.fullPlan` marks them, and `nav.test.ts` fails if a page's
   `LockedOverlay` and its nav item disagree.
-- **Found, not fixed.** With `?data=empty` the Monthly Report logs a React warning about a NaN
-  attribute. It was there before this phase (checked on 46a078e).
+- **Found, then fixed after the phase commit.** With `?data=empty` the Monthly Report printed
+  "NaN" as its rate so far: on a cycle's first day no day has elapsed, and the report divided by
+  zero (the bug predates this phase). The pace arithmetic now lives once, in `paceOf()`
+  (`lib/market/index.ts`), with both day counts floored at one; the dashboard and the report
+  both use it, and the unused module-level `coverage` object went with the sidebar box.

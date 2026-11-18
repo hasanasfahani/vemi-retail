@@ -14,7 +14,7 @@
 
 import { LOCALE } from "@/lib/format";
 import {
-  clientBrand, governorateName, contract, monthLabel,
+  clientBrand, governorateName, contract, monthLabel, paceOf,
 } from "./index";
 import { getTargets } from "./settings";
 import { KPI_NAME } from "./kpiLabels";
@@ -47,6 +47,9 @@ export type Report = {
     pct: number;
     remaining: number;
     daysRemaining: number;
+    perDaySoFar: number;
+    perDayRequired: number;
+    onTrack: boolean;
   };
   score: { value: number; band: Band; target: number };
   kpis: ReportKpi[];
@@ -116,6 +119,7 @@ export function buildReport(view: MarketView): Report {
       pct: view.coveragePct,
       remaining: view.notAuditedCount,
       daysRemaining: contract.daysRemaining,
+      ...paceOf(view.posCount, view.notAuditedCount),
     },
     score: {
       value: view.kpi.score,

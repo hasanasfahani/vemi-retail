@@ -56,6 +56,7 @@ import {
 import { count, fmt, possessive } from "@/lib/format";
 import {
   governorateName, clientBrand, contract, loadMonth, monthLabel, trends,
+  paceOf,
 } from "@/lib/market";
 import type { MonthData } from "@/lib/market/types";
 import type { Targets } from "@/lib/market/settings";
@@ -258,21 +259,17 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
      contract: a Baghdad-filtered dashboard must say how much of
      BAGHDAD has been covered, or the ring is quietly answering a
      different question than the one on screen. */
-  const coverage = useMemo(() => {
-    const perDaySoFar = view.posCount / Math.max(1, contract.daysElapsed);
-    const remaining = view.notAuditedCount;
-    const perDayRequired = remaining / Math.max(1, contract.daysRemaining);
-    return {
+  const coverage = useMemo(
+    () => ({
       audited: view.posCount,
       contracted: view.inScopeCount,
       pct: view.coveragePct,
-      remaining,
+      remaining: view.notAuditedCount,
       daysRemaining: contract.daysRemaining,
-      perDaySoFar: Math.round(perDaySoFar * 10) / 10,
-      perDayRequired: Math.round(perDayRequired * 10) / 10,
-      onTrack: perDaySoFar >= perDayRequired,
-    };
-  }, [view]);
+      ...paceOf(view.posCount, view.notAuditedCount),
+    }),
+    [view]
+  );
 
   /* Each tile's reading, with "nothing measured in this scope" kept
      apart from zero, and its movement against the SAME scope a cycle

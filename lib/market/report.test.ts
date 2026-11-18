@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from "vitest";
 import { EMPTY_FILTERS, applyFilters } from "./filters";
-import { current, loadMonth, contract } from "./index";
+import { current, loadMonth, contract, paceOf } from "./index";
 import { buildReport, headline, reportCsv, reportFileName } from "./report";
 import { decide } from "./insightModel";
 import { generateInsights } from "./insights";
@@ -214,5 +214,22 @@ describe("why a status says what it says", () => {
 
   it("declines to describe an empty population", () => {
     expect(distributionDetail([], 95)).toBeNull();
+  });
+});
+
+describe("coverage pace", () => {
+  it("stays a number on a cycle's first day, when no day has elapsed", () => {
+    const first = paceOf(0, 1000, 0, 30);
+    expect(first.perDaySoFar).toBe(0);
+    expect(first.perDayRequired).toBe(33.3);
+    expect(first.onTrack).toBe(false);
+    expect(Number.isFinite(paceOf(0, 0, 0, 0).perDaySoFar)).toBe(true);
+  });
+
+  it("gives the report the same pace as the arithmetic it states", () => {
+    const p = paceOf(report.coverage.audited, report.coverage.remaining);
+    expect(report.coverage.perDaySoFar).toBe(p.perDaySoFar);
+    expect(report.coverage.perDayRequired).toBe(p.perDayRequired);
+    expect(report.coverage.onTrack).toBe(p.onTrack);
   });
 });
