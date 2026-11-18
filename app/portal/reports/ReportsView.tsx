@@ -12,7 +12,7 @@
    downloads the report's real numbers. Share is a toast, because
    there is nobody to share with. */
 
-import { LOCALE } from "@/lib/format";
+import { LOCALE, count } from "@/lib/format";
 import { Logo } from "@/components/vemi/Logo";
 import ClientMark from "@/components/portal/ClientMark";
 import { asOf, vsPrior } from "@/lib/market/asOf";
@@ -175,7 +175,7 @@ function Reports({ view }: { view: MarketView }) {
               <p className="text-sm leading-relaxed text-text">
                 The composite weighs availability at 30%, shelf share 25%, assortment 20%, price
                 15% and POSM 10%. It is an average over{" "}
-                {report.coverage.audited.toLocaleString(LOCALE)} audited outlets, so a single door
+                {report.coverage.audited.toLocaleString(LOCALE)} audited outlets, so a single outlet
                 cannot move it — and it is the figure the rest of this report explains.
               </p>
               <ul className="mt-3 flex flex-col gap-1.5">
@@ -347,8 +347,8 @@ function Reports({ view }: { view: MarketView }) {
                 <span className="mono w-[30px] shrink-0 text-right text-xs font-semibold text-text">
                   {city.score}
                 </span>
-                <span className="mono w-[62px] shrink-0 text-right text-xs text-text-muted">
-                  {city.outlets} POS
+                <span className="mono w-[88px] shrink-0 text-right text-xs text-text-muted">
+                  {count(city.outlets, "outlet")}
                 </span>
               </li>
             ))}

@@ -11,6 +11,7 @@
    no control group, and a delivery that finally arrived looks
    identical from a shelf. */
 
+import { dayMonth } from "@/lib/market/asOf";
 import ShelfScene from "./ShelfScene";
 import Badge from "./ui/Badge";
 import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
@@ -129,7 +130,7 @@ export default function FollowUpEvidence({
               Before · {monthLabel(originMonth)}
             </span>
             <span className="mono text-xs text-text-muted">
-              {beforeVisit?.slice(5)} · {beforeBy}
+              {beforeVisit ? dayMonth(beforeVisit) : ""} · {beforeBy}
             </span>
           </figcaption>
           <ShelfScene cells={beforeCells} height={150} />
@@ -141,7 +142,7 @@ export default function FollowUpEvidence({
               After · {monthLabel(cycle)}
             </span>
             <span className="mono text-xs text-text-muted">
-              {afterVisit ? `${afterVisit.slice(5)} · ${afterBy}` : "not yet visited"}
+              {afterVisit ? `${dayMonth(afterVisit)} · ${afterBy}` : "not yet visited"}
             </span>
           </figcaption>
           {afterCells.length > 0 ? (

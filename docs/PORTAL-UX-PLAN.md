@@ -1,6 +1,6 @@
 # Client portal — UX plan
 
-Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phase 1 built (18 Nov 2026, §11); Phase 2 is next.**
+Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–2 built (18 Nov 2026, §11); Phase 3 is next.**
 
 Scope: all twelve `/portal` pages, as a full-access client and as a prospect. Prospects see seven
 of the pages behind "Not in your plan". This plan comes after the Executive Dashboard plan
@@ -282,3 +282,35 @@ Checked in the browser at 1280 px on Dashboard, Competition, Trends, Monthly Rep
 Left as it was, for later phases: "doors" and "POS" in copy (W1), the stat-tile rows (C4), the
 map's other twelve names (§9). `scripts/check-market-data.mjs` still reads the trend file to
 November for its own "declined across the half" check; it is not client-facing.
+
+### Phase 2 — words and units (18 Nov 2026)
+
+Checked by scanning the visible text of all twelve pages and the five Performance tabs (headless,
+details opened) for "POS" meaning an outlet, "door", "this browser", "Key decision insights" and
+"MM-DD" dates: none left. Spot-checked in the browser. `tsc`, `eslint`, `brand:check`,
+`npm test` (293, two new) and `market:check` pass.
+
+- **W1 — outlets.** "POS" as a noun for an outlet is gone from client copy: Setup ("1,000
+  outlets", "400 outlets"), Follow-up Audits (tile labels, the scope column, the governorate
+  rows, the share text), the follow-up request dialog, gap downloads (toast, file preamble, and
+  the CSV columns "Outlet ID", "Outlet name"), the Performance header ("292 outlets affected"),
+  the report's Geographic performance and the notifications panel. Counts go through `count()`,
+  so one outlet reads "1 outlet". "Door" is gone from every visible string: the Trends headline,
+  legend and explainer, Competition, the POSM, Assortment and Availability tabs, the report, two
+  insight templates, the outlet drawer's recommendation, the follow-up verification formula and
+  the critical-out-of-stock notification. "POS Explorer" stays as the page name (PRD); comments
+  and variable names were left alone.
+- **W2.** The Insights "High priority" tile no longer carries a band chip.
+- **W3.** The dashboard section is "What needs attention", the PRD's own title.
+- **W4.** `KpiGapBar` shows a gap between rates in points ("−7.4 pts") on every Performance tab.
+- **W5.** The heat map prints a whole number as a whole number ("9", not "9.0"); fractional
+  values keep their decimal.
+- **W6.** Visit dates read "13 Sep" (`dayMonth()` in `lib/market/asOf.ts`, tested) in POS
+  Explorer and in the follow-up before/after evidence.
+- **W7 / PD5.** Setup and Users & Settings take plain titles. A moved KPI target is still
+  stated, now in Setup's purpose line.
+- **W8.** The scoreboard subtitle is "Every brand measured the same way, on the same outlets and
+  facings."; the methodology moved into a "How the scoreboard is measured" info popover.
+- **Found while checking:** the POSM tab's headline lower-cased the acronym ("Pepsi posm
+  compliance"). The Performance headline now lower-cases only an ordinary first word.
+

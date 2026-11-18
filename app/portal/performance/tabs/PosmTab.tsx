@@ -105,7 +105,7 @@ export default function PosmTab({ view }: { view: MarketView }) {
               size="sm"
             />
           }
-          explain="One check is one material type at one outlet — a cooler sticker and a shelf strip at the same door are two. Compliance divides by this, so a door where more material is agreed carries more weight."
+          explain="One check is one material type at one outlet — a cooler sticker and a shelf strip at the same outlet are two. Compliance divides by this, so an outlet where more material is agreed carries more weight."
           footnote="Material types checked across audited outlets"
         />
         <StatCard
@@ -167,7 +167,7 @@ export default function PosmTab({ view }: { view: MarketView }) {
           footnote={`Coolers, stands and displays are only checked in the formats that can take them — ${posmTypes
             .filter((t) => t.channels)
             .map((t) => t.name.toLowerCase())
-            .join(", ")} are not expected in every door.`}
+            .join(", ")} are not expected in every outlet.`}
         >
           <RankedBars
             rows={p.byType.map((row) => ({
@@ -182,7 +182,7 @@ export default function PosmTab({ view }: { view: MarketView }) {
                   title={`${row.label}: where it was checked`}
                   detail={{
                     ...rateBandDetail(row.value, targets.posm),
-                    footnote: `${row.present.toLocaleString(LOCALE)} present of ${row.checked.toLocaleString(LOCALE)} checked. The denominator counts only the outlets where this material is expected — a cooler is not missing from a door that could never take one.`,
+                    footnote: `${row.present.toLocaleString(LOCALE)} present of ${row.checked.toLocaleString(LOCALE)} checked. The denominator counts only the outlets where this material is expected — a cooler is not missing from an outlet that could never take one.`,
                   }}
                 />
               ),

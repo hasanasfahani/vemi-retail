@@ -81,7 +81,7 @@ export function verifyImpact(rows: FollowUpRow[], view: MarketView): DecisionIns
           ? `${label} moved both ways across the ${cycleLabel(request.cycle)} follow-up`
           : `${label} ${improved ? "improved" : "fell"} ${signed(delta)}${unit} across ${plural(matched, "revisited outlet")}`,
       detail:
-        `${matched} of the ${cohort.requested.length} outlets in the ${cycleLabel(request.originMonth)} ${label.toLowerCase()} request were reached again in ${cycleLabel(request.cycle)} and had a comparable reading at both ends. Across those same doors ${label.toLowerCase()} moved from ${r1(cohort.baseline)}% to ${r1(cohort.followUp)}%, against a ${r1(cohort.floor)}${unit} floor for a cohort this size.` +
+        `${matched} of the ${cohort.requested.length} outlets in the ${cycleLabel(request.originMonth)} ${label.toLowerCase()} request were reached again in ${cycleLabel(request.cycle)} and had a comparable reading at both ends. Across those same outlets ${label.toLowerCase()} moved from ${r1(cohort.baseline)}% to ${r1(cohort.followUp)}%, against a ${r1(cohort.floor)}${unit} floor for a cohort this size.` +
         (preliminary ? ` The cycle is still in the field, so this result can still move.` : ""),
       impact: { value: Math.abs(r1(delta)), unit: "outlets", label: `${signed(delta)}${unit} like-for-like` },
       confidence: "measured",
@@ -92,7 +92,7 @@ export function verifyImpact(rows: FollowUpRow[], view: MarketView): DecisionIns
       affected: cohort.matched,
       money: null,
       evidence: {
-        formula: `${label.toLowerCase()} at the SAME outlets in ${cycleLabel(request.originMonth)} and ${cycleLabel(request.cycle)}, counting only doors with a reading at both ends; reported against the cohort's own bootstrapped floor of ${r1(cohort.floor)}${unit}`,
+        formula: `${label.toLowerCase()} at the SAME outlets in ${cycleLabel(request.originMonth)} and ${cycleLabel(request.cycle)}, counting only outlets with a reading at both ends; reported against the cohort's own bootstrapped floor of ${r1(cohort.floor)}${unit}`,
         table: {
           columns: ["Scope", label],
           rows: [

@@ -115,11 +115,9 @@ function Insights({ view }: { view: MarketView }) {
         <StatCard
           label="High priority"
           value={high}
-          /* No band on an empty scope. A green "Strong" beside a zero
-             reads as good news, and a filter that reached no audited
-             outlet has not delivered good news — it has delivered
-             nothing to judge. */
-          band={report.cards.length === 0 ? undefined : high > 0 ? "critical" : "strong"}
+          /* No band. "High" is a severity, the bands (Critical … Strong)
+             judge a measure against its target, and the two scales in one
+             tile read as one (docs/PORTAL-UX-PLAN.md W2). */
           footnote="Ranked on size, commercial reach and evidence"
         />
         <StatCard

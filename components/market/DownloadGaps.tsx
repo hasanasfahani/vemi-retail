@@ -6,6 +6,7 @@
    counts — because a file that quietly differs from the screen wins
    the argument in somebody's inbox a week later. */
 
+import { count } from "@/lib/format";
 import { pushToast } from "./ui";
 import { gapFileName, gapReportCsv } from "@/lib/market/gapReport";
 import { KPI_LABEL, type Issue, type IssueKpi } from "@/lib/market/issues";
@@ -35,7 +36,7 @@ export default function DownloadGaps({
     link.click();
     URL.revokeObjectURL(url);
     pushToast(
-      `${new Set(issues.map((i) => i.posId)).size} affected POS · ${issues.length} issues downloaded, filtered as shown.`
+      `${count(new Set(issues.map((i) => i.posId)).size, "outlet")} affected · ${count(issues.length, "issue")} downloaded, filtered as shown.`
     );
   };
 

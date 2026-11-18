@@ -19,7 +19,7 @@
    follow-up and the change together rather than leaving a filtered row
    list under an unfiltered headline. */
 
-import { LOCALE } from "@/lib/format";
+import { LOCALE, count } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
@@ -135,9 +135,9 @@ function FollowUpCenter({ view }: { view: MarketView }) {
       {/* ---------- summary ---------- */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard label="Active requests" value={stats.active} footnote="Raised and not yet complete" />
-        <StatCard label="POS requested" value={stats.posRequested} footnote="Outlets across live requests" />
-        <StatCard label="POS scheduled" value={stats.posScheduled} footnote="On a cycle that has started" />
-        <StatCard label="POS revisited" value={stats.posRevisited} footnote="Reached again, and comparable" />
+        <StatCard label="Outlets requested" value={stats.posRequested} footnote="Outlets across live requests" />
+        <StatCard label="Outlets scheduled" value={stats.posScheduled} footnote="On a cycle that has started" />
+        <StatCard label="Outlets revisited" value={stats.posRevisited} footnote="Reached again, and comparable" />
         <StatCard label="Completed" value={stats.completed} footnote="Requests whose cycle is finished" />
       </div>
 
@@ -208,7 +208,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
                       const body = [
                         `${KPI_LABEL[row.kpi]} follow-up audit`,
                         `Raised from the ${monthLabel(row.request.originMonth)} audit, checked in ${cycleLabel(row.request.cycle)}.`,
-                        `${row.scope.affectedPos} affected POS · ${row.scope.issues} issues`,
+                        `${count(row.scope.affectedPos, "outlet")} affected · ${count(row.scope.issues, "issue")}`,
                         row.cohort.baseline !== null
                           ? `Baseline ${row.cohort.baseline}% against a ${targets[row.kpi]}% target`
                           : `Baseline pending`,
@@ -289,7 +289,7 @@ function RequestRows({
           </p>
         </td>
         <td className="px-3 py-2.5 align-top">
-          <p className="mono text-text">{row.scope.affectedPos.toLocaleString(LOCALE)} POS</p>
+          <p className="mono text-text">{count(row.scope.affectedPos, "outlet")}</p>
           <p className="mono text-xs text-text-muted">{row.scope.issues.toLocaleString(LOCALE)} issues</p>
         </td>
         <td className="px-3 py-2.5 align-top">
@@ -392,7 +392,7 @@ function GovernorateRows({
               <span className="text-xs text-text-muted">{gov.capital}</span>
             )}
             <span className="mono text-xs text-text-muted">
-              {gov.scope.affectedPos} POS · {gov.scope.issues} issues
+              {count(gov.scope.affectedPos, "outlet")} · {count(gov.scope.issues, "issue")}
             </span>
           </button>
         </td>

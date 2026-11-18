@@ -124,7 +124,8 @@ function Users({ view }: { view: MarketView }) {
     <div className="flex flex-col gap-8">
       <PageHeader
         eyebrow={`${contract.country} · ${contract.category} · Users & settings`}
-        title={`${USERS.length} people use this workspace, with ${on} of ${NOTIFICATIONS.length} alerts switched on.`}
+        /* Plain title on a settings page (docs/PORTAL-UX-PLAN.md W7). */
+        title="Users & Settings"
         description="Who can see what, and what the workspace tells them. Field auditors work for Vemi and are listed separately."
       />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">

@@ -668,10 +668,10 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
 
       </section>
 
-      {/* ---------- 3 · key decision insights ---------- */}
+      {/* ---------- 3 · what needs attention (PRD section C) ---------- */}
       <section>
         <SectionHead
-          title="Key decision insights"
+          title="What needs attention"
           lead="The findings to act on first, each from a named rule with a stated threshold."
           info={
             <InfoTip label="How findings are chosen and ranked" align="left">
@@ -767,7 +767,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       <ChartCard
         title="Market comparison"
         soWhat={compareSoWhat}
-        howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card above and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited doors carries a wider margin of error than its bar suggests.`}
+        howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card above and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited outlets carries a wider margin of error than its bar suggests.`}
         asOf={asOf(view.month)}
         base={count(view.posCount, "outlet")}
         confidence="measured"

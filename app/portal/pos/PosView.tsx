@@ -23,7 +23,7 @@ import MapLegend from "@/components/market/map/legend";
 import { Card, DataTable, StatCard, type Column } from "@/components/market/ui";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { SegmentedControl } from "@/components/vemi/SegmentedControl";
-import { monthShort } from "@/lib/market/asOf";
+import { monthShort, dayMonth } from "@/lib/market/asOf";
 import Badge from "@/components/market/ui/Badge";
 import { scoreBand, type Band } from "@/components/market/ui/health";
 import { useFollowUps } from "@/components/market/useFollowUps";
@@ -164,7 +164,7 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
     },
     { id: "governorate", header: "Governorate", sortValue: (r) => governorateName(r.pos.governorateId), render: (r) => governorateName(r.pos.governorateId) },
     { id: "channel", header: "Channel", sortValue: (r) => r.pos.channel, render: (r) => channelName(r.pos.channel) },
-    { id: "visit", header: "Visit", sortValue: (r) => r.auditedAt, render: (r) => <span className="mono">{r.auditedAt.slice(5)}</span> },
+    { id: "visit", header: "Visit", sortValue: (r) => r.auditedAt, render: (r) => <span className="mono">{dayMonth(r.auditedAt)}</span> },
     {
       id: "score",
       header: "Score",

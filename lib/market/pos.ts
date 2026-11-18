@@ -189,7 +189,7 @@ export function posRows(view: MarketView): PosRow[] {
 export function recommendationsFor(row: PosRow): string[] {
   const out: string[] = [];
   for (const issue of row.issues) {
-    if (issue.kind === "dark") out.push(`Emergency replenishment — the door lists ${clientBrand.name} and sells none of it.`);
+    if (issue.kind === "dark") out.push(`Emergency replenishment — the outlet lists ${clientBrand.name} and sells none of it.`);
     if (issue.kind === "gaps") out.push(row.gaps === 1
       ? `Prioritise replenishment of the empty ${clientBrand.name} line.`
       : `Prioritise replenishment of the ${row.gaps} empty ${clientBrand.name} lines.`);

@@ -89,12 +89,16 @@ function Setup({ view }: { view: MarketView }) {
     <div className="flex flex-col gap-8">
       <PageHeader
         eyebrow={`${contract.country} · ${contract.category} · Audit setup`}
-        title={
+        /* A settings page takes a plain title and one line of purpose;
+           the sentence headline is for the analysis pages
+           (docs/PORTAL-UX-PLAN.md W7). A moved target is still said, in
+           the purpose line. */
+        title="Audit Setup"
+        description={`What every audit cycle covers, and the targets each page of the portal is judged against.${
           changedCount > 0
-            ? `${changedCount} KPI ${changedCount === 1 ? "target has" : "targets have"} been moved from the contracted values.`
-            : `${contract.contractedPos.toLocaleString(LOCALE)} outlets a month, measured against the contracted targets.`
-        }
-        description="What every audit cycle covers, and the targets each page of the portal is judged against."
+            ? ` ${changedCount} KPI ${changedCount === 1 ? "target differs" : "targets differ"} from the contracted values.`
+            : ""
+        }`}
       />
       {/* ---------- subscription ---------- */}
       <Card
@@ -105,9 +109,9 @@ function Setup({ view }: { view: MarketView }) {
           {[
             { k: "Category", v: contract.category },
             { k: "Market", v: contract.country },
-            { k: "Contracted", v: `${contract.contractedPos.toLocaleString(LOCALE)} POS` },
+            { k: "Contracted", v: `${contract.contractedPos.toLocaleString(LOCALE)} outlets` },
             { k: "Frequency", v: "Monthly audit" },
-            { k: "Core panel", v: `${contract.corePanel.toLocaleString(LOCALE)} POS` },
+            { k: "Core panel", v: `${contract.corePanel.toLocaleString(LOCALE)} outlets` },
             { k: "Currency", v: contract.currency },
           ].map((item) => (
             <div key={item.k}>

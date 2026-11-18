@@ -25,7 +25,7 @@ import InsightDrawer from "@/components/market/InsightDrawer";
 import { useDecisions } from "@/components/market/useDecisions";
 import type { DecisionInsight } from "@/lib/market/insightModel";
 import MarketMap, { type MapPoint } from "@/components/market/map/MarketMap";
-import { Card, EmptyState, StatCard, Tabs } from "@/components/market/ui";
+import { Card, EmptyState, InfoTip, StatCard, Tabs } from "@/components/market/ui";
 import Bar from "@/components/market/ui/Bar";
 import {
   BubbleScatter, ChartLegend, GapBars, StackedBars, brandColor, brandSwatch, orderedBrands, brandSeries, threeSeriesRows, SERIES3, keyCompetitor, brandOutline,
@@ -164,7 +164,15 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
       <section>
         <SectionHead
           title="Competitive scoreboard"
-          lead="Every brand measured the same way: the client gets no favourable denominator."
+          lead="Every brand measured the same way, on the same outlets and facings."
+          info={
+            <InfoTip label="How the scoreboard is measured">
+              Every figure on a brand card divides by the same audited outlets and the same
+              measured facings, so the client gets no favourable denominator. Availability counts
+              listed lines found in stock; shelf share is the brand&rsquo;s facings over all
+              facings in the fixture.
+            </InfoTip>
+          }
           actions={
             <span className="font-mono text-xs text-text-muted">
               {all.posCount.toLocaleString(LOCALE)} audited outlets · {all.totalFacings.toLocaleString(LOCALE)} facings
@@ -258,7 +266,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
           value={client.promo}
           unit="%"
           band={client.promo >= leader.promo ? "strong" : "attention"}
-          explain="The share of audited outlets where a promotion for the brand was observed on the visit. Counted in doors rather than facings — a promotion is either running at an outlet or it is not, and converting that to a share of shelf would be inventing a denominator."
+          explain="The share of audited outlets where a promotion for the brand was observed on the visit. Counted in outlets rather than facings — a promotion is either running at an outlet or it is not, and converting that to a share of shelf would be inventing a denominator."
           detail={{
             lead: `${clientBrand.name} was promoting in ${client.promo}% of audited outlets against ${leader.name} at ${leader.promo}%.`,
             rows: [

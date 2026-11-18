@@ -209,7 +209,7 @@ function Trends({ view }: { view: MarketView }) {
   const coreMove = r1((coreLast?.[measure] ?? 0) - (coreFirst?.[measure] ?? 0));
   const moved = (n: number, floor: number) =>
     Math.abs(n) < floor ? "held flat" : `${n > 0 ? "rose" : "fell"} ${Math.abs(n)}${active.unit === "%" ? " pts" : ""}`;
-  const headline = `${active.label} ${moved(marketMove, MARKET_FLOOR)} across the half; on the same ${contract.corePanel} doors it ${moved(coreMove, CORE_FLOOR)}.`;
+  const headline = `${active.label} ${moved(marketMove, MARKET_FLOOR)} across the half; on the same ${contract.corePanel} outlets it ${moved(coreMove, CORE_FLOOR)}.`;
   const shares = threeSeriesRows(brandSeries);
   const shareFirst = shares[0];
   const shareLast = shares[shares.length - 1];
@@ -231,7 +231,7 @@ function Trends({ view }: { view: MarketView }) {
       <p className="rounded-md bg-bg px-4 py-3 text-sm text-text">
         Vemi audits a rotating panel, so a month-to-month movement can be the market changing or
         the sample changing. Every chart below draws both: the whole audited market for the level,
-        and the {contract.corePanel}-outlet core panel — the same doors every month — for movement.
+        and the {contract.corePanel}-outlet core panel — the same outlets every month — for movement.
         Where the two diverge, the sample is doing some of the talking.
       </p>
 
@@ -281,7 +281,7 @@ function Trends({ view }: { view: MarketView }) {
           <ChartLegend
             items={[
               { id: "market", name: "All audited (breadth)", color: MEASURE },
-              { id: "core", name: `Core panel, same ${contract.corePanel} doors`, color: MEASURE, dashed: true },
+              { id: "core", name: `Core panel, same ${contract.corePanel} outlets`, color: MEASURE, dashed: true },
             ]}
           />
         }
@@ -343,7 +343,7 @@ function Trends({ view }: { view: MarketView }) {
           <Card>
             <EmptyState
               title="No outlet appears in both cycles"
-              lead="A store-level comparison needs the same door audited twice. Widen the filters, or check a month where the core panel is in scope."
+              lead="A store-level comparison needs the same outlet audited twice. Widen the filters, or check a month where the core panel is in scope."
             />
           </Card>
         ) : (

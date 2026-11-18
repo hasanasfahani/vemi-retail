@@ -104,7 +104,7 @@ export default function Heatmap({
                     );
                   const cell = (
                     <span className="mono block py-3 text-center text-sm font-semibold tabular-nums">
-                      {v.toFixed(v < 10 ? 1 : 0)}
+                      {Number.isInteger(v) ? v : v.toFixed(v < 10 ? 1 : 0)}
                       {unit}
                     </span>
                   );

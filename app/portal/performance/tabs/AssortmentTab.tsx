@@ -81,7 +81,7 @@ export default function AssortmentTab({ view }: { view: MarketView }) {
         <StatCard
           label="SKUs in range"
           value={clientSkus.length}
-          explain="Client lines the audit tracks. Every penetration figure on this tab divides by the outlets audited, never by this — a line is measured across doors, not against its siblings."
+          explain="Client lines the audit tracks. Every penetration figure on this tab divides by the outlets audited, never by this — a line is measured across outlets, not against its siblings."
           footnote="Client lines monitored under the audit"
         />
         <StatCard
@@ -108,7 +108,7 @@ export default function AssortmentTab({ view }: { view: MarketView }) {
           label="Widest SKU"
           value={a.penetration[0]?.value ?? 0}
           unit="%"
-          explain="The client line carried by the largest share of audited outlets. There is no band on this tile: the audit states no target for how many doors a single line should reach, and inventing one would assert a standard nobody set."
+          explain="The client line carried by the largest share of audited outlets. There is no band on this tile: the audit states no target for how many outlets a single line should reach, and inventing one would assert a standard nobody set."
           watch={
             a.penetration[0] ? (
               <WatchEye
@@ -150,7 +150,7 @@ export default function AssortmentTab({ view }: { view: MarketView }) {
         soWhat={matrixSoWhat}
         {...basis}
         confidence="measured"
-        footnote="Penetration, not stock: this says whether the door carries the line at all. Whether it was on shelf that day is the Availability tab's question."
+        footnote="Penetration, not stock: this says whether the outlet carries the line at all. Whether it was on shelf that day is the Availability tab's question."
       >
         {/* One eye per line, above the grid — a heatmap cell is a
             SKU-and-place pair, and the watchlist slices one dimension

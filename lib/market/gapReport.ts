@@ -13,6 +13,7 @@
    argument in somebody's inbox a week later.
    ============================================================ */
 
+import { count } from "@/lib/format";
 import { brandName, contract, monthLabel } from "./index";
 import { getTargets } from "./settings";
 import type { MarketView } from "./filters";
@@ -20,8 +21,8 @@ import { KPI_LABEL, type Issue, type IssueKpi } from "./issues";
 import { posKpi } from "./followUp";
 
 const HEADER = [
-  "POS ID",
-  "POS name",
+  "Outlet ID",
+  "Outlet name",
   "Governorate",
   "District",
   "Channel",
@@ -69,7 +70,7 @@ export function gapReportCsv(
     [`${contract.client} — ${contract.brand} ${contract.country}`],
     [`${KPI_LABEL[kpi]} gaps · ${monthLabel(view.month)}`],
     [
-      `${new Set(issues.map((i) => i.posId)).size} affected POS · ${issues.length} issues`,
+      `${count(new Set(issues.map((i) => i.posId)).size, "outlet")} affected · ${count(issues.length, "issue")}`,
       "",
       "Filtered exactly as the page was when this was downloaded.",
     ],

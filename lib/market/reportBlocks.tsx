@@ -551,7 +551,7 @@ export const BLOCKS: BlockDef[] = [
     group: "assortment",
     description: "Share of outlets in each place carrying each line.",
     width: "full",
-    footnote: "Penetration, not stock: this says whether the door carries the line at all.",
+    footnote: "Penetration, not stock: this says whether the outlet carries the line at all.",
     render: ({ view }) => {
       const a = assortment(view);
       return (
@@ -582,7 +582,7 @@ export const BLOCKS: BlockDef[] = [
     footnote: `Coolers, stands and displays are only checked in the formats that can take them — ${posmTypes
       .filter((t) => t.channels)
       .map((t) => t.name.toLowerCase())
-      .join(", ")} are not expected in every door.`,
+      .join(", ")} are not expected in every outlet.`,
     render: ({ view, targets }) => {
       const p = posm(view);
       return (

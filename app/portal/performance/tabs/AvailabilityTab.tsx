@@ -98,7 +98,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
         <StatCard
           label="Listings checked"
           value={a.listings}
-          explain="One listing is one client SKU at one outlet. An outlet that carries four client lines contributes four listings, so a wide-range door weighs more than a narrow one — which is the point: availability is measured over shelf positions, not over addresses."
+          explain="One listing is one client SKU at one outlet. An outlet that carries four client lines contributes four listings, so a wide-range outlet weighs more than a narrow one — which is the point: availability is measured over shelf positions, not over addresses."
           watch={
             <WatchEye
               kpi="availability"
@@ -141,7 +141,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
         <StatCard
           label="Outlets audited"
           value={view.posCount}
-          explain="Outlets the field team actually reached this cycle. Every rate on this page divides by this, never by the outlets in scope — a door nobody visited must not be counted as one with an empty shelf."
+          explain="Outlets the field team actually reached this cycle. Every rate on this page divides by this, never by the outlets in scope — an outlet nobody visited must not be counted as one with an empty shelf."
           watch={
             <WatchEye
               kpi="coverage"

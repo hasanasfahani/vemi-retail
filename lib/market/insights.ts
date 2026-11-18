@@ -866,7 +866,7 @@ function r9DarkOutlets(ctx: Ctx): RawInsight[] {
       rule: "r9-dark-outlet",
       severity: "critical",
       headline: `${outlet.name} carries no ${clientBrand.name} at all`,
-      detail: `${outlet.name} lists ${plural(own.length, `${clientBrand.name} SKU`)} and had every one of them out of stock — a listed door selling none of the brand.`,
+      detail: `${outlet.name} lists ${plural(own.length, `${clientBrand.name} SKU`)} and had every one of them out of stock — a listed outlet selling none of the brand.`,
       impact: {
         value: lost,
         unit: "facing-days",
@@ -1442,7 +1442,7 @@ function c2CoreRangeMissing(ctx: Ctx): RawInsight[] {
       severity:
         missing.length >= THRESHOLDS.conjunction.criticalOutlets ? "critical" : "warning",
       headline: `${sku?.name ?? skuId} is missing from ${plural(missing.length, "outlet")} that carr${missing.length === 1 ? "ies" : "y"} the rest of the range`,
-      detail: `${missing.length} of the ${carriesRest.length} audited outlets stocking every other core ${clientBrand.name} line do not list ${sku?.name ?? skuId} — ${share}% of doors that have already said yes to the range.`,
+      detail: `${missing.length} of the ${carriesRest.length} audited outlets stocking every other core ${clientBrand.name} line do not list ${sku?.name ?? skuId} — ${share}% of outlets that have already said yes to the range.`,
       impact: { value: missing.length, unit: "outlets", label: `${plural(missing.length, "listing")} to win` },
       confidence: "measured",
       scope: { outlets: carriesRest.length, label: `${plural(carriesRest.length, "outlet")} carrying the core range` },
@@ -1642,7 +1642,7 @@ export function generateInsights(view: MarketView): InsightReport {
       criticalOutlets: 100,
       headline: (n) => `${plural(n, "outlet")} carr${n === 1 ? "ies" : "y"} a thinner ${clientBrand.name} range than ${n === 1 ? "its" : "their"} format`,
       detail: (n, v) =>
-        `${plural(n, "audited outlet")} ${n === 1 ? "lists" : "list"} at least two ${clientBrand.name} SKUs fewer than the median for its own channel — ${plural(v, "listing")} of headroom in doors the brand already sells to.`,
+        `${plural(n, "audited outlet")} ${n === 1 ? "lists" : "list"} at least two ${clientBrand.name} SKUs fewer than the median for its own channel — ${plural(v, "listing")} of headroom in outlets the brand already sells to.`,
       impactLabel: (v) => `${v} SKU listings of headroom`,
       formula: "outlets ≥2 client SKUs below their own channel's median listing count",
       column: "SKUs short",

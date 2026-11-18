@@ -14,6 +14,14 @@ export function monthShort(id: string): string {
   return m ? `${m.short} ${year(id)}` : id;
 }
 
+/** "2026-09-13" → "13 Sep": a visit date, read the way the copy writes dates
+    (docs/PORTAL-UX-PLAN.md W6). "09-13" left the reader to guess the order. */
+export function dayMonth(date: string): string {
+  const m = months.find((x) => x.id === date.slice(0, 7));
+  const day = Number(date.slice(8, 10));
+  return m && day ? `${day} ${m.short}` : date;
+}
+
 export function priorMonthId(id: string): string | null {
   const i = months.findIndex((m) => m.id === id);
   return i > 0 ? months[i - 1].id : null;

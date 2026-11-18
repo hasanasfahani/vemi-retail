@@ -109,7 +109,9 @@ export default function KpiGapBar({
             <dt className="vm-label">Gap</dt>
             <dd className={`tnum mt-2 text-[28px] leading-8 ${met ? "!text-primary-text" : ""}`}>
               {met ? `+${Math.abs(gap)}` : `−${Math.abs(gap)}`}
-              <span className="text-lg">{unit}</span>
+              {/* The gap between two rates is in points, not percent
+                  (docs/PORTAL-UX-PLAN.md W4). */}
+              <span className="text-lg">{unit === "%" ? " pts" : unit}</span>
             </dd>
             <dd className="mt-1 text-sm text-text-muted">{met ? "above target" : "below target"}</dd>
           </div>
@@ -120,7 +122,7 @@ export default function KpiGapBar({
           <p className="vm-label">Issue scope</p>
           <p className="mt-2 text-base">
             <span className="tnum text-[28px] leading-8">{affectedPos.toLocaleString(LOCALE)}</span>
-            <span className="ml-2 text-sm text-text-muted">affected POS</span>
+            <span className="ml-2 text-sm text-text-muted">outlets affected</span>
           </p>
           <p className="mt-1 font-mono text-sm text-text">
             {issues.toLocaleString(LOCALE)}

@@ -195,7 +195,7 @@ export type NotificationId =
   | "critical-oos" | "competitor" | "weekly" | "monthly-report" | "revisit";
 
 export const NOTIFICATIONS: { id: NotificationId; label: string; hint: string }[] = [
-  { id: "critical-oos", label: "Critical out-of-stock alerts", hint: "When a listed door is found carrying none of the brand" },
+  { id: "critical-oos", label: "Critical out-of-stock alerts", hint: "When a listed outlet is found carrying none of the brand" },
   { id: "competitor", label: "Competitor movement", hint: "When a rival's shelf gain clears the detection floor for its city" },
   { id: "weekly", label: "Weekly summary", hint: "Coverage and the week's new findings" },
   { id: "monthly-report", label: "Monthly report ready", hint: "When the cycle closes and the report is assembled" },
