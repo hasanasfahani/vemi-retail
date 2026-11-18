@@ -57,7 +57,13 @@ export default function Header({
 
   /* Past the first screen the filter row folds into one line — what
      the page is narrowed to, and a way back to the controls — so the
-     sticky header stops eating a sixth of the viewport. */
+     sticky header stops eating a sixth of the viewport.
+
+     On a phone it starts folded: six filters on three rows, under the
+     sample banner and the header, filled a third of the first screen
+     before the headline (docs/PORTAL-UX-PLAN.md J2). The fold below
+     640px is CSS, not a measured width, so the first paint is already
+     folded instead of opening and then snapping shut. */
   const [folded, setFolded] = useState(false);
   const [pinnedOpen, setPinnedOpen] = useState(false);
   useEffect(() => {
@@ -67,6 +73,9 @@ export default function Header({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   const showFilters = !folded || pinnedOpen;
+  /* Not scrolled past and not opened by hand: the row shows from 640px
+     up and the one-line summary below it. */
+  const phoneFold = !folded && !pinnedOpen;
 
   const periodLabel = months.find((m) => m.id === filters.month)?.label ?? "This month";
   const summary = [
@@ -129,8 +138,8 @@ export default function Header({
         </div>
       </div>
 
-      {showFilters ? (
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-line px-4 py-3 sm:px-6">
+      {showFilters && (
+        <div className={`${phoneFold ? "hidden sm:flex" : "flex"} flex-wrap items-center gap-1.5 border-t border-line px-4 py-3 sm:px-6`}>
           <Dropdown
             label="Period"
             summary={periodLabel}
@@ -164,15 +173,18 @@ export default function Header({
                 Reset {active} filter{active === 1 ? "" : "s"}
               </Button>
             )}
-            {folded && (
-              <Button variant="text" onClick={() => setPinnedOpen(false)}>
-                Hide filters
-              </Button>
+            {pinnedOpen && (
+              <span className={folded ? undefined : "sm:hidden"}>
+                <Button variant="text" onClick={() => setPinnedOpen(false)}>
+                  Hide filters
+                </Button>
+              </span>
             )}
           </span>
         </div>
-      ) : (
-        <div className="flex min-h-11 items-center gap-3 border-t border-line px-4 sm:px-6">
+      )}
+      {(!showFilters || phoneFold) && (
+        <div className={`${phoneFold ? "flex sm:hidden" : "flex"} min-h-11 items-center gap-3 border-t border-line px-4 sm:px-6`}>
           <span className="vm-label shrink-0">{active > 0 ? `${active} active` : "Showing"}</span>
           <span className="min-w-0 flex-1 truncate font-mono text-xs text-text">{summary}</span>
           <Button variant="text" size="sm" onClick={() => setPinnedOpen(true)}>
@@ -185,7 +197,7 @@ export default function Header({
           forgotten is the most expensive kind of wrong on a page whose
           title says "market". */}
       {showFilters && active > 0 && (
-        <div className="flex flex-wrap items-center gap-2 border-t border-line bg-bg px-4 py-2 sm:px-6">
+        <div className={`${phoneFold ? "hidden sm:flex" : "flex"} flex-wrap items-center gap-2 border-t border-line bg-bg px-4 py-2 sm:px-6`}>
           <span className="vm-label">Showing</span>
           {filters.month !== contract.currentMonth && (
             <Chip

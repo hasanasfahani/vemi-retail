@@ -16,6 +16,7 @@ import Icon from "@/components/vemi/Icon";
 import { IconButton } from "@/components/vemi/Button";
 import { Drawer } from "@/components/vemi/Drawer";
 import { Logo } from "@/components/vemi/Logo";
+import { useRole } from "@/components/portal/useRole";
 
 export default function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -23,6 +24,7 @@ export default function MobileNav() {
   const params = useSearchParams();
   const qs = params.toString();
   const withFilters = (href: string) => (qs ? `${href}?${qs}` : href);
+  const visitor = useRole() === "visitor";
 
   return (
     <span className="lg:hidden">
@@ -45,6 +47,9 @@ export default function MobileNav() {
                     </div>
                   );
                 }
+                /* Outside a visitor's plan: padlocked, as in the rail
+                   (docs/PORTAL-UX-PLAN.md J7). */
+                const outside = visitor && item.fullPlan;
                 return (
                   <Link
                     key={item.href}
@@ -52,11 +57,19 @@ export default function MobileNav() {
                     aria-current={active ? "page" : undefined}
                     onClick={() => setOpen(false)}
                     className={`flex min-h-11 items-center gap-3 rounded-md px-3 text-[15px] ${
-                      active ? "bg-primary-tint font-semibold text-text" : "font-medium text-text hover:bg-bg"
+                      active
+                        ? "bg-primary-tint font-semibold text-text"
+                        : `font-medium hover:bg-bg ${outside ? "text-text-muted" : "text-text"}`
                     }`}
                   >
                     <Icon name={item.icon} className={`h-5 w-5 ${active ? "text-primary" : "text-text-muted"}`} />
                     {item.label}
+                    {outside && (
+                      <>
+                        <Icon name="lock" size={16} className="ml-auto shrink-0 text-text-muted" />
+                        <span className="sr-only">, not in your plan</span>
+                      </>
+                    )}
                   </Link>
                 );
               })}

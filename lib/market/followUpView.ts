@@ -14,7 +14,7 @@
 
 import { governorateOf, posOf } from "./index";
 import type { MarketView } from "./filters";
-import { issuesFor, scopeOf, type IssueKpi, type Scope } from "./issues";
+import { KPI_LABEL, issuesFor, scopeOf, type IssueKpi, type Scope } from "./issues";
 import {
   compareCohort, posKpi, resultAcross, statusOf,
   type Cohort, type FollowUpRequest, type RequestStatus, type RevisitResult,
@@ -183,3 +183,54 @@ export function summarise(rows: FollowUpRow[]) {
    saying so is the difference between reporting and guessing. */
 export const isPreliminary = (row: FollowUpRow) =>
   row.result !== "pending" && !row.cycleComplete;
+
+/* ---------- the page's headline ----------
+
+   Whether the fixes held, not how much revisiting happened (docs/
+   PORTAL-UX-PLAN.md J3, PD10): "All 3 finished fixes held; shelf share
+   is slipping in one of the 2 still running." A finished fix held when
+   its result is Improved; no material change, worse and mixed did not.
+   Null when nothing is live, so the page can say that in its own words. */
+export function outcomeHeadline(rows: FollowUpRow[]): string | null {
+  const live = rows.filter((r) => r.status !== "cancelled");
+  if (live.length === 0) return null;
+
+  const finished = live.filter((r) => r.status === "completed" && r.result !== "pending");
+  const running = live.filter((r) => r.status !== "completed");
+  const held = finished.filter((r) => r.result === "improved").length;
+  const n = finished.length;
+
+  const first =
+    n === 0
+      ? "no fix has finished yet"
+      : held === n
+        ? n === 1 ? "the finished fix held" : `all ${n} finished fixes held`
+        : held === 0
+          ? n === 1 ? "the finished fix did not hold" : `none of the ${n} finished fixes held`
+          : `${held} of ${n} finished fixes held`;
+
+  const r = running.length;
+  const slipping = running.filter((x) => x.result === "worsened");
+  const improving = running.filter((x) => x.result === "improved").length;
+  const ofRunning = (k: number) =>
+    k === r ? (r === 1 ? "the one still running" : `all ${r} still running`) : `${k} of the ${r} still running`;
+  const second =
+    r === 0
+      ? null
+      : slipping.length === 1
+        ? `${kpiInSentence(slipping[0].kpi)} is slipping in ${r === 1 ? "the one" : `one of the ${r}`} still running`
+        : slipping.length > 1
+          ? `${ofRunning(slipping.length)} are slipping`
+          : improving > 0
+            ? `${ofRunning(improving)} ${improving === 1 ? "is" : "are"} improving so far`
+            : r === 1
+              ? "the one still running has no result yet"
+              : `the ${r} still running have no result yet`;
+
+  const sentence = second ? `${first}; ${second}.` : `${first}.`;
+  return sentence[0].toUpperCase() + sentence.slice(1);
+}
+
+/* "Shelf share" → "shelf share" mid-sentence; an acronym (POSM) stays. */
+const kpiInSentence = (kpi: IssueKpi) =>
+  KPI_LABEL[kpi].replace(/^[A-Z][a-z]/, (m) => m.toLowerCase());

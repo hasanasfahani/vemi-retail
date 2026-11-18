@@ -20,19 +20,16 @@
    header row in BOTH states, because a control that disappears in the
    state it is meant to undo is not a control. */
 
-import { LOCALE } from "@/lib/format";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { NAV } from "@/lib/market/nav";
 import { useReports } from "./useReports";
 import { createReport, upsertReport } from "@/lib/market/reports";
-import { contract, coverage } from "@/lib/market";
 import Icon from "@/components/vemi/Icon";
 import { IconButton } from "@/components/vemi/Button";
-import { BandChip } from "@/components/vemi/BandChip";
-import { Gauge } from "@/components/vemi/Gauge";
 import { Logo } from "@/components/vemi/Logo";
+import { useRole } from "@/components/portal/useRole";
 
 const KEY = "vemi.sidebar.collapsed";
 
@@ -55,6 +52,7 @@ export default function Sidebar() {
      grows without limit stops being navigation. */
   const { recent } = useReports();
   const RAIL_CAP = 5;
+  const visitor = useRole() === "visitor";
 
   useEffect(() => {
     let stored = false;
@@ -164,16 +162,26 @@ export default function Sidebar() {
                 );
               }
 
+              /* Outside a visitor's plan: still a link, because the page
+                 behind it says what the module holds and how to get it,
+                 but muted and padlocked so nobody clicks into it blind. */
+              const outside = visitor && item.fullPlan;
               return (
                 <Link
                   key={item.href}
                   href={withFilters(item.href)}
                   aria-current={active ? "page" : undefined}
-                  title={collapsed ? item.label : undefined}
-                  className={itemClass(active)}
+                  title={collapsed || outside ? `${item.label}${outside ? " — not in your plan" : ""}` : undefined}
+                  className={`${itemClass(active)} ${outside && !active ? "!text-text-muted" : ""}`}
                 >
                   <Icon name={item.icon} className={`h-5 w-5 ${iconClass(active)}`} />
                   {!collapsed && <span className="truncate">{item.label}</span>}
+                  {outside && (
+                    <>
+                      {!collapsed && <Icon name="lock" size={16} className="ml-auto shrink-0 text-text-muted" />}
+                      <span className="sr-only">, not in your plan</span>
+                    </>
+                  )}
                 </Link>
               );
             })}
@@ -210,40 +218,6 @@ export default function Sidebar() {
             )}
           </div>
         ))}
-      </div>
-
-      {/* Coverage lives in the rail because it is the one number that
-          is true on every page — the contract, not a metric. */}
-      <div className="shrink-0 border-t border-line p-3">
-        {collapsed ? (
-          <div
-            className="flex flex-col items-center gap-1.5 py-1"
-            title={`${coverage.audited.toLocaleString(LOCALE)} of ${coverage.contracted.toLocaleString(LOCALE)} audited · ${coverage.pct}%`}
-          >
-            <span className="font-mono text-xs font-medium text-text">{coverage.pct}%</span>
-            <Gauge value={coverage.pct} band={coverage.onTrack ? "strong" : "attention"} className="w-9" label={`${coverage.pct}% of contracted outlets audited`} />
-          </div>
-        ) : (
-          <div className="rounded-md border border-line bg-bg p-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="vm-label">This month</span>
-              <BandChip band={coverage.onTrack ? "strong" : "attention"} label={coverage.onTrack ? "On track" : "Behind"} size="sm" />
-            </div>
-            <div className="mt-2 font-mono text-sm font-medium text-text">
-              {coverage.audited.toLocaleString(LOCALE)}
-              <span className="text-text-muted"> / {coverage.contracted.toLocaleString(LOCALE)}</span>
-            </div>
-            <Gauge
-              band={coverage.onTrack ? "strong" : "attention"}
-              className="mt-2"
-              value={coverage.pct}
-              label={`${coverage.pct}% of contracted outlets audited`}
-            />
-            <div className="mt-2 text-xs text-text-muted">
-              {coverage.pct}% · {contract.daysRemaining} days left
-            </div>
-          </div>
-        )}
       </div>
     </nav>
   );

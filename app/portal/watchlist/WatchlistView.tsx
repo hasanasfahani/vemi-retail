@@ -20,7 +20,7 @@
 
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { contract } from "@/lib/market";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import Link from "next/link";
 import PageShell from "@/components/market/PageShell";
 import { useWatchlist } from "@/components/market/useWatchlist";
@@ -28,11 +28,13 @@ import { Card, StatCard, EmptyState, Badge, Delta, DataTable, type Column } from
 import type { Tone } from "@/components/vemi/BandChip";
 import {
   WATCH_BETTER, WATCH_FLOOR_PT, WATCH_KPI_LABEL, WATCH_KPI_UNIT, WATCH_STATE_LABEL,
-  scopeLabel, scopeMatches, watchState, watchValue,
+  markSuggestionsOffered, saveWatches, scopeLabel, scopeMatches, suggestWatches,
+  suggestionsOffered, watchState, watchValue,
   type Watch, type WatchState,
 } from "@/lib/market/watchlist";
 import { monthLabel } from "@/lib/market";
-import type { MarketView } from "@/lib/market/filters";
+import { activeCount, type MarketView } from "@/lib/market/filters";
+import { count } from "@/lib/format";
 
 const STATE_BAND: Record<WatchState, Tone> = {
   reached: "strong",
@@ -60,6 +62,28 @@ export default function WatchlistView() {
 function Watchlist({ view }: { view: MarketView }) {
   const { watches, ready, remove } = useWatchlist();
 
+  /* A first visit starts with the off-target measures, once
+     (docs/PORTAL-UX-PLAN.md J5). Only from the whole market in the
+     current cycle: a first visit made while filtered to one city would
+     otherwise pin that city's readings as if they were the market's,
+     so the offer waits for an unfiltered visit. A reader who already
+     pinned something has found the eye and gets no suggestions. */
+  useEffect(() => {
+    if (!ready || suggestionsOffered()) return;
+    if (activeCount(view.filters) > 0) return;
+    if (watches.length > 0) {
+      markSuggestionsOffered();
+      return;
+    }
+    /* Spent only once something was offered: a cycle with nothing
+       audited, or with every measure on target, leaves the offer for a
+       later visit. */
+    const picks = suggestWatches(view);
+    if (picks.length === 0) return;
+    markSuggestionsOffered();
+    saveWatches(picks);
+  }, [ready, view, watches.length]);
+
   const rows = useMemo<Row[]>(
     () =>
       watches.map((watch) => {
@@ -81,6 +105,12 @@ function Watchlist({ view }: { view: MarketView }) {
 
   const reached = rows.filter((r) => r.state === "reached").length;
   const slipping = rows.filter((r) => r.state === "slipping").length;
+  const suggested = rows.filter((r) => r.watch.suggested).length;
+  /* Day one: everything here was suggested this cycle and nothing has
+     had time to move, so "none is moving away" would be true and say
+     nothing. */
+  const dayOne =
+    suggested === rows.length && rows.every((r) => r.watch.baselineMonth === view.month);
 
   const columns: Column<Row>[] = [
     {
@@ -90,6 +120,17 @@ function Watchlist({ view }: { view: MarketView }) {
         <span className="block min-w-0">
           <span className="block truncate font-semibold text-text">{r.measure}</span>
           <span className="block truncate text-xs text-text-muted">{r.scope}</span>
+          {r.watch.suggested && (
+            /* One word: "off target" is what Still to go already shows,
+               and the longer tag widened the column until Stop watching
+               fell off the card at 1280px. */
+            <span
+              title="Suggested because it was off target when you first opened this page"
+              className="mt-1 inline-flex whitespace-nowrap rounded-full border border-dashed border-line-strong px-2 py-0.5 text-xs text-text-muted"
+            >
+              Suggested
+            </span>
+          )}
         </span>
       ),
       sortValue: (r) => `${r.measure} ${r.scope}`,
@@ -235,14 +276,25 @@ function Watchlist({ view }: { view: MarketView }) {
       <PageHeader
         eyebrow={`${contract.country} · ${contract.category} · Watchlist`}
         title={
-          slipping > 0
-            ? `${slipping} of ${rows.length} watched figures are moving away from target.`
-            : `None of your ${rows.length} watched figures is moving away from target.`
+          dayOne
+            ? `Your watchlist starts with ${count(rows.length, "figure")} that ${rows.length === 1 ? "is" : "are"} off target this cycle.`
+            : slipping > 0
+              ? `${slipping} of ${rows.length} watched figures are moving away from target.`
+              : `None of your ${rows.length} watched figures is moving away from target.`
         }
         description="The figures you pinned, with the reading they had on the day and what has happened since."
       />
+      {suggested > 0 && (
+        <p className="rounded-md bg-primary-tint px-4 py-3 text-sm text-text">
+          {`${suggested === 1 ? "The figure marked Suggested was" : `The ${suggested} figures marked Suggested were`} below target when you first opened this page, so ${suggested === 1 ? "it is" : "they are"} here to show what changes. Remove any you don't need with Stop watching, or pin more with the eye on any figure.`}
+        </p>
+      )}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <StatCard label="Watching" value={rows.length} footnote="Figures you pinned" />
+        <StatCard
+          label="Watching"
+          value={rows.length}
+          footnote={suggested > 0 ? "Figures you pinned, plus suggestions" : "Figures you pinned"}
+        />
         <StatCard
           label="At target"
           value={reached}

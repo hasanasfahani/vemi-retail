@@ -1,6 +1,6 @@
 # Client portal — UX plan
 
-Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–5 built (18 Nov 2026, §11); Phase 6 is next.**
+Status: **PD1–PD12 approved as recommended (15 Nov 2026). All six phases built (18 Nov 2026, §11).**
 
 Scope: all twelve `/portal` pages, as a full-access client and as a prospect. Prospects see seven
 of the pages behind "Not in your plan". This plan comes after the Executive Dashboard plan
@@ -420,3 +420,41 @@ run. `tsc`, `eslint`, `brand:check` (0 warnings), `npm test` (294) and `market:c
   `brand-check-ignore` because it paints no colour.
 - **K5.** POS Explorer says what bold means in its footnote: below target in Avail. and POSM,
   never bold in Shelf share (no single-outlet target), and a dash where nothing was measured.
+
+### Phase 6 — journey (18 Nov 2026)
+
+Checked headless at 1280 px and 390 px, as admin and as a visitor, and with `?data=worst`,
+`empty` and `one`. `tsc`, `eslint`, `brand:check`, `npm test` (301, seven new) and
+`market:check` pass.
+
+- **J1 / PD8.** The dashboard runs A coverage → B Market health → C What needs attention →
+  Portfolio brand health → D Where it is happening → E Market comparison → Market health by
+  governorate. The governorate cards now say they are the comparison's detail, and the copy
+  that pointed "above" or "below" was corrected.
+- **J2.** Below 640 px the header filters start folded into the "Showing … Edit filters"
+  bar, so the headline is on the first screen. The fold is CSS, so the first paint is already
+  folded. Edit filters opens all six, and Hide filters folds them again.
+- **J3 / PD10.** Follow-up Audits leads with the outcome, from `outcomeHeadline()`: "All 3
+  finished fixes held; shelf share is slipping in one of the 2 still running." A finished fix
+  held when its result is Improved. Tested for the singular, none-held, nothing-finished and
+  cancelled cases.
+- **J4.** "Biggest risks" in the Monthly Report takes the Insights ranking: critical risks
+  from `decide()` with single outlets folded in, then `topCards()` (one per rule first). The
+  Karrada Supermarket card (2,160 facing-days) is gone; the five now match the Insights page.
+  A test holds the report to that order.
+- **J5 / PD11.** On a first visit, made unfiltered, the Watchlist starts with the dashboard
+  measures that are off target (five on the demo data), tagged "Suggested" and removable with
+  Stop watching. The offer is made once and is only used up when something was added, so an
+  empty month leaves it for later. The day-one headline: "Your watchlist starts with 5 figures
+  that are off target this cycle." The mockup's "we've started your watchlist" was reworded,
+  because the portal never speaks as "we". The tag is one word so the table still fits at
+  1280 px; "off target" is in its tooltip.
+- **J6 / PD9.** The sidebar's "This month" box is gone, in both widths. As a visitor at
+  1280 × 900 the Admin group is now on screen.
+- **J7.** Every item outside a visitor's plan (Follow-up Audits, POS Explorer, Watchlist,
+  Monthly Reports, Historical Trends, Audit Setup, Users & Settings) is muted with a padlock,
+  in the rail and in the phone menu. It is still a link, to the page that says what the
+  module holds. `NavItem.fullPlan` marks them, and `nav.test.ts` fails if a page's
+  `LockedOverlay` and its nav item disagree.
+- **Found, not fixed.** With `?data=empty` the Monthly Report logs a React warning about a NaN
+  attribute. It was there before this phase (checked on 46a078e).

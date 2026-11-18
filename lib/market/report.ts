@@ -50,7 +50,7 @@ export type Report = {
   };
   score: { value: number; band: Band; target: number };
   kpis: ReportKpi[];
-  risks: Insight[];
+  risks: DecisionInsight[];
   opportunities: Insight[];
   exposed: number;
   competitive: BrandRow[];
@@ -85,10 +85,23 @@ export function buildReport(view: MarketView): Report {
 
   /* Risks are the findings that threaten a number; opportunities are
      the ones with money attached. A finding can be both, and the
-     report says so rather than picking one and hiding the other. */
-  const risks = insights.all
-    .filter((i) => i.severity === "critical")
-    .slice(0, 5);
+     report says so rather than picking one and hiding the other.
+
+     Risks are ranked as the Insights page ranks them: single outlets
+     folded into the market finding that covers them, then priority,
+     one card per rule first. Taking the critical findings in detection
+     order put "3 Pepsi lines empty at Karrada Supermarket 073" (2,160
+     facing-days) beside a 547,860 facing-day market finding, so the
+     report and the portal disagreed on what matters most
+     (docs/PORTAL-UX-PLAN.md J4). */
+  const decisions = decide(insights.all, view);
+  const risks = topCards(
+    {
+      ...decisions,
+      cards: decisions.cards.filter((i) => i.direction === "risk" && i.severity === "critical"),
+    },
+    5
+  );
   const opportunities = insights.all
     .filter((i) => i.money !== null && i.money > 0)
     .sort((x, y) => (y.money ?? 0) - (x.money ?? 0))
@@ -134,7 +147,7 @@ export function buildReport(view: MarketView): Report {
         band: scoreBand(city.score),
       }))
       .sort((x, y) => y.score - x.score),
-    recommended: topCards(decide(insights.all, view), 5),
+    recommended: topCards(decisions, 5),
   };
 }
 

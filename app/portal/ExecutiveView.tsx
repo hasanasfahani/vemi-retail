@@ -531,7 +531,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
             </AlertChip>
           </div>
         )}
-      {/* ---------- coverage, demoted to a strip ---------- */}
+      {/* ---------- A · coverage, demoted to a strip ---------- */}
       <CoverageStrip
         {...coverage}
         info={
@@ -545,7 +545,12 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       />
       </div>
 
-      {/* ---------- 1 · market health ---------- */}
+      {/* The PRD's order, with the decisions third (docs/PORTAL-UX-PLAN.md
+          J1, PD8): A coverage → B market health → C what needs attention →
+          portfolio brand health → D the map → E market comparison, with
+          the governorate cards as its detail. The decisions used to sit
+          below the brand cards, about 1,800 px down. */}
+      {/* ---------- B · market health ---------- */}
       <section>
         <SectionHead
           title="Market health"
@@ -572,7 +577,40 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         </div>
       </section>
 
-      {/* ---------- 2 · portfolio brand health ---------- */}
+      {/* ---------- C · what needs attention ---------- */}
+      <section>
+        <SectionHead
+          title="What needs attention"
+          lead="The findings to act on first, each from a named rule with a stated threshold."
+          info={
+            <InfoTip label="How findings are chosen and ranked" align="left">
+                Every card comes from a named rule with a stated formula and a threshold it had to
+                clear to appear at all. Ranking weighs three measured things: how large the finding
+                is by its own rule&rsquo;s scale, how much of the market&rsquo;s trading weight it
+                touches, and how strong the evidence behind it is. No card is chosen by hand. The
+                board takes one finding per rule, so it cannot fill with five versions of the same
+                stockout.
+            </InfoTip>
+          }
+          actions={
+            <Link href="/portal/insights" className={buttonClass("text")}>
+              All {count(report.cards.length, "finding")}
+            </Link>
+          }
+        />
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {topCards(report, 3).map((insight) => (
+            <InsightCard
+              key={insight.id}
+              insight={insight}
+              onOpen={setOpenInsight}
+              childCount={report.children.get(insight.id)?.length ?? 0}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- portfolio brand health ---------- */}
       <section>
         <SectionHead
           title="Portfolio brand health"
@@ -604,7 +642,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
           <p className="mb-6 rounded-md bg-primary-tint px-4 py-3 text-sm text-text">
             This section covers {possessive(contract.clientShort)} own brands, so the brand filter is not
             applied to it — a competitor&apos;s price compliance would be judged against a list
-            price this company does not set. Everything below the KPI row still follows the filter.
+            price this company does not set. Every other section still follows the filter.
           </p>
         )}
 
@@ -668,76 +706,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
 
       </section>
 
-      {/* ---------- 3 · what needs attention (PRD section C) ---------- */}
-      <section>
-        <SectionHead
-          title="What needs attention"
-          lead="The findings to act on first, each from a named rule with a stated threshold."
-          info={
-            <InfoTip label="How findings are chosen and ranked" align="left">
-                Every card comes from a named rule with a stated formula and a threshold it had to
-                clear to appear at all. Ranking weighs three measured things: how large the finding
-                is by its own rule&rsquo;s scale, how much of the market&rsquo;s trading weight it
-                touches, and how strong the evidence behind it is. No card is chosen by hand. The
-                board takes one finding per rule, so it cannot fill with five versions of the same
-                stockout.
-            </InfoTip>
-          }
-          actions={
-            <Link href="/portal/insights" className={buttonClass("text")}>
-              All {count(report.cards.length, "finding")}
-            </Link>
-          }
-        />
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {topCards(report, 3).map((insight) => (
-            <InsightCard
-              key={insight.id}
-              insight={insight}
-              onOpen={setOpenInsight}
-              childCount={report.children.get(insight.id)?.length ?? 0}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* ---------- 4 · market health by governorate ---------- */}
-      <section>
-        <SectionHead
-          title="Market health by governorate"
-          lead="Which market to look at, before opening the map to find where inside it."
-          info={
-            <InfoTip label="How this is scored" align="left">
-              Governorates take the same composite as the brands — availability 30, shelf 25, assortment
-              20, price 15, POSM 10 — but shelf is scored against the contracted{" "}
-              {targets.shelfShare}% par rather than as conversion. This is one brand across several
-              places, so the par is the right yardstick: {clientBrand.name} holding less than it
-              should in a city is a real shortfall, not an artefact of that city&apos;s size.
-            </InfoTip>
-          }
-        />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {governorateHealthRows.map((row) => (
-            <GovernorateHealthCard
-              key={row.governorateId}
-              health={row}
-              deltaLabel={priorId ? deltaLabel : null}
-              watch={
-                <WatchEye
-                  kpi="score"
-                  scope={{ governorateId: row.governorateId }}
-                  value={row.score}
-                  target={targets.score}
-                  month={view.month}
-                  size="sm"
-                />
-              }
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* ---------- 5 · where it is happening ---------- */}
+      {/* ---------- D · where it is happening ---------- */}
       <ChartCard
         title="Where it is happening"
         soWhat={mapSoWhat}
@@ -762,11 +731,11 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         />
       </ChartCard>
 
-      {/* ---------- 6 · market comparison ---------- */}
+      {/* ---------- E · market comparison ---------- */}
       <ChartCard
         title="Market comparison"
         soWhat={compareSoWhat}
-        howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card above and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited outlets carries a wider margin of error than its bar suggests. Measured: counted by an auditor on the visit, not estimated.`}
+        howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card below and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited outlets carries a wider margin of error than its bar suggests. Measured: counted by an auditor on the visit, not estimated.`}
         asOf={asOf(view.month)}
         base={count(view.posCount, "outlet")}
         actions={<MetricSwitch value={governorateMetric} onChange={setGovernorateMetric} metrics={METRICS} />}
@@ -799,6 +768,42 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
           digits={compareDigits}
         />
       </ChartCard>
+
+      {/* ---------- E · its detail, governorate by governorate ---------- */}
+      <section>
+        <SectionHead
+          title="Market health by governorate"
+          lead="The detail behind the comparison: each governorate's composite, its main gap and how much of it was audited."
+          info={
+            <InfoTip label="How this is scored" align="left">
+              Governorates take the same composite as the brands — availability 30, shelf 25, assortment
+              20, price 15, POSM 10 — but shelf is scored against the contracted{" "}
+              {targets.shelfShare}% par rather than as conversion. This is one brand across several
+              places, so the par is the right yardstick: {clientBrand.name} holding less than it
+              should in a city is a real shortfall, not an artefact of that city&apos;s size.
+            </InfoTip>
+          }
+        />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {governorateHealthRows.map((row) => (
+            <GovernorateHealthCard
+              key={row.governorateId}
+              health={row}
+              deltaLabel={priorId ? deltaLabel : null}
+              watch={
+                <WatchEye
+                  kpi="score"
+                  scope={{ governorateId: row.governorateId }}
+                  value={row.score}
+                  target={targets.score}
+                  month={view.month}
+                  size="sm"
+                />
+              }
+            />
+          ))}
+        </div>
+      </section>
 
       <InsightDrawer
         insight={openInsight}

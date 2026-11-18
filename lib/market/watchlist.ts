@@ -94,6 +94,11 @@ export type Watch = {
   baselineMonth: string;
   createdAt: string;
   note?: string;
+  /* Added for the reader on a first visit because the figure was off
+     target, not pinned by them (docs/PORTAL-UX-PLAN.md J5). Cleared by
+     nothing: "Stop watching" removes it like any other watch, and
+     pinning the same figure again replaces it with an ordinary watch. */
+  suggested?: boolean;
 };
 
 export const WATCH_KPI_LABEL: Record<WatchKpi, string> = {
@@ -551,4 +556,57 @@ export function watchState(
   const moved = current - watch.baseline;
   if (Math.abs(moved) < WATCH_FLOOR_PT) return "flat";
   return moved > 0 === up ? "improving" : "slipping";
+}
+
+/* ---------- suggestions on a first visit ----------
+
+   An empty watchlist taught nothing until the reader found an eye. On
+   the first visit the page starts with the headline measures that are
+   off target this cycle, across everything audited, marked Suggested
+   and removable (docs/PORTAL-UX-PLAN.md J5, PD11). Offered once: a
+   reader who removes them has answered, and they do not come back. */
+
+const OFFERED_KEY = "vemi.watchlist.suggested.v1";
+
+/* The six dashboard measures, in the dashboard's order. */
+export const SUGGESTED_KPIS = ["availability", "shelfShare", "score", "assortment", "price", "posm"] as const;
+
+export function suggestWatches(view: MarketView, targets = getTargets()): Watch[] {
+  const out: Watch[] = [];
+  for (const kpi of SUGGESTED_KPIS) {
+    const scope: WatchScope = {};
+    const probe = { kpi, scope, target: 0, baseline: 0, baselineMonth: view.month, id: "", createdAt: "" };
+    const value = watchValue(probe, view);
+    if (value === null) continue;
+    const target = targets[kpi];
+    const off = WATCH_BETTER[kpi] === "up" ? value < target : value > target;
+    if (!off) continue;
+    out.push({
+      id: watchId(kpi, scope),
+      kpi,
+      scope,
+      target,
+      baseline: value,
+      baselineMonth: view.month,
+      createdAt: new Date().toISOString(),
+      suggested: true,
+    });
+  }
+  return out;
+}
+
+export function suggestionsOffered(): boolean {
+  try {
+    return localStorage.getItem(OFFERED_KEY) !== null;
+  } catch {
+    return true;
+  }
+}
+
+export function markSuggestionsOffered(): void {
+  try {
+    localStorage.setItem(OFFERED_KEY, new Date().toISOString());
+  } catch {
+    /* Without storage the offer simply repeats next visit. */
+  }
 }

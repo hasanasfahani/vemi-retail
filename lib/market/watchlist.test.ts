@@ -9,9 +9,11 @@ import { portfolioHealth } from "./brandHealth";
 import { EMPTY_FILTERS, applyFilters } from "./filters";
 import {
   WATCH_FLOOR_PT, WATCH_KPI_LABEL, WATCH_KPI_UNIT, getWatches, resetWatchesForTest,
-  scopeLabel, scopeMatches, watchId, watchState, watchValue,
+  scopeLabel, scopeMatches, suggestWatches, watchId, watchState, watchValue,
   type Watch,
 } from "./watchlist";
+import { kpiReadings } from "./filters";
+import { getTargets } from "./settings";
 
 const view = applyFilters(EMPTY_FILTERS, current);
 
@@ -285,5 +287,29 @@ describe("the brand cards agree with what they pin", () => {
         row.name
       ).toBeCloseTo(row.promo, 1);
     }
+  });
+});
+
+describe("first-visit suggestions", () => {
+  it("suggests exactly the dashboard measures that are off target, at the dashboard's readings", () => {
+    const readings = kpiReadings(view);
+    const targets = getTargets();
+    const picks = suggestWatches(view, targets);
+    const expected = (["availability", "shelfShare", "score", "assortment", "price", "posm"] as const).filter(
+      (k) => readings[k] !== null && readings[k]! < targets[k]
+    );
+    expect(picks.map((w) => w.kpi)).toEqual(expected);
+    for (const w of picks) {
+      expect(w.suggested).toBe(true);
+      expect(w.scope).toEqual({});
+      expect(w.id).toBe(watchId(w.kpi, {}));
+      expect(w.baseline).toBe(readings[w.kpi as keyof typeof readings]);
+      expect(w.target).toBe(targets[w.kpi as keyof typeof targets]);
+    }
+  });
+
+  it("suggests nothing when every measure meets its target", () => {
+    const low = { availability: 0, shelfShare: 0, assortment: 0, price: 0, posm: 0, score: 0 };
+    expect(suggestWatches(view, low)).toEqual([]);
   });
 });

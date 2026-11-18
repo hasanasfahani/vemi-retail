@@ -13,6 +13,13 @@ export type NavItem = {
      anything, and one that links to an empty page teaches the wrong
      thing. */
   locked?: boolean;
+  /* Built, but outside a visitor's plan: the page shows "Not in your
+     plan" with a way to ask for the full demo. The rail marks it with a
+     padlock so a prospect knows before clicking, which seven of twelve
+     items used to keep to themselves (docs/PORTAL-UX-PLAN.md J7). Each
+     such page wraps itself in LockedOverlay; nav.test.ts keeps the two
+     lists in step. */
+  fullPlan?: boolean;
 };
 export type NavGroup = {
   label: string;
@@ -46,24 +53,24 @@ export const NAV: NavGroup[] = [
   {
     label: "Execution",
     items: [
-      { href: "/portal/actions", label: "Follow-up Audits", icon: "actions" },
-      { href: "/portal/pos", label: "POS Explorer", icon: "pos" },
-      { href: "/portal/watchlist", label: "Watchlist", icon: "watchlist" },
+      { href: "/portal/actions", label: "Follow-up Audits", icon: "actions", fullPlan: true },
+      { href: "/portal/pos", label: "POS Explorer", icon: "pos", fullPlan: true },
+      { href: "/portal/watchlist", label: "Watchlist", icon: "watchlist", fullPlan: true },
     ],
   },
   {
     label: "Reports",
     id: "reports",
     items: [
-      { href: "/portal/reports", label: "Monthly Reports", icon: "report" },
-      { href: "/portal/trends", label: "Historical Trends", icon: "trends" },
+      { href: "/portal/reports", label: "Monthly Reports", icon: "report", fullPlan: true },
+      { href: "/portal/trends", label: "Historical Trends", icon: "trends", fullPlan: true },
     ],
   },
   {
     label: "Admin",
     items: [
-      { href: "/portal/setup", label: "Audit Setup", icon: "setup" },
-      { href: "/portal/users", label: "Users & Settings", icon: "users" },
+      { href: "/portal/setup", label: "Audit Setup", icon: "setup", fullPlan: true },
+      { href: "/portal/users", label: "Users & Settings", icon: "users", fullPlan: true },
     ],
   },
 ];

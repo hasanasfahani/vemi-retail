@@ -30,7 +30,7 @@ import { Card, EmptyState, InfoTip, StatCard, pushToast } from "@/components/mar
 import { useFollowUps } from "@/components/market/useFollowUps";
 import { useFollowUpMonths } from "@/components/market/useFollowUpMonths";
 import { useTargets } from "@/components/market/useTargets";
-import { buildRows, isPreliminary, summarise, type FollowUpRow } from "@/lib/market/followUpView";
+import { buildRows, isPreliminary, outcomeHeadline, summarise, type FollowUpRow } from "@/lib/market/followUpView";
 import {
   CANCEL_REASONS, REQUEST_STATUS, RESULT_LABEL, canCancel, cycleLabel,
   type RequestStatus, type RevisitResult,
@@ -109,6 +109,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
     : null;
 
   const stats = summarise(shown);
+  const headline = outcomeHeadline(shown);
   const cycles = [...new Set(rows.map((r) => r.request.cycle))].sort();
 
   if (queue.loading || !ready) {
@@ -126,11 +127,10 @@ function FollowUpCenter({ view }: { view: MarketView }) {
     <div className="flex flex-col gap-8">
       <PageHeader
         eyebrow={`${contract.country} · ${contract.category} · Follow-up audits`}
-        title={
-          stats.posRequested > 0
-            ? `${stats.posRevisited.toLocaleString(LOCALE)} of ${stats.posRequested.toLocaleString(LOCALE)} requested outlets have been revisited.`
-            : "No follow-up audit is live yet."
-        }
+        /* Whether the fixes held, not how much revisiting happened
+           (docs/PORTAL-UX-PLAN.md J3); the revisit count is the second
+           tile. */
+        title={headline ?? "No follow-up audit is live yet."}
         description="Gaps you asked Vemi to check again, and whether the fix held. Verification comes only from re-running the rule that raised the request."
       />
       {/* ---------- summary ---------- */}

@@ -9,6 +9,8 @@ import { describe, expect, it } from "vitest";
 import { EMPTY_FILTERS, applyFilters } from "./filters";
 import { current, loadMonth, contract } from "./index";
 import { buildReport, headline, reportCsv, reportFileName } from "./report";
+import { decide } from "./insightModel";
+import { generateInsights } from "./insights";
 import { availability, posm, shelf } from "./performance";
 import { scoreboard } from "./competition";
 import { repeated } from "./trendsView";
@@ -57,6 +59,15 @@ describe("the monthly report", () => {
     expect(report.exposed).toBe(
       report.opportunities.reduce((s, i) => s + (i.money ?? 0), 0)
     );
+  });
+
+  it("ranks risks as the Insights page does, with single outlets folded in", () => {
+    const decisions = decide(generateInsights(view).all, view);
+    const order = decisions.cards.map((c) => c.id);
+    const at = report.risks.map((r) => order.indexOf(r.id));
+    for (const i of at) expect(i).toBeGreaterThanOrEqual(0);
+    expect(new Set(report.risks.map((r) => r.rule)).size).toBe(report.risks.length);
+    expect(report.risks.some((r) => r.scope.outlets === 1)).toBe(false);
   });
 
   it("only puts critical findings under risks", () => {

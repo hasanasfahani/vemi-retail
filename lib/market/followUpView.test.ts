@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { EMPTY_FILTERS, applyFilters } from "./filters";
 import { current, loadMonth, posOf } from "./index";
 import { seededRequests } from "./followUp";
-import { buildRows, summarise, isPreliminary, type MonthPair } from "./followUpView";
+import { buildRows, summarise, isPreliminary, outcomeHeadline, type FollowUpRow, type MonthPair } from "./followUpView";
 import { outletCase } from "./outletCase";
 
 const octRaw = await loadMonth("2026-10");
@@ -185,5 +185,41 @@ describe("one outlet, two visits", () => {
     const revisited = row.governorates.flatMap((g) => g.pos).find((p) => p.revisited)!;
     const c = outletCase(revisited.posId, row.kpi, origin, cyclePair);
     expect(c.delta).toBeCloseTo((c.after ?? 0) - (c.before ?? 0), 1);
+  });
+});
+
+describe("outcomeHeadline", () => {
+  const row = (status: FollowUpRow["status"], result: FollowUpRow["result"], kpi: FollowUpRow["kpi"] = "availability") =>
+    ({ status, result, kpi }) as FollowUpRow;
+
+  it("leads with whether the finished fixes held, then what is slipping", () => {
+    expect(
+      outcomeHeadline([
+        row("completed", "improved"),
+        row("completed", "improved", "posm"),
+        row("completed", "improved", "assortment"),
+        row("in-progress", "worsened", "shelfShare"),
+        row("in-progress", "improved", "price"),
+      ])
+    ).toBe("All 3 finished fixes held; shelf share is slipping in one of the 2 still running.");
+  });
+
+  it("says when a finished fix did not hold, and keeps an acronym's capitals", () => {
+    expect(outcomeHeadline([row("completed", "improved"), row("completed", "no-change", "posm")])).toBe(
+      "1 of 2 finished fixes held."
+    );
+    expect(outcomeHeadline([row("completed", "worsened"), row("in-progress", "worsened", "posm")])).toBe(
+      "The finished fix did not hold; POSM is slipping in the one still running."
+    );
+  });
+
+  it("speaks for running requests before anything has finished, and ignores cancelled ones", () => {
+    expect(outcomeHeadline([row("in-progress", "improved"), row("scheduled", "pending")])).toBe(
+      "No fix has finished yet; 1 of the 2 still running is improving so far."
+    );
+    expect(outcomeHeadline([row("requested", "pending")])).toBe(
+      "No fix has finished yet; the one still running has no result yet."
+    );
+    expect(outcomeHeadline([row("cancelled", "pending")])).toBeNull();
   });
 });
