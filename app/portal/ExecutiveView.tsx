@@ -741,10 +741,9 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       <ChartCard
         title="Where it is happening"
         soWhat={mapSoWhat}
-        howToRead="Each point is one audited outlet, placed inside its district rather than surveyed to the street. Colour is the outlet's band on the chosen measure: green strong, yellow average, orange needs attention, red critical. A cluster takes how its outlets typically score and is ringed in red when any of them is critical; hover it for the count. Outlets with nothing to measure on the chosen metric are left off rather than shown at zero."
+        howToRead="Each point is one audited outlet, placed inside its district rather than surveyed to the street. Colour is the outlet's band on the chosen measure: green strong, yellow average, orange needs attention, red critical. A cluster takes how its outlets typically score and is ringed in red when any of them is critical; hover it for the count. Outlets with nothing to measure on the chosen metric are left off rather than shown at zero. Measured: counted by an auditor on the visit, not estimated."
         asOf={asOf(view.month)}
         base={count(points.length, "outlet")}
-        confidence="measured"
         actions={<MetricSwitch value={mapMetric} onChange={setMapMetric} metrics={METRICS} />}
       >
         <div className="mb-3">
@@ -767,10 +766,9 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       <ChartCard
         title="Market comparison"
         soWhat={compareSoWhat}
-        howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card above and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited outlets carries a wider margin of error than its bar suggests.`}
+        howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card above and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited outlets carries a wider margin of error than its bar suggests. Measured: counted by an auditor on the visit, not estimated.`}
         asOf={asOf(view.month)}
         base={count(view.posCount, "outlet")}
-        confidence="measured"
         actions={<MetricSwitch value={governorateMetric} onChange={setGovernorateMetric} metrics={METRICS} />}
         table={{
           columns: ["Governorate", compareDef.label, "Audited outlets"],

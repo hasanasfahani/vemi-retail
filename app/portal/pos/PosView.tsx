@@ -246,7 +246,7 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
         title={`${withIssues.toLocaleString(LOCALE)} of ${rows.length.toLocaleString(LOCALE)} audited outlets have at least one open issue.`}
         description="Every audited outlet with its score, its issues and its shelf. Open one to see what the auditor found."
       />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard label="Outlets audited" value={rows.length} footnote={`${view.coveragePct}% of the outlets in scope`} />
         <StatCard
           label="With an open issue"
@@ -259,7 +259,6 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
           value={flagged.size}
           footnote="Flagged here or requested from a Performance tab"
         />
-        <StatCard label="In this view" value={shown.length} footnote="After the filters below" />
       </div>
 
       <Card padded={false}>

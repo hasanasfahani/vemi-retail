@@ -15,12 +15,11 @@
 import { LOCALE } from "@/lib/format";
 import { useEffect, useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
-import { Card, DataTable, StatCard, pushToast, type Column } from "@/components/market/ui";
+import { Card, DataTable, pushToast, type Column } from "@/components/market/ui";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { Button } from "@/components/vemi/Button";
 import Icon from "@/components/vemi/Icon";
 import InviteDialog from "./InviteDialog";
-import { useFollowUps } from "@/components/market/useFollowUps";
 import {
   DEFAULT_NOTIFICATIONS, NOTIFICATIONS, USERS, loadInvites, loadNotifications, saveInvites, saveNotifications,
   type NotificationId, type User,
@@ -33,7 +32,6 @@ export default function UsersView() {
 }
 
 function Users({ view }: { view: MarketView }) {
-  const queue = useFollowUps();
   const [notifications, setNotifications] =
     useState<Record<NotificationId, boolean>>(DEFAULT_NOTIFICATIONS);
   const [invites, setInvites] = useState<User[]>([]);
@@ -62,17 +60,6 @@ function Users({ view }: { view: MarketView }) {
     const meta = NOTIFICATIONS.find((n) => n.id === id)!;
     pushToast(`${meta.label} ${next[id] ? "on" : "off"}.`, "info");
   };
-
-  /* Follow-up requests live in flight. They are not assigned to a
-     person — a request is the company asking Vemi to go back, not a
-     task somebody owns — so this counts the queue rather than
-     apportioning it. The Kanban that used to hand every finding an
-     owner and a due date is gone, and inventing an assignee here would
-     bring it back through the side door. */
-  const live = useMemo(
-    () => (queue.requests ?? []).filter((r) => !r.cancelled),
-    [queue.requests]
-  );
 
   const columns: Column<User>[] = [
     {
@@ -109,7 +96,6 @@ function Users({ view }: { view: MarketView }) {
     },
   ];
 
-  const on = Object.values(notifications).filter(Boolean).length;
   const people = useMemo(() => [...USERS, ...invites], [invites]);
 
   const invite = (user: User) => {
@@ -128,16 +114,7 @@ function Users({ view }: { view: MarketView }) {
         title="Users & Settings"
         description="Who can see what, and what the workspace tells them. Field auditors work for Vemi and are listed separately."
       />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard label="Client users" value={USERS.length} footnote="People with access to this workspace" />
-        <StatCard label="Field auditors" value={auditors.length} footnote={`Covering ${governorates.length} governorates on this contract`} />
-        <StatCard
-          label="Follow-up requests"
-          value={live.length}
-          footnote="Raised and not cancelled, across the workspace"
-        />
-        <StatCard label="Alerts on" value={`${on} of ${NOTIFICATIONS.length}`} footnote="Notification types switched on" />
-      </div>
+      {/* A settings page needs its controls, not a row of stat tiles (docs/PORTAL-UX-PLAN.md C4). */}
 
       <Card
         title="Users"

@@ -196,7 +196,9 @@ function Setup({ view }: { view: MarketView }) {
         <h2 className="vm-h2 mb-4 text-text">
           Monitored brands
         </h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+        {/* Three columns at most: at six, every brand and owner name was cut
+            ("Coca-…", "Baghdad Sof…") (docs/PORTAL-UX-PLAN.md C7). */}
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {brands.map((brand) => {
             const own = skus.filter((s) => s.brandId === brand.id);
             const row = view.byBrand.find((b) => b.brandId === brand.id);
@@ -213,11 +215,11 @@ function Setup({ view }: { view: MarketView }) {
                     style={brandSwatch(brand.id)}
                     aria-hidden
                   />
-                  <p className="min-w-0 truncate text-lg font-semibold text-text">
+                  <p className="min-w-0 text-lg font-semibold text-text">
                     {brand.name}
                   </p>
                 </div>
-                <p className="mt-0.5 truncate text-sm text-text-muted">{brand.owner}</p>
+                <p className="mt-0.5 text-sm text-text-muted">{brand.owner}</p>
                 <p className="mono mt-2 text-xs text-text-muted">
                   {own.length} SKU{own.length === 1 ? "" : "s"} monitored
                 </p>

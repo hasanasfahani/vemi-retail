@@ -116,6 +116,16 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-kpi__delta--worse, .vm-kpi__delta--worse > span:first-child { color: var(--vm-delta-worse); }
 .vm-kpi__foot { margin-block-start: auto; padding-block-start: var(--vm-space-3); border-block-start: 1px solid var(--vm-line); font: 400 12px/16px var(--vm-font-mono); color: var(--vm-text-muted); }
 .vm-kpi > .vm-band, .vm-kpi > .vm-badge { align-self: flex-start; }
+/* Stat tiles on a phone: two to a row and compact, so a page's real
+   content (a table, a chart) reaches the first screen and a half rather
+   than sitting under a stack of full-width tiles (docs/PORTAL-UX-PLAN.md
+   C5). The type stays on the brand scale (28 · 12). */
+@media (max-width: 639px) {
+  .grid:has(> .vm-stat) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--vm-space-3); }
+  .vm-stat { padding: var(--vm-space-4); gap: var(--vm-space-1); }
+  .vm-stat .vm-kpi__value { font-size: 28px; line-height: 34px; }
+  .vm-stat .vm-kpi__foot { padding-block-start: var(--vm-space-2); }
+}
 
 /* ---- ChartCard ------------------------------------------------------- */
 .vm-chartcard { display: flex; flex-direction: column; gap: var(--vm-space-3); }

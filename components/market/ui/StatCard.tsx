@@ -74,7 +74,7 @@ export default function StatCard({
   /* The compact brand KPI (components/vemi KpiCard): mono label, 36px
      tabular figure, band chip, delta with its window, basis line. */
   return (
-    <div className="vm-kpi vm-kpi--compact">
+    <div className="vm-kpi vm-kpi--compact vm-stat">
       {/* THE LABEL OWNS ITS OWN ROW. Sharing it with the status chip and
           the info / watch controls clipped labels at 1280px twice; the
           controls sit at the row's end and the chip moves below. */}

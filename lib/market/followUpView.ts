@@ -171,6 +171,11 @@ export function summarise(rows: FollowUpRow[]) {
       .reduce((s, r) => s + r.cohort.requested.length, 0),
     posRevisited: live.reduce((s, r) => s + r.cohort.matched.length, 0),
     completed: rows.filter((r) => r.status === "completed").length,
+    /* Outcomes, so the page can say whether the fixes held rather than
+       only how much revisiting happened (docs/PORTAL-UX-PLAN.md C4). */
+    improved: live.filter((r) => r.result === "improved").length,
+    worsened: live.filter((r) => r.result === "worsened").length,
+    preliminary: live.filter(isPreliminary).length,
   };
 }
 

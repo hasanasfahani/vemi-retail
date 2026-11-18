@@ -9,7 +9,19 @@
    this way, so no chart ships without saying what it found.
 
    Header parts are optional and independently omitted. `padded={false}`
-   lets a table or map draw its own edges. */
+   lets a table or map draw its own edges.
+
+   Two rules keep the header to what a reader needs first
+   (docs/PORTAL-UX-PLAN.md C2, C6):
+   - Only an exception is badged. "Measured" is how nearly every chart
+     here is obtained, so it is said in "How to read this" instead; an
+     estimated or stale figure still carries its badge by the title.
+   - On a chart card the lead only describes the chart ("Share of
+     measured facings, 100% stacked"), so it opens "How to read this"
+     rather than sitting between the title and the finding. */
+
+/* What "Measured" means, said once in the place a reader looks for it. */
+const MEASURED_NOTE = "Measured: counted by an auditor on the visit, not estimated.";
 
 import type { ReactNode } from "react";
 import { cx } from "@/components/vemi/cx";
@@ -50,9 +62,13 @@ export default function Card({
   id?: string;
   children?: ReactNode;
 }) {
-  const head = title || lead || action || soWhat;
-  const basis = [asOf, base].filter(Boolean).join(" · ");
   const chart = Boolean(soWhat);
+  const head = title || (!chart && lead) || action || soWhat;
+  const basis = [asOf, base].filter(Boolean).join(" · ");
+  const flagged = confidence && confidence !== "measured" ? confidence : undefined;
+  const how = chart
+    ? [lead, footnote, confidence === "measured" ? MEASURED_NOTE : null].filter(Boolean)
+    : [];
   const pad = "px-5 sm:px-6";
 
   return (
@@ -65,10 +81,10 @@ export default function Card({
             {title && (
               <div className="flex flex-wrap items-center gap-3">
                 <h2 className="text-[22px] font-semibold leading-7 text-text">{title}</h2>
-                {confidence && <ConfidenceBadge level={confidence} size="sm" />}
+                {flagged && <ConfidenceBadge level={flagged} size="sm" />}
               </div>
             )}
-            {lead && <p className="mt-1 max-w-[72ch] text-sm text-text-muted">{lead}</p>}
+            {lead && !chart && <p className="mt-1 max-w-[72ch] text-sm text-text-muted">{lead}</p>}
             {soWhat && <p className="vm-chartcard__sowhat mt-3">{soWhat}</p>}
           </div>
           {action && <div className="flex shrink-0 flex-wrap items-center gap-2 empty:hidden">{action}</div>}
@@ -79,13 +95,15 @@ export default function Card({
       </div>
 
       {chart ? (
-        (footnote || basis || table) && (
+        (how.length > 0 || basis || table) && (
           <footer className={cx("flex flex-wrap items-start justify-between gap-x-4 gap-y-2 border-t border-line py-3", pad)}>
             <div className="flex min-w-0 flex-col gap-2">
-              {footnote && (
+              {how.length > 0 && (
                 <details className="vm-chartcard__how">
                   <summary>How to read this</summary>
-                  <p>{footnote}</p>
+                  {how.map((part, i) => (
+                    <p key={i}>{part}</p>
+                  ))}
                 </details>
               )}
               {table && (

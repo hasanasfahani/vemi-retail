@@ -13,7 +13,7 @@ import { PageHeader } from "@/components/vemi/PageHeader";
 import SectionHead from "@/components/market/SectionHead";
 import { asOf, monthShort } from "@/lib/market/asOf";
 import { SegmentedControl } from "@/components/vemi/SegmentedControl";
-import { useMemo, useState } from "react";
+import { useMemo, useState, Fragment } from "react";
 import PageShell from "@/components/market/PageShell";
 import { useTargets } from "@/components/market/useTargets";
 import PosDrawer from "@/components/market/PosDrawer";
@@ -528,7 +528,16 @@ function ScoreCard({ row, leader, month }: { row: BrandRow; leader: BrandRow; mo
               style={brandSwatch(row.id)}
               aria-hidden
             />
-            <h3 className="text-lg font-semibold text-text">{row.name}</h3>
+            {/* Words never split: "Coca-Cola" broke at its hyphen beside
+                the "Category leader" pill. */}
+            <h3 className="text-lg font-semibold text-text">
+              {row.name.split(" ").map((word, i) => (
+                <Fragment key={i}>
+                  {i > 0 && " "}
+                  <span className="whitespace-nowrap">{word}</span>
+                </Fragment>
+              ))}
+            </h3>
           </div>
           <p className="mt-0.5 truncate text-sm text-text-muted">{row.owner}</p>
         </div>

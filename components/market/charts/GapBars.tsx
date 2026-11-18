@@ -64,12 +64,15 @@ export default function GapBars({
               {/* Leading, so the eyes read as one column rather than
                   as punctuation at the end of each row. */}
               {row.watch && <span className="shrink-0">{row.watch}</span>}
-              <span className="min-w-0 flex-1 truncate text-xs text-text" title={row.label}>
+              {/* The name wraps rather than truncates: it is how the reader
+                  identifies the row, and "Coca-…" / "Mount…" were cut with
+                  room to spare (docs/PORTAL-UX-PLAN.md C7). */}
+              <span className="min-w-[6.5rem] flex-1 break-words text-sm leading-5 text-text">
                 {row.label}
               </span>
 
               <span
-                className="relative h-4 w-[38%] shrink-0"
+                className="relative h-4 w-[30%] shrink-0"
                 role="img"
                 aria-label={`${row.label}: ${r1(row.value)}${unit}, ${
                   behind ? `${r1(Math.abs(gap))}${unit} below` : `${r1(gap)}${unit} above`

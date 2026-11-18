@@ -133,12 +133,24 @@ function FollowUpCenter({ view }: { view: MarketView }) {
         description="Gaps you asked Vemi to check again, and whether the fix held. Verification comes only from re-running the rule that raised the request."
       />
       {/* ---------- summary ---------- */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+      {/* Three tiles, each a different question: what is open, how much
+          has been revisited, and whether it worked. "Outlets requested"
+          and "Outlets scheduled" were the same 236 (docs/PORTAL-UX-PLAN.md
+          C4). */}
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard label="Active requests" value={stats.active} footnote="Raised and not yet complete" />
-        <StatCard label="Outlets requested" value={stats.posRequested} footnote="Outlets across live requests" />
-        <StatCard label="Outlets scheduled" value={stats.posScheduled} footnote="On a cycle that has started" />
-        <StatCard label="Outlets revisited" value={stats.posRevisited} footnote="Reached again, and comparable" />
-        <StatCard label="Completed" value={stats.completed} footnote="Requests whose cycle is finished" />
+        <StatCard
+          label="Outlets revisited"
+          value={stats.posRevisited}
+          footnote={`Of ${count(stats.posRequested, "outlet")} requested, reached again and comparable`}
+        />
+        <StatCard
+          label="Results"
+          value={`${stats.improved} improved`}
+          footnote={`${count(stats.worsened, "request")} worse${
+            stats.preliminary ? ` · ${stats.preliminary} still preliminary, on a cycle not yet finished` : ""
+          }`}
+        />
       </div>
 
       {/* ---------- local filters ---------- */}

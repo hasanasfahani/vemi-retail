@@ -143,23 +143,7 @@ export default function PricingTab({ view }: { view: MarketView }) {
         }
       />
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Readings taken"
-          value={p.readings}
-          explain="One reading is one client SKU's shelf price at one outlet, recorded on the visit. Lines the outlet does not carry produce no reading, so this is smaller than the listings checked on the Availability tab."
-          watch={
-            <WatchEye
-              kpi="price"
-              scope={{}}
-              value={p.compliance}
-              target={targets.price}
-              month={view.month}
-              size="sm"
-            />
-          }
-          footnote="Client price observations this month"
-        />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           label="Above list"
           value={overs}

@@ -91,23 +91,7 @@ export default function PosmTab({ view }: { view: MarketView }) {
         }
       />
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Items checked"
-          value={p.checked}
-          watch={
-            <WatchEye
-              kpi="posm"
-              scope={{}}
-              value={view.kpi.posm}
-              target={targets.posm}
-              month={view.month}
-              size="sm"
-            />
-          }
-          explain="One check is one material type at one outlet — a cooler sticker and a shelf strip at the same outlet are two. Compliance divides by this, so an outlet where more material is agreed carries more weight."
-          footnote="Material types checked across audited outlets"
-        />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           label="Stocked, unsupported"
           value={p.bare.length}

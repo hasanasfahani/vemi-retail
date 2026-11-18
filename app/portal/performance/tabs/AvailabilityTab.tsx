@@ -9,15 +9,13 @@ import { useMemo } from "react";
    that never carried Pepsi 2.25L has not "run out" of it, and counting
    it as a failure would make the range look like a supply problem. */
 
-import { countDetail, scoreBandDetail } from "@/lib/market/bandDetail";
 import WatchEye from "@/components/market/WatchEye";
 import { KPI_NAME } from "@/lib/market/kpiLabels";
-import { Card, StatCard } from "@/components/market/ui";
+import { Card } from "@/components/market/ui";
 import KpiGapBar from "@/components/market/KpiGapBar";
 import DownloadGaps from "@/components/market/DownloadGaps";
 import RequestFollowUp from "@/components/market/RequestFollowUp";
 import { ChartLegend, DotPlot, Heatmap, RankedBars, ShareDonut, StackedBars, brandColor, MEASURE } from "@/components/market/charts";
-import { scoreBand } from "@/components/market/ui/health";
 import { availability } from "@/lib/market/performance";
 import { clientBrand, governorates, governorateName } from "@/lib/market";
 import { asOf } from "@/lib/market/asOf";
@@ -94,85 +92,9 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
         }
       />
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Listings checked"
-          value={a.listings}
-          explain="One listing is one client SKU at one outlet. An outlet that carries four client lines contributes four listings, so a wide-range outlet weighs more than a narrow one — which is the point: availability is measured over shelf positions, not over addresses."
-          watch={
-            <WatchEye
-              kpi="availability"
-              scope={{}}
-              value={a.rate}
-              target={targets.availability}
-              month={view.month}
-              size="sm"
-            />
-          }
-          footnote="Client SKU × outlet pairs audited this month"
-        />
-        <StatCard
-          label="Gaps found"
-          value={a.gaps}
-          band={a.gaps > 0 ? "attention" : "strong"}
-          detail={countDetail({
-            count: a.gaps,
-            total: a.listings,
-            of: "listings checked",
-            against: { label: "Found in stock", count: a.listings - a.gaps },
-            footnote:
-              "A gap is a line the outlet LISTS and did not have. Space that is already agreed, already priced, and earning nothing.",
-          })}
-          explain="Listed client lines found out of stock on the visit. It excludes lines the outlet never carried — that is the Assortment tab's question, not this one."
-          watch={
-            <WatchEye
-              kpi="gapsFound"
-              scope={{}}
-              value={a.gaps}
-              /* Zero is the only defensible goal for a line the outlet
-                 has already agreed to stock. */
-              target={0}
-              month={view.month}
-              size="sm"
-            />
-          }
-          footnote="Listed lines standing empty on the visit"
-        />
-        <StatCard
-          label="Outlets audited"
-          value={view.posCount}
-          explain="Outlets the field team actually reached this cycle. Every rate on this page divides by this, never by the outlets in scope — an outlet nobody visited must not be counted as one with an empty shelf."
-          watch={
-            <WatchEye
-              kpi="coverage"
-              scope={{}}
-              value={view.coveragePct}
-              target={100}
-              month={view.month}
-              size="sm"
-            />
-          }
-          footnote={`${view.coveragePct}% of the outlets in scope`}
-        />
-        <StatCard
-          label={KPI_NAME.score}
-          value={view.kpi.score}
-          target={targets.score}
-          band={scoreBand(view.kpi.score)}
-          detail={scoreBandDetail(view.kpi.score)}
-          explain="The weighted composite of all five measures — availability 30, shelf share 25, assortment 20, price 15, POSM 10 — each measure taken across every reading in view, the same calculation the dashboard and the governorate cards use."
-          watch={
-            <WatchEye
-              kpi="score"
-              scope={{}}
-              value={view.kpi.score}
-              target={targets.score}
-              month={view.month}
-              size="sm"
-            />
-          }
-        />
-      </div>
+      {/* No row of stat tiles: the header card above already carries the gap,
+    the outlets affected and the issues, and "Outlets audited" and the
+    execution score belong to the dashboard (docs/PORTAL-UX-PLAN.md C4). */}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card title="Availability by governorate" lead="Client listings on shelf, per governorate." soWhat={govSoWhat} {...basis} confidence="measured" footnote={`Each bar is the share of client listings found in stock; the dark tick marks the ${targets.availability}% target.`}>

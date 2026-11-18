@@ -11,7 +11,6 @@
    Findings that only restate a wider one are not here — they are the
    breakdown behind it. The count on each card says how many. */
 
-import { LOCALE } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import SectionHead from "@/components/market/SectionHead";
 import { monthShort } from "@/lib/market/asOf";
@@ -106,20 +105,7 @@ function Insights({ view }: { view: MarketView }) {
             : "Every rule states a condition and a size it must reach before it speaks."
         }
       />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="Findings"
-          value={report.cards.length}
-          footnote={`Across ${view.posCount.toLocaleString(LOCALE)} audited outlets`}
-        />
-        <StatCard
-          label="High priority"
-          value={high}
-          /* No band. "High" is a severity, the bands (Critical … Strong)
-             judge a measure against its target, and the two scales in one
-             tile read as one (docs/PORTAL-UX-PLAN.md W2). */
-          footnote="Ranked on size, commercial reach and evidence"
-        />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
         <StatCard
           label="Competitive"
           value={competitive}
@@ -134,7 +120,9 @@ function Insights({ view }: { view: MarketView }) {
       </div>
 
       <section>
-        <SectionHead title="What the audit found" lead="Ranked by size, commercial reach and strength of evidence." />
+        {/* No subtitle: the page description already says how findings are
+            ranked (docs/PORTAL-UX-PLAN.md C8). */}
+        <SectionHead title="What the audit found" />
 
         <div className="mb-6">
           <Tabs tabs={tabs} active={outcome} onChange={(id) => setOutcome(id as Outcome | "all")} />

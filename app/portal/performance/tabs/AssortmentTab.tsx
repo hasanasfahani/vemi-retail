@@ -77,29 +77,7 @@ export default function AssortmentTab({ view }: { view: MarketView }) {
         }
       />
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <StatCard
-          label="SKUs in range"
-          value={clientSkus.length}
-          explain="Client lines the audit tracks. Every penetration figure on this tab divides by the outlets audited, never by this — a line is measured across outlets, not against its siblings."
-          footnote="Client lines monitored under the audit"
-        />
-        <StatCard
-          label="Outlets audited"
-          value={view.posCount}
-          explain="Outlets the field team reached this cycle. Penetration is the share of THESE that list a line — an outlet nobody visited is not an outlet that refused the range."
-          watch={
-            <WatchEye
-              kpi="assortment"
-              scope={{}}
-              value={view.kpi.assortment}
-              target={targets.assortment}
-              month={view.month}
-              size="sm"
-            />
-          }
-          footnote={`${view.coveragePct}% of the outlets in scope`}
-        />
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
         {/* Penetration has no stated target — the audit does not say
             what share of doors a SKU ought to reach — so these two
             state the range and let the reader judge it. Inventing a

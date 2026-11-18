@@ -11,12 +11,17 @@
    its formula are all one click away in the drawer, and every one of
    them was computed — nothing on this card is written here.
 
-   The hero figure is whatever the rule actually measured, in the unit
-   the rule measured it in. Facing-days and share points are not
-   convertible, so the card states the unit rather than normalising
-   findings into a single invented score. */
+   The hero figure is money where the finding has a money value (the
+   client's own facing-days, priced at the measured shelf price), with
+   the measured quantity beneath it; IQD is the portal's ranking currency
+   and the Monthly Report already ranks by it (docs/PORTAL-UX-PLAN.md
+   PD2). Anything else leads with what the rule measured, in its own
+   unit: facing-days in a rival's shelf, share points and outlet counts
+   are not convertible, so they are never turned into an invented
+   dinar figure. */
 
 import { count } from "@/lib/format";
+import { formatIqd, impactAssumptionShort } from "@/lib/market/economics";
 import type { DecisionInsight } from "@/lib/market/insightModel";
 import { OUTCOME_LABEL } from "@/lib/market/insightModel";
 import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
@@ -77,6 +82,11 @@ export default function InsightCard({
 }) {
   const basis = BASIS_LABEL[insight.comparisonBasis];
   const impact = splitImpact(insight.impact.label);
+  const money = insight.money !== null && insight.money > 0 ? insight.money : null;
+  /* The count of narrower findings folded in, said only where it adds
+     something: "123 outlets behind it" under "123 outlets" said the same
+     number twice (docs/PORTAL-UX-PLAN.md C3). */
+  const behind = childCount > 0 && childCount !== insight.scope.outlets ? childCount : 0;
   const kicker = `${PRIORITY_WORD[insight.priorityBand]} · ${OUTCOME_LABEL[insight.outcome]}`;
 
   return (
@@ -122,21 +132,25 @@ export default function InsightCard({
 
       {/* Two lines held open whatever the headline needs, so the
           figures line up across a row instead of stepping. */}
-      {/* Direction beside the title (docs/PORTAL-NEUTRAL-PLAN.md §3): a
-          risk in red, a win in green, as a glyph with its word for screen
-          readers; the card itself stays neutral. */}
+      {/* Only a win is marked. A red arrow on every risk carried no
+          information when nearly every finding is one, so the exception
+          gets the glyph (green, with its word for screen readers)
+          (docs/PORTAL-UX-PLAN.md C3). */}
       <h3 className="pointer-events-none relative z-10 mt-3 flex min-h-[56px] gap-2 text-lg font-semibold leading-7 text-text">
-        <Icon
-          name={insight.direction === "win" ? "trend" : "trend-down"}
-          className={`mt-1.5 h-4 w-4 ${insight.direction === "win" ? "text-status-strong-text" : "text-status-critical-text"}`}
-          label={insight.direction === "win" ? "Win" : "Risk"}
-        />
+        {insight.direction === "win" && (
+          <Icon name="trend" className="mt-1.5 h-4 w-4 text-status-strong-text" label="Win" />
+        )}
         <span>{insight.headline}</span>
       </h3>
 
       {/* The measured quantity, given the weight on the card that it
           has in the finding. */}
-      {impact ? (
+      {money !== null ? (
+        <p className="pointer-events-none relative z-10 mt-3">
+          <span className="tnum block text-[28px] leading-9">≈{formatIqd(money)} IQD</span>
+          <span className="block text-sm text-text-muted">at stake · {insight.impact.label}</span>
+        </p>
+      ) : impact ? (
         <p className="pointer-events-none relative z-10 mt-3">
           <span className="tnum block text-[28px] leading-9">{impact.figure}</span>
           <span className="block text-sm text-text-muted">{impact.unit}</span>
@@ -151,10 +165,19 @@ export default function InsightCard({
         {/* The count, not the rule's own scope wording, so every card
             prints the same field in the same place. */}
         <span className="font-mono text-xs">{count(insight.scope.outlets, "outlet")}</span>
-        <ConfidenceBadge level={insight.confidence === "measured" ? "measured" : "estimated"} size="sm" className="pointer-events-auto" />
+        {/* Only the exceptions are badged (PD3): an estimated finding,
+            and a money figure, which is modelled from a measured count. */}
+        {insight.confidence !== "measured" && (
+          <ConfidenceBadge level="estimated" size="sm" className="pointer-events-auto" />
+        )}
+        {money !== null && (
+          <span title={impactAssumptionShort ?? undefined} className="pointer-events-auto">
+            <ConfidenceBadge level="estimated" size="sm">Modelled</ConfidenceBadge>
+          </span>
+        )}
         {basis && <span className="font-medium text-text">{basis}</span>}
         {insight.quality === "limited" && <ConfidenceBadge level="stale" size="sm" className="pointer-events-auto">Limited sample</ConfidenceBadge>}
-        {childCount > 0 && <span>{count(childCount, "outlet")} behind it</span>}
+        {behind > 0 && <span>{count(behind, "outlet")} behind it</span>}
       </div>
 
       <div className="relative z-10 mt-auto pt-5">

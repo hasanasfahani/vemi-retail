@@ -3,11 +3,11 @@
 /* A trailing series with its TARGET drawn on it.
 
    The plain sparkline showed a shape and left the reader to guess
-   whether the shape was good. Here the target is a line across the
-   plot, the area between the series and that line is tinted by which
-   side it falls on, and the last point is marked — so the chart
-   answers "are we there yet?" rather than only "which way is it
-   going?".
+   whether the shape was good. Here the target is a faint line across
+   the plot and the last point is marked, so the chart answers "are we
+   there yet?" rather than only "which way is it going?". It used to
+   tint the area to the target too; beside the tile's figure that
+   competed with the figure itself (docs/PORTAL-UX-PLAN.md C1).
 
    The y-scale always includes the target. A series drawn between 66
    and 68 with an 85 target off the top of the plot would look like a
@@ -49,11 +49,6 @@ export default function TargetSpark({
   const met = goodUp ? last >= target : last <= target;
   const color = "var(--vm-chart-1)";
 
-  /* Fill between the series and the target line, which is the gap the
-     reader is being asked to close. */
-  const area =
-    `${line} L${x(points.length - 1).toFixed(1)} ${y(target).toFixed(1)} ` +
-    `L${x(0).toFixed(1)} ${y(target).toFixed(1)} Z`;
 
   return (
     <svg
@@ -64,27 +59,26 @@ export default function TargetSpark({
       role="img"
       aria-label={`Six cycles, latest ${last}, target ${target}${met ? ", target met" : ""}`}
     >
-      <path d={area} fill="var(--vm-chart-base)" opacity={0.9} />
       {/* the target */}
       <line
         x1={pad} y1={y(target)} x2={width - pad} y2={y(target)}
-        stroke="var(--vm-text)" strokeWidth={1} strokeDasharray="3 2.5"
+        stroke="var(--vm-text-muted)" strokeOpacity={0.55} strokeWidth={1} strokeDasharray="3 2.5"
       />
       <path
         d={line}
         fill="none"
         stroke={color}
-        strokeWidth={2}
+        strokeWidth={1.5}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       <circle
         cx={x(points.length - 1)}
         cy={y(last)}
-        r={3}
+        r={2.75}
         fill={color}
         stroke="var(--vm-surface)"
-        strokeWidth={1.6}
+        strokeWidth={1.5}
       />
     </svg>
   );

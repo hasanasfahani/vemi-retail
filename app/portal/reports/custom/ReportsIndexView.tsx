@@ -61,10 +61,15 @@ function Index() {
             : "Build a report around the question you need answered."
         }
         description="Your own pages, built from the blocks the portal already computes."
+        /* One way to start: while there are no reports the empty state
+           holds the button, where the reader is already looking
+           (docs/PORTAL-UX-PLAN.md C8). */
         actions={
-          <button type="button" onClick={start} className="vm-btn vm-btn--primary shrink-0">
-            New report
-          </button>
+          ready && recent.length > 0 ? (
+            <button type="button" onClick={start} className="vm-btn vm-btn--primary shrink-0">
+              New report
+            </button>
+          ) : undefined
         }
       />
 
@@ -79,8 +84,8 @@ function Index() {
             lead="A report is a page you assemble: pick the blocks that answer your question, give any of them a scope of its own, and the figures recompute from the same audit rows every other page reads."
           />
           <div className="flex justify-center pb-6">
-            <button type="button" onClick={start} className="vm-btn vm-btn--secondary">
-              Build one
+            <button type="button" onClick={start} className="vm-btn vm-btn--primary">
+              New report
             </button>
           </div>
         </Card>

@@ -214,7 +214,7 @@ function Watchlist({ view }: { view: MarketView }) {
       />
       <Card>
         <EmptyState
-          title="Nothing on the watchlist yet"
+          title="Pin a figure to start"
           lead="Anywhere a figure is shown — a KPI tile, a brand card, a row in a chart — there is an eye. Click it and the figure lands here with the reading it had on the day, so this page can tell you what has changed since."
         />
         <div className="flex flex-wrap justify-center gap-3 pb-6">

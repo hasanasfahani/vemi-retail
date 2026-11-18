@@ -210,6 +210,20 @@ function Trends({ view }: { view: MarketView }) {
   const moved = (n: number, floor: number) =>
     Math.abs(n) < floor ? "held flat" : `${n > 0 ? "rose" : "fell"} ${Math.abs(n)}${active.unit === "%" ? " pts" : ""}`;
   const headline = `${active.label} ${moved(marketMove, MARKET_FLOOR)} across the half; on the same ${contract.corePanel} outlets it ${moved(coreMove, CORE_FLOOR)}.`;
+  /* The chart's sentence says what the two lines mean together. It used
+     to repeat the page headline word for word (docs/PORTAL-UX-PLAN.md C8). */
+  const marketMoved = Math.abs(marketMove) >= MARKET_FLOOR;
+  const coreMoved = Math.abs(coreMove) >= CORE_FLOOR;
+  const together =
+    marketMoved && coreMoved
+      ? Math.sign(marketMove) === Math.sign(coreMove)
+        ? "The same outlets moved with the whole market, so the movement is the market itself, not a change of sample."
+        : "The same outlets moved against the whole market, so the changing sample is doing much of the talking."
+      : marketMoved
+        ? `On the same ${contract.corePanel} outlets the move stayed inside the noise, so part of the market's ${marketMove > 0 ? "rise" : "fall"} may be the sample changing rather than the market.`
+        : coreMoved
+          ? `The same ${contract.corePanel} outlets ${moved(coreMove, CORE_FLOOR)} while the whole market held flat: a move the rotating sample is hiding.`
+          : "Neither line moved beyond its noise floor across the half.";
   const shares = threeSeriesRows(brandSeries);
   const shareFirst = shares[0];
   const shareLast = shares[shares.length - 1];
@@ -235,7 +249,7 @@ function Trends({ view }: { view: MarketView }) {
         Where the two diverge, the sample is doing some of the talking.
       </p>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           label={`${active.label}, all audited`}
           value={last?.[measure] ?? 0}
@@ -255,11 +269,6 @@ function Trends({ view }: { view: MarketView }) {
           deltaLabel={since}
         />
         <StatCard
-          label="Outlets audited"
-          value={last?.outlets ?? 0}
-          footnote={`${months.length} cycles, ${monthLabel(months[0].id)} to ${monthLabel(months[months.length - 1].id)}`}
-        />
-        <StatCard
           label="Repeated outlets"
           value={repeatedRows.length}
           footnote={`Audited in both ${monthLabel(PRIOR)} and ${monthLabel(view.month)}`}
@@ -268,11 +277,11 @@ function Trends({ view }: { view: MarketView }) {
 
       <Card
         title={active.label}
-        lead="Six cycles, both populations."
+        lead={`${months.length} cycles, both populations.`}
         soWhat={
           anomaly
-            ? `${headline} The one move that clears the core panel's floor is ${anomaly.x}, ${anomaly.move > 0 ? "up" : "down"} ${Math.abs(anomaly.move)}.`
-            : headline
+            ? `${together} The one move that clears the core panel's floor is ${anomaly.x}, ${anomaly.move > 0 ? "up" : "down"} ${Math.abs(anomaly.move)}.`
+            : together
         }
         asOf={asOf(view.month)}
         base={`${last?.outlets ?? 0} outlets · ${contract.corePanel} core`}

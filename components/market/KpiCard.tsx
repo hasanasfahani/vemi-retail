@@ -5,10 +5,12 @@
 
    The old tile stated a value, a band and a small "target 95%" in grey
    — which made the target the least prominent thing on a card whose
-   whole job is to say whether the target is being met. Here the target
-   is drawn three times over: as a tick on the track, as the dashed
-   line across the trend, and as the distance still to close, stated in
-   points. The number a reader takes away is the gap, not the level.
+   whole job is to say whether the target is being met. Here it is said
+   once in words, with the distance still to close ("7.4 pts to the 95%
+   target"), and marked as a tick on the track and a faint line on the
+   trend. A separate "target 95%" label used to say it a third time
+   (docs/PORTAL-UX-PLAN.md C1). The number a reader takes away is the
+   gap, not the level.
 
    The whole card is the link, because a KPI you cannot open is a
    headline rather than a starting point. */
@@ -157,20 +159,22 @@ export default function KpiCard({
         <span className="vm-gauge__target" style={{ insetInlineStart: `${mark}%` }} />
       </div>
 
-      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 text-sm">
+      <div className="text-sm">
         {/* The distance between two rates is in points, not percent:
-            92.6% against a 95% target is 2.4 pts short, not "2.4%". */}
+            92.6% against a 95% target is 2.4 pts short, not "2.4%". The
+            target travels in the same sentence. */}
         {measured ? (
           <span className={`font-medium ${met ? "text-delta-better" : "text-text"}`}>
-            {met ? `${count(Math.abs(gap), "pt")} above target` : `${count(gap, "pt")} to target`}
+            {met
+              ? `${count(Math.abs(gap), "pt")} above the ${target}${unit} target`
+              : `${count(gap, "pt")} to the ${target}${unit} target`}
           </span>
         ) : (
-          <span className="font-medium text-text-muted">No reading in this scope</span>
+          <span className="font-medium text-text-muted">
+            No reading in this scope · target {target}
+            {unit}
+          </span>
         )}
-        <span className="font-mono text-xs text-text-muted">
-          target {target}
-          {unit}
-        </span>
       </div>
 
       <div className="vm-kpi__meta">

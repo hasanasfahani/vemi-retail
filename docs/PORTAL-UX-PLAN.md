@@ -1,6 +1,6 @@
 # Client portal — UX plan
 
-Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–2 built (18 Nov 2026, §11); Phase 3 is next.**
+Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–3 built (18 Nov 2026, §11); Phase 4 is next.**
 
 Scope: all twelve `/portal` pages, as a full-access client and as a prospect. Prospects see seven
 of the pages behind "Not in your plan". This plan comes after the Executive Dashboard plan
@@ -313,4 +313,51 @@ details opened) for "POS" meaning an outlet, "door", "this browser", "Key decisi
   facings."; the methodology moved into a "How the scoreboard is measured" info popover.
 - **Found while checking:** the POSM tab's headline lower-cased the acronym ("Pepsi posm
   compliance"). The Performance headline now lower-cases only an ordinary first word.
+
+### Phase 3 — card anatomy (18 Nov 2026)
+
+Checked in the browser at 1280 px (Dashboard, Performance tabs) and headless across Insights,
+Trends, Follow-up Audits, POS Explorer, Users, Setup, Competition, Watchlist and Custom reports,
+plus POS Explorer at 390 px. `tsc`, `eslint`, `brand:check`, `npm test` (293) and `market:check`
+pass.
+
+- **C1 — KPI tile** (`KpiCard.tsx`, `TargetSpark.tsx`). The target is said once: "7.4 pts to
+  the 95% target", "2.1 pts above the 90% target", "1 pt to the 85 target"; the separate
+  "target 95%" label is gone, the gauge tick stays. The sparkline is a 1.5 px line with no area
+  fill and a faint target (muted, 55% opacity). The basis line was left as it is: lightening
+  it further would take muted text below the 4.5:1 contrast the brand requires.
+- **C2 / PD3 — badges.** The portal `Card` badges only an exception (estimated, stale);
+  "Measured" is said in "How to read this" ("Measured: counted by an auditor on the visit, not
+  estimated."). The dashboard's two `ChartCard`s carry the same sentence. Insight cards badge
+  "Estimated" and "Modelled" only. The `/kit` specimens are unchanged.
+- **C6 — captions.** On a chart card the lead now opens "How to read this" instead of sitting
+  between the title and the finding (central, in `Card.tsx`). Cards without a finding keep it.
+- **C3 / PD2 — insight cards** (`InsightCard.tsx`). A finding with a money value leads with
+  "≈83.0m IQD" and "at stake · 53,550 facing-days lost" beneath, with a "Modelled" badge whose
+  title states the assumption; rival-shelf, outlet and listing findings keep their own unit.
+  Only wins carry an arrow. "N outlets behind it" shows only when it differs from the count.
+- **C4 / PD4 — stat tiles.**
+  - Availability: all four gone.
+  - Pricing: "Readings taken" gone; Above list, Below list and Worst variance stay.
+  - Assortment: "SKUs in range" and "Outlets audited" gone; Widest and Narrowest SKU stay.
+  - POSM: "Items checked" gone; the other three stay. Shelf keeps its brand tiles.
+  - POS Explorer: "In this view" gone.
+  - Insights: Competitive and Outlets behind them stay.
+  - Trends: "Outlets audited" gone.
+  - Users & Settings: no tiles.
+  - Follow-up Audits, three tiles: Active requests; Outlets revisited ("of 236 outlets
+    requested"); Results ("4 improved", "1 request worse · 2 still preliminary"), from new
+    `improved` / `worsened` / `preliminary` counts in `summarise()`.
+- **C5 — phone.** Stat tiles (`.vm-stat`) sit two to a row below 640 px with 16 px padding and
+  a 28 px figure. POS Explorer's table now starts at 1,282 px instead of about 2,400.
+- **C7 — names.** `GapBars` wraps a name instead of truncating it (Price position, Pricing,
+  POSM). Setup's brand cards are three columns at most, with full names and owners. A scoreboard
+  brand name breaks only between words ("Coca-Cola" on one line).
+- **C8 — repeats.**
+  - Insights: the section subtitle is gone.
+  - Trends: the chart's sentence says what the two lines mean together ("On the same 400
+    outlets the move stayed inside the noise, so part of the market's fall may be the sample
+    changing rather than the market."), and the cycle count is derived.
+  - Watchlist: the empty state's title is "Pin a figure to start".
+  - Custom reports: one "New report" button, in the empty state while there are no reports.
 
