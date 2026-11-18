@@ -159,7 +159,7 @@ function Report({ view, data }: { view: MarketView; data: MonthData }) {
       <Card>
         <EmptyState
           title="No report with that address"
-          lead="It may have been deleted, or made in another browser — reports live in the browser that made them until there is a server to keep them."
+          lead="It may have been deleted, or it was made on another device. Ask whoever made it to share its link."
         />
         <Link
           href="/portal/reports/custom"

@@ -14,7 +14,7 @@
 
 import { LOCALE } from "@/lib/format";
 import {
-  clientBrand, governorates, governorateName, contract, monthLabel,
+  clientBrand, governorateName, contract, monthLabel,
 } from "./index";
 import { getTargets } from "./settings";
 import { KPI_NAME } from "./kpiLabels";
@@ -23,6 +23,7 @@ import { decide, topCards, OUTCOME_LABEL, type DecisionInsight } from "./insight
 import { generateInsights, type Insight } from "./insights";
 import { scoreboard, type BrandRow } from "./competition";
 import { availability, movement, posm, shelf } from "./performance";
+import { governorateHealth } from "./governorateHealth";
 import { formatIqd, impactAssumption } from "./economics";
 import { scoreBand, rateBand, type Band } from "@/components/market/ui/health";
 
@@ -81,7 +82,6 @@ export function buildReport(view: MarketView): Report {
     };
   };
 
-  const scoreById = new Map(view.scores.map((row) => [row.posId, row]));
 
   /* Risks are the findings that threaten a number; opportunities are
      the ones with money attached. A finding can be both, and the
@@ -120,25 +120,19 @@ export function buildReport(view: MarketView): Report {
     opportunities,
     exposed: opportunities.reduce((sum, i) => sum + (i.money ?? 0), 0),
     competitive: board,
-    governorates: governorates
-      .map((city) => {
-        const outlets = view.outlets.filter((o) => o.governorateId === city.id);
-        const scores = outlets.flatMap((o) => {
-          const row = scoreById.get(o.id);
-          return row ? [row.score] : [];
-        });
-        const mean = scores.length
-          ? Math.round(scores.reduce((x, y) => x + y, 0) / scores.length)
-          : 0;
-        return {
-          id: city.id,
-          label: city.name,
-          score: mean,
-          outlets: outlets.length,
-          band: scoreBand(mean),
-        };
-      })
-      .filter((row) => row.outlets > 0)
+    /* The governorate cards' own composite (plan D9), so the report a
+       client forwards says what the dashboard says. It used to average
+       the outlets' scores, the definition D9 retired, and showed Basra,
+       Erbil and Nineveh at 83 while the dashboard said 85, 85 and 87
+       (docs/PORTAL-UX-PLAN.md T3). */
+    governorates: governorateHealth(view)
+      .map((city) => ({
+        id: city.governorateId,
+        label: city.name,
+        score: city.score,
+        outlets: city.outlets,
+        band: scoreBand(city.score),
+      }))
       .sort((x, y) => y.score - x.score),
     recommended: topCards(decide(insights.all, view), 5),
   };

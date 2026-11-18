@@ -58,6 +58,13 @@ function measuresFor(targets: Targets) {
 /* One cycle back — the pair the repeated-outlet section compares. */
 const PRIOR = "2026-08";
 
+/* Detection floors: a move smaller than these is within what a change of
+   sample alone produces, for the whole market and for the core panel.
+   The headline and the tiles read the same floors, so the sentence never
+   says "fell 2" beside a tile that says "flat". */
+const MARKET_FLOOR = 1.81;
+const CORE_FLOOR = 2.66;
+
 export default function TrendsView() {
   return <PageShell>{(view) => <Trends view={view} />}</PageShell>;
 }
@@ -81,15 +88,30 @@ function Trends({ view }: { view: MarketView }) {
 
   const active = MEASURES.find((m) => m.id === measure)!;
 
+  /* The history stops at the month on screen. The trend file also holds
+     the cycles still being planned (October, November), and reading its
+     last point put November's plan into the headline, the tiles and the
+     chart while the page said "As of 21 Sep" (docs/PORTAL-UX-PLAN.md T2).
+     The same rule as the dashboard's movement and the Performance page. */
+  const { months, market, core } = useMemo(() => {
+    const at = trends.months.findIndex((m) => m.id === view.month);
+    const end = (at < 0 ? trends.months.length - 1 : at) + 1;
+    return {
+      months: trends.months.slice(0, end),
+      market: trends.market.slice(0, end),
+      core: trends.core.slice(0, end),
+    };
+  }, [view.month]);
+
   /* The two populations, on one scale. */
   const series = useMemo(
     () =>
-      trends.months.map((month, index) => ({
+      months.map((month, index) => ({
         label: month.short,
-        market: trends.market[index]?.[measure] ?? 0,
-        core: trends.core[index]?.[measure] ?? 0,
+        market: market[index]?.[measure] ?? 0,
+        core: core[index]?.[measure] ?? 0,
       })),
-    [measure]
+    [measure, months, market, core]
   );
 
   /* The one month worth flagging (brand: a single Signal dot, never a
@@ -100,7 +122,7 @@ function Trends({ view }: { view: MarketView }) {
     let best: { x: string; move: number } | null = null;
     for (let i = 1; i < series.length; i++) {
       const move = Math.round((series[i].core - series[i - 1].core) * 10) / 10;
-      if (Math.abs(move) >= 2.66 && (!best || Math.abs(move) > Math.abs(best.move))) best = { x: series[i].label, move };
+      if (Math.abs(move) >= CORE_FLOOR && (!best || Math.abs(move) > Math.abs(best.move))) best = { x: series[i].label, move };
     }
     return best;
   }, [series]);
@@ -108,13 +130,13 @@ function Trends({ view }: { view: MarketView }) {
   /* Brand share over the half — the comparison the brief names. */
   const brandSeries = useMemo(
     () =>
-      trends.months.map((month, index) => {
-        const point = trends.market[index];
+      months.map((month, index) => {
+        const point = market[index];
         const row: Record<string, string | number> = { label: month.short };
         for (const brand of brands) row[brand.id] = point?.brandShare[brand.id] ?? 0;
         return row;
       }),
-    []
+    [months, market]
   );
 
   const rows = useMemo(() => posRows(view), [view]);
@@ -127,10 +149,10 @@ function Trends({ view }: { view: MarketView }) {
     [priorView, view]
   );
 
-  const first = trends.market[0];
-  const last = trends.market[trends.market.length - 1];
-  const coreFirst = trends.core[0];
-  const coreLast = trends.core[trends.core.length - 1];
+  const first = market[0];
+  const last = market[market.length - 1];
+  const coreFirst = core[0];
+  const coreLast = core[core.length - 1];
 
   const columns: Column<RepeatedRow>[] = [
     {
@@ -182,11 +204,12 @@ function Trends({ view }: { view: MarketView }) {
 
   /* ---------- the page's words ---------- */
   const r1 = (n: number) => Math.round(n * 10) / 10;
-  const since = `vs ${monthShort(trends.months[0].id)}`;
+  const since = `vs ${monthShort(months[0].id)}`;
   const marketMove = r1((last?.[measure] ?? 0) - (first?.[measure] ?? 0));
   const coreMove = r1((coreLast?.[measure] ?? 0) - (coreFirst?.[measure] ?? 0));
-  const moved = (n: number) => (n === 0 ? "held flat" : `${n > 0 ? "rose" : "fell"} ${Math.abs(n)}${active.unit === "%" ? " pts" : ""}`);
-  const headline = `${active.label} ${moved(marketMove)} across the half; on the same ${contract.corePanel} doors it ${moved(coreMove)}.`;
+  const moved = (n: number, floor: number) =>
+    Math.abs(n) < floor ? "held flat" : `${n > 0 ? "rose" : "fell"} ${Math.abs(n)}${active.unit === "%" ? " pts" : ""}`;
+  const headline = `${active.label} ${moved(marketMove, MARKET_FLOOR)} across the half; on the same ${contract.corePanel} doors it ${moved(coreMove, CORE_FLOOR)}.`;
   const shares = threeSeriesRows(brandSeries);
   const shareFirst = shares[0];
   const shareLast = shares[shares.length - 1];
@@ -201,9 +224,9 @@ function Trends({ view }: { view: MarketView }) {
   return (
     <div className="flex flex-col gap-8">
       <PageHeader
-        eyebrow={`${contract.country} · ${contract.category} · ${monthShort(trends.months[0].id)} to ${monthShort(trends.months[trends.months.length - 1].id)}`}
+        eyebrow={`${contract.country} · ${contract.category} · ${monthShort(months[0].id)} to ${monthShort(months[months.length - 1].id)}`}
         title={headline}
-        description="Six cycles of the same measures, with the core panel beside the whole market so a moving sample is never mistaken for a moving market."
+        description={`${months.length} cycles of the same measures, with the core panel beside the whole market so a moving sample is never mistaken for a moving market.`}
       />
       <p className="rounded-md bg-bg px-4 py-3 text-sm text-text">
         Vemi audits a rotating panel, so a month-to-month movement can be the market changing or
@@ -219,7 +242,7 @@ function Trends({ view }: { view: MarketView }) {
           unit={active.unit}
           target={active.target}
           delta={Math.round(((last?.[measure] ?? 0) - (first?.[measure] ?? 0)) * 10) / 10}
-          deltaFloor={1.81}
+          deltaFloor={MARKET_FLOOR}
           deltaLabel={since}
         />
         <StatCard
@@ -228,13 +251,13 @@ function Trends({ view }: { view: MarketView }) {
           unit={active.unit}
           target={active.target}
           delta={Math.round(((coreLast?.[measure] ?? 0) - (coreFirst?.[measure] ?? 0)) * 10) / 10}
-          deltaFloor={2.66}
+          deltaFloor={CORE_FLOOR}
           deltaLabel={since}
         />
         <StatCard
           label="Outlets audited"
           value={last?.outlets ?? 0}
-          footnote={`${trends.months.length} cycles, ${monthLabel(trends.months[0].id)} to ${monthLabel(trends.months[trends.months.length - 1].id)}`}
+          footnote={`${months.length} cycles, ${monthLabel(months[0].id)} to ${monthLabel(months[months.length - 1].id)}`}
         />
         <StatCard
           label="Repeated outlets"

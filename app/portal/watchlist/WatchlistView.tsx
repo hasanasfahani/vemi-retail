@@ -242,7 +242,7 @@ function Watchlist({ view }: { view: MarketView }) {
         description="The figures you pinned, with the reading they had on the day and what has happened since."
       />
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <StatCard label="Watching" value={rows.length} footnote="Figures pinned in this browser" />
+        <StatCard label="Watching" value={rows.length} footnote="Figures you pinned" />
         <StatCard
           label="At target"
           value={reached}
@@ -259,7 +259,7 @@ function Watchlist({ view }: { view: MarketView }) {
 
       <Card
         padded={false}
-        footnote="A watch is a bookmark on a figure, not a request for fieldwork — nothing here sends anyone back to an outlet. To do that, raise a follow-up audit from a Performance tab. Where a row reads Outside the current filter, the filters above have narrowed the market away from what that watch asks about, so there is no figure to show. The list lives in this browser only."
+        footnote="A watch is a bookmark on a figure, not a request for fieldwork — nothing here sends anyone back to an outlet. To do that, raise a follow-up audit from a Performance tab. Where a row reads Outside the current filter, the filters above have narrowed the market away from what that watch asks about, so there is no figure to show."
       >
         <DataTable
           rows={rows}

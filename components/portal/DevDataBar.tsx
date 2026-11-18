@@ -9,6 +9,7 @@
    full reload, with the choice kept in the URL. */
 
 import { DATA_MODES, DATA_PARAM, dataMode, type DataMode } from "@/lib/market";
+import { clearRequests } from "@/lib/market/followUp";
 
 const LABEL: Record<DataMode, string> = {
   demo: "Demo",
@@ -47,6 +48,20 @@ export default function DevDataBar() {
           {LABEL[mode]}
         </button>
       ))}
+      {/* Back to the seeded follow-up queue. It used to be a link on the
+          Follow-up Audits page, telling clients their requests lived in
+          this browser (docs/PORTAL-UX-PLAN.md PD12). */}
+      <span className="mx-1 h-4 w-px bg-line-strong" aria-hidden />
+      <button
+        type="button"
+        onClick={() => {
+          clearRequests();
+          window.location.reload();
+        }}
+        className="whitespace-nowrap rounded-full border border-transparent px-2.5 py-1.5 text-text-muted hover:text-text"
+      >
+        Reset follow-ups
+      </button>
     </div>
   );
 }

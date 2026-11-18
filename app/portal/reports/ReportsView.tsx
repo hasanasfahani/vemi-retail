@@ -121,7 +121,7 @@ function Reports({ view }: { view: MarketView }) {
             <button
               type="button"
               onClick={() =>
-                pushToast("Sharing is not wired up in this build — export the file and send it on.", "info")
+                pushToast("To share the report, export the PDF or Excel file and send it on.", "info")
               }
               className="vm-btn vm-btn--text"
             >

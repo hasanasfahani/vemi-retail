@@ -105,9 +105,8 @@ function Index() {
       )}
 
       <p className="max-w-[72ch] text-sm text-text-muted">
-        Reports live in this browser until there is a server to keep them, so a colleague on another
-        machine will not see this list. Share one with its link instead — it carries the whole
-        definition and builds them their own copy.
+        To give a colleague a report, share its link: it carries the whole definition and builds
+        them their own copy.
       </p>
     </div>
   );

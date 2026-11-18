@@ -168,8 +168,10 @@ Phases 0–2 need no new dependencies and can ship alone if D8 is a no.
 - NumberFlow digit transitions on filter change.
 - Map touch handling beyond B10's simple fix, such as a gesture overlay.
 - A ⌘K command menu (cmdk).
-- **Before production:** confirm CARTO's basemap terms for commercial use (T4 moved the map to
-  CARTO `light_nolabels`), or swap to a provider with a paid plan.
+- ~~**Before production:** confirm CARTO's basemap terms for commercial use (T4 moved the map to
+  CARTO `light_nolabels`), or swap to a provider with a paid plan.~~ Resolved by
+  `docs/PORTAL-UX-PLAN.md` T1: CARTO now demanded an API key, and the map draws Natural Earth
+  governorate outlines instead of tiles.
 - Dark mode for the portal (next-themes).
 - Arabic and RTL as a shipped locale. The RTL probe mostly mirrored correctly thanks to logical
   properties, but charts and copy have not been designed for it.

@@ -144,6 +144,10 @@ export type User = {
   status: "Active" | "Invited";
   /* Which rules' work lands with this person by default. */
   owns: string;
+  /* Set on people invited from Users & Settings. */
+  email?: string;
+  /* Governorate ids this person sees; absent or empty means all of them. */
+  markets?: string[];
 };
 
 export const USERS: User[] = [
@@ -153,6 +157,34 @@ export const USERS: User[] = [
   { id: "u-ka", name: "Dara Othman", role: "Key Account Manager", access: "Read & act", status: "Active", owns: "Range, pricing and account negotiations" },
   { id: "u-admin", name: "Vemi Support", role: "Vemi Admin", access: "Full access", status: "Active", owns: "Audit configuration and data delivery" },
 ];
+
+/* ---------- invitations ----------
+
+   People invited from Users & Settings (docs/PORTAL-UX-PLAN.md T7). They
+   join the list as "Invited" and stay that way: the portal runs on
+   illustrative data, so nobody is emailed and nothing here says so. */
+
+const INVITES_KEY = "vemi.invites.v1";
+
+export function loadInvites(): User[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(INVITES_KEY);
+    const list = raw ? (JSON.parse(raw) as User[]) : [];
+    return Array.isArray(list) ? list.filter((u) => u && typeof u.name === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveInvites(list: User[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(INVITES_KEY, JSON.stringify(list));
+  } catch {
+    /* nothing to do */
+  }
+}
 
 export const userByRole = (role: string) => USERS.find((u) => u.role === role);
 export const userName = (role: string) => userByRole(role)?.name ?? role;

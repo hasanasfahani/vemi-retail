@@ -132,14 +132,6 @@ function FollowUpCenter({ view }: { view: MarketView }) {
         }
         description="Gaps you asked Vemi to check again, and whether the fix held. Verification comes only from re-running the rule that raised the request."
       />
-      <p className="rounded-md bg-bg px-4 py-3 text-sm text-text">
-        Requests raised here and from the Performance tabs live in this browser only.{" "}
-        <button type="button" onClick={queue.reset} className="font-semibold text-primary-text underline-offset-2 hover:underline">
-          Reset the queue
-        </button>
-        .
-      </p>
-
       {/* ---------- summary ---------- */}
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard label="Active requests" value={stats.active} footnote="Raised and not yet complete" />

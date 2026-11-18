@@ -17,9 +17,12 @@ import { useEffect, useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
 import { Card, DataTable, StatCard, pushToast, type Column } from "@/components/market/ui";
 import { PageHeader } from "@/components/vemi/PageHeader";
+import { Button } from "@/components/vemi/Button";
+import Icon from "@/components/vemi/Icon";
+import InviteDialog from "./InviteDialog";
 import { useFollowUps } from "@/components/market/useFollowUps";
 import {
-  DEFAULT_NOTIFICATIONS, NOTIFICATIONS, USERS, loadNotifications, saveNotifications,
+  DEFAULT_NOTIFICATIONS, NOTIFICATIONS, USERS, loadInvites, loadNotifications, saveInvites, saveNotifications,
   type NotificationId, type User,
 } from "@/lib/market/settings";
 import { auditors, governorates, contract } from "@/lib/market";
@@ -33,6 +36,8 @@ function Users({ view }: { view: MarketView }) {
   const queue = useFollowUps();
   const [notifications, setNotifications] =
     useState<Record<NotificationId, boolean>>(DEFAULT_NOTIFICATIONS);
+  const [invites, setInvites] = useState<User[]>([]);
+  const [inviting, setInviting] = useState(false);
 
   /* Read after mount, for the same hydration reason as everything else
      stored in this browser. */
@@ -40,7 +45,10 @@ function Users({ view }: { view: MarketView }) {
     let live = true;
     (async () => {
       const held = loadNotifications();
-      if (live) setNotifications(held);
+      const invited = loadInvites();
+      if (!live) return;
+      setNotifications(held);
+      setInvites(invited);
     })();
     return () => {
       live = false;
@@ -102,6 +110,15 @@ function Users({ view }: { view: MarketView }) {
   ];
 
   const on = Object.values(notifications).filter(Boolean).length;
+  const people = useMemo(() => [...USERS, ...invites], [invites]);
+
+  const invite = (user: User) => {
+    const next = [...invites, user];
+    setInvites(next);
+    saveInvites(next);
+    setInviting(false);
+    pushToast(`${user.name} is on the list as invited.`);
+  };
 
   return (
     <div className="flex flex-col gap-8">
@@ -118,17 +135,22 @@ function Users({ view }: { view: MarketView }) {
           value={live.length}
           footnote="Raised and not cancelled, across the workspace"
         />
-        <StatCard label="Alerts on" value={`${on} of ${NOTIFICATIONS.length}`} footnote="Notification types enabled in this browser" />
+        <StatCard label="Alerts on" value={`${on} of ${NOTIFICATIONS.length}`} footnote="Notification types switched on" />
       </div>
 
       <Card
         title="Users"
         lead="Everyone with access to the Pepsi Iraq workspace, and what each is carrying."
         padded={false}
+        action={
+          <Button size="sm" iconStart={<Icon name="plus" size={16} />} onClick={() => setInviting(true)}>
+            Invite user
+          </Button>
+        }
         footnote="The one list of people this workspace knows. Follow-up requests are raised by the company rather than assigned to an individual, so nothing here carries a task queue."
       >
         <DataTable
-          rows={USERS}
+          rows={people}
           columns={columns}
           rowKey={(u) => u.id}
           defaultSort={{ id: "name", dir: "asc" }}
@@ -137,10 +159,16 @@ function Users({ view }: { view: MarketView }) {
         />
       </Card>
 
+      <InviteDialog
+        open={inviting}
+        onClose={() => setInviting(false)}
+        onInvite={invite}
+        taken={invites.map((u) => u.email ?? "").filter(Boolean)}
+      />
+
       <Card
         title="Notifications"
         lead="What this workspace sends, and when."
-        footnote="Preferences are stored in this browser only — there is no mail server behind them in this build, and the toggles say so rather than implying delivery."
       >
         <ul className="flex flex-col">
           {NOTIFICATIONS.map((item) => (

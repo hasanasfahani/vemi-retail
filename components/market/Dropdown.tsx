@@ -27,6 +27,7 @@ export default function Dropdown({
   selected,
   onToggle,
   single,
+  block,
 }: {
   label: string;
   summary: string;
@@ -35,13 +36,15 @@ export default function Dropdown({
   selected: string[];
   onToggle: (value: string) => void;
   single?: boolean;
+  /* Full width, for a field in a form rather than a filter in a bar. */
+  block?: boolean;
 }) {
   const container = usePortalContainer();
 
   const trigger = (
     <Select.Trigger
       aria-label={`${label}: ${summary}`}
-      className={`group flex h-11 max-w-[260px] items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+      className={`group flex h-11 ${block ? "w-full justify-between" : "max-w-[260px]"} items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 ${
         active
           ? "border-primary-tint bg-primary-tint font-semibold text-primary-text"
           : "border-line-strong bg-surface text-text hover:bg-bg"
@@ -69,7 +72,7 @@ export default function Dropdown({
         sideOffset={4}
         collisionPadding={8}
       >
-        <Select.Popup className="vm-float max-h-[min(320px,var(--available-height))] w-[248px] overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-[var(--vm-shadow-overlay)] outline-none">
+        <Select.Popup className={`vm-float max-h-[min(320px,var(--available-height))] ${block ? "w-[var(--anchor-width)]" : "w-[248px]"} overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-[var(--vm-shadow-overlay)] outline-none`}>
           {options.map((option) => {
             const on = selected.includes(option.value);
             return (

@@ -63,6 +63,11 @@ export default function StatCard({
   confidence?: Confidence;
 }) {
   const numeric = typeof value === "number" ? value : null;
+  /* Only the exception is badged. "Measured" is how nearly every figure
+     here is obtained, and in the label row it pushed four Competition
+     labels into one word per line (docs/PORTAL-UX-PLAN.md T4, PD3); an
+     estimated or stale figure still says so, below the value. */
+  const flagged = confidence && confidence !== "measured" ? confidence : undefined;
   const resolved =
     band ?? (target !== undefined && numeric !== null ? rateBand(numeric, target) : undefined);
 
@@ -76,7 +81,6 @@ export default function StatCard({
       <div className="vm-kpi__top">
         <span className="vm-label min-w-0 flex-1">{label}</span>
         <span className="flex shrink-0 items-center gap-1">
-          {confidence && <ConfidenceBadge level={confidence} size="sm" />}
           {explain && <InfoTip label={`How ${label} is measured`}>{explain}</InfoTip>}
           {watch}
         </span>
@@ -90,8 +94,9 @@ export default function StatCard({
         {trend && trend.length > 1 && <Sparkline points={trend} />}
       </div>
 
-      {(resolved || delta !== undefined || target !== undefined || action) && (
+      {(resolved || flagged || delta !== undefined || target !== undefined || action) && (
         <div className="vm-kpi__meta">
+          {flagged && <ConfidenceBadge level={flagged} size="sm" />}
           {resolved &&
             (detail ? (
               <StatusChip band={resolved} size="sm" detail={detail} title={label} />

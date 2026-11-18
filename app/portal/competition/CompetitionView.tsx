@@ -36,7 +36,7 @@ import {
 } from "@/lib/market/competition";
 import { shelf } from "@/lib/market/performance";
 import { applyFilters, type MarketView } from "@/lib/market/filters";
-import { brandName, governorateName, clientBrand, contract } from "@/lib/market";
+import { brandName, governorateName, clientBrand, contract, portfolioBrands } from "@/lib/market";
 import type { MonthData } from "@/lib/market/types";
 
 export default function CompetitionView() {
@@ -115,15 +115,20 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
   const r1 = (n: number) => Math.round(n * 10) / 10;
   const scopeName =
     view.filters.governorates.length === 1 ? governorateName(view.filters.governorates[0]) : contract.country;
+  /* The headline compares brands and "Shelf battle" compares the whole
+     portfolio, and both are true at once: Pepsi trails Coca-Cola while
+     the portfolio out-shelves it. Each sentence names what it compares,
+     or the page reads as contradicting itself (docs/PORTAL-UX-PLAN.md T5). */
   const headline = leader.isClient
-    ? `${clientBrand.name} leads the shelf in ${scopeName} at ${client.share}%, and leads ${clientLeads} of ${leads.length} districts.`
-    : `${leader.name} holds ${r1(leader.share - client.share)} pts more of the shelf than ${clientBrand.name} in ${scopeName}; ${clientBrand.name} leads ${clientLeads} of ${leads.length} districts.`;
+    ? `${clientBrand.name}, the brand, leads the shelf in ${scopeName} at ${client.share}%, and leads ${clientLeads} of ${leads.length} districts.`
+    : `${leader.name} holds ${r1(leader.share - client.share)} pts more of the shelf than ${clientBrand.name}, the brand, in ${scopeName}; ${clientBrand.name} leads ${clientLeads} of ${leads.length} districts.`;
+  const portfolio = `your portfolio (${portfolioBrands.map((b) => b.name).join(", ")})`;
   const basis = { asOf: asOf(all.month), base: `${all.posCount.toLocaleString(LOCALE)} outlets` };
   const battleWorst = [...battleData].sort((x, y) => (x.portfolio - x.competitor) - (y.portfolio - y.competitor))[0];
   const battleSoWhat = battleWorst
     ? battleWorst.portfolio < battleWorst.competitor
-      ? `The widest gap is ${battleWorst.label}: your portfolio holds ${battleWorst.portfolio}% of the fixture against ${keyCompetitor.name}'s ${battleWorst.competitor}%.`
-      : `Your portfolio out-shelves ${keyCompetitor.name} in every ${battle === "retailer" ? "retailer group" : battle}; the closest is ${battleWorst.label}.`
+      ? `The widest gap is ${battleWorst.label}: ${portfolio} holds ${battleWorst.portfolio}% of the fixture against ${keyCompetitor.name}'s ${battleWorst.competitor}%.`
+      : `${portfolio[0].toUpperCase()}${portfolio.slice(1)} out-shelves ${keyCompetitor.name} in every ${battle === "retailer" ? "retailer group" : battle}; the closest is ${battleWorst.label}.`
     : "No facings were measured in this view.";
   const byIndex = [...rows].sort((a, b) => a.priceIndex - b.priceIndex);
   const cheapest = byIndex[0];

@@ -203,7 +203,10 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 /* ---- Popover / Tooltip ----------------------------------------------- */
 /* base-ui places the panel (Positioner) and keeps it inside the viewport;
    these classes only draw it. The positioner sits above the sticky header. */
-.vm-positioner { z-index: 50; outline: none; }
+/* Above dialogs (60) and drawers (61): a list opened from a field inside
+   a dialog has to draw over the dialog. A popup open on the page closes
+   when a dialog takes focus, so nothing is left floating over one. */
+.vm-positioner { z-index: 70; outline: none; }
 .vm-pop { display: block; box-sizing: border-box; inline-size: min(340px, 80vw); padding: var(--vm-space-3) var(--vm-space-4); background: var(--vm-surface); border: 1px solid var(--vm-line); border-radius: var(--vm-radius-md); box-shadow: var(--vm-shadow-overlay); color: var(--vm-text); font: 400 14px/20px var(--vm-font-sans); text-align: start; outline: none; }
 .vm-pop--narrow { inline-size: min(300px, 80vw); }
 /* Every anchored popup (.vm-pop, and .vm-float on the menu-shaped ones:

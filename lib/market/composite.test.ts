@@ -8,6 +8,7 @@
 import { describe, expect, it } from "vitest";
 import { EMPTY_FILTERS, applyFilters, kpiReadings } from "./filters";
 import { governorateHealth } from "./governorateHealth";
+import { buildReport } from "./report";
 import { governorates, loadMonth, months, trends } from "./index";
 
 const KEYS = ["score", "availability", "shelfShare", "assortment", "price", "posm"] as const;
@@ -36,5 +37,13 @@ describe("the execution score has one definition", () => {
         for (const key of KEYS) expect(cityPoint[key], `${month.id} ${city.id} ${key}`).toBe(cityNow[key]);
       }
     }
+  });
+
+  it("gives the monthly report the same governorate scores as the dashboard cards", async () => {
+    const view = applyFilters(EMPTY_FILTERS, await loadMonth(EMPTY_FILTERS.month));
+    const cards = new Map(governorateHealth(view).map((row) => [row.governorateId, row.score]));
+    const report = buildReport(view);
+    expect(report.governorates.length).toBe(cards.size);
+    for (const city of report.governorates) expect(city.score, city.id).toBe(cards.get(city.id));
   });
 });

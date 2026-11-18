@@ -329,12 +329,24 @@
   }
 }
 
-/* Map tiles, calmed toward Paper: desaturated and slightly warm, so the
-   pins carry the only color on the map. Filtering the tile pane alone
-   leaves markers, clusters and tooltips untouched. (A licensed muted
-   tile provider is deferred to phase 2 of the plan.) */
-.leaflet-tile-pane {
-  filter: grayscale(1) sepia(0.12) brightness(1.04) contrast(0.88);
+/* Governorate names on the map (MarketMap). Text on the shapes, with a
+   surface-coloured halo so a name stays legible where it crosses a
+   boundary line. */
+.vm-map-label {
+  background: none;
+  border: 0;
+}
+.vm-map-label span {
+  position: absolute;
+  top: -8px;
+  display: inline-block;
+  white-space: nowrap;
+  font: 600 12px/16px var(--vm-font-sans);
+  color: var(--vm-text);
+  text-shadow:
+    0 0 2px var(--vm-surface),
+    0 0 2px var(--vm-surface),
+    0 0 3px var(--vm-surface);
 }
 .leaflet-bar a,
 .leaflet-bar a:hover {

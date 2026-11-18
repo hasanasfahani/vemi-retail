@@ -3,8 +3,10 @@
 /* The follow-up queue's state.
 
    Seeded from the payload so the page opens with work already in
-   flight, then owned by whoever is using it. One localStorage key, and
-   the page says the changes live in this browser only. */
+   flight, then owned by whoever is using it. One localStorage key. The
+   page used to say the changes live in this browser only, with a reset
+   link; that was the prototype showing through, so the reset now sits in
+   the dev-only data bar (docs/PORTAL-UX-PLAN.md T6, PD12). */
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
