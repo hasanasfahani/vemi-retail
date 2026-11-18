@@ -158,6 +158,17 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-tab { flex: none; min-block-size: 44px; margin-block-end: -1px; padding-inline: var(--vm-space-3); background: none; border: 0; border-block-end: 2px solid transparent; color: var(--vm-text-muted); font: 600 15px/20px var(--vm-font-sans); cursor: pointer; white-space: nowrap; }
 .vm-tab[aria-selected="true"] { color: var(--vm-text); border-block-end-color: var(--vm-primary); }
 .vm-tab:focus-visible { outline-offset: -2px; border-radius: 6px 6px 0 0; }
+/* A strip wider than its column fades at the edge that hides tabs, with a
+   chevron there that pages it along (docs/PORTAL-UX-PLAN.md K4). The mask
+   only reads alpha, so currentColor stands for "opaque". */
+.vm-tabs-wrap { position: relative; min-inline-size: 0; }
+.vm-tabs-wrap[data-more-end] .vm-tabs { mask-image: linear-gradient(to right, currentColor calc(100% - 72px), transparent); } /* brand-check-ignore: alpha mask, paints no colour */
+.vm-tabs-wrap[data-more-start] .vm-tabs { mask-image: linear-gradient(to right, transparent, currentColor 72px); } /* brand-check-ignore: alpha mask, paints no colour */
+.vm-tabs-wrap[data-more-start][data-more-end] .vm-tabs { mask-image: linear-gradient(to right, transparent, currentColor 72px, currentColor calc(100% - 72px), transparent); } /* brand-check-ignore: alpha mask, paints no colour */
+.vm-tabs__more { position: absolute; inset-block-start: 8px; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border: 1px solid var(--vm-line); border-radius: var(--vm-radius-pill); background: var(--vm-surface); color: var(--vm-text); cursor: pointer; transition: border-color 150ms ease; }
+.vm-tabs__more:hover { border-color: var(--vm-line-strong); }
+.vm-tabs__more--start { inset-inline-start: 0; }
+.vm-tabs__more--end { inset-inline-end: 0; }
 .vm-tab__count { margin-inline-start: 6px; font: 500 12px/1 var(--vm-font-mono); color: var(--vm-text-muted); }
 
 /* ---- PageHeader ------------------------------------------------------ */

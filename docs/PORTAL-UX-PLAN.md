@@ -1,6 +1,6 @@
 # Client portal — UX plan
 
-Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–4 built (18 Nov 2026, §11); Phase 5 is next.**
+Status: **PD1–PD12 approved as recommended (15 Nov 2026). Phases 1–5 built (18 Nov 2026, §11); Phase 6 is next.**
 
 Scope: all twelve `/portal` pages, as a full-access client and as a prospect. Prospects see seven
 of the pages behind "Not in your plan". This plan comes after the Executive Dashboard plan
@@ -394,3 +394,29 @@ Checked with screenshots of each changed card at 1280 px. `tsc`, `eslint`, `bran
 - **V7.** Paired chart cards on the Performance tabs and Competition size to their content
   (`items-start`).
 
+### Phase 5 — tables and controls (18 Nov 2026)
+
+Checked in the app at 1280 px and 390 px, with screenshots and measurements from a headless
+run. `tsc`, `eslint`, `brand:check` (0 warnings), `npm test` (294) and `market:check` pass.
+
+- **K1.** POS Explorer columns run Outlet · Score · Issues · Visit, then Governorate, Channel
+  and the measures. At 1280 px the first seven columns fit and only Shelf, POSM and Revisit
+  sit behind the sideways scroll; before, Issues did.
+- **K2.** No plain browser `<select>` is left in the portal. The Score filter, the Follow-up
+  filters, both dashboard measure pickers and the table facets in the drawers use the base-ui
+  `Dropdown`. It gained `size="sm"` (36 px, for a picker in a card header) and
+  `inlineLabel={false}` (the label sits outside the trigger, as "Score" does). The facets and
+  the Follow-up filters put "All" first through a sentinel id.
+- **K3.** The status badge never wraps. The result cell is the chip and one line,
+  "49.6% → 87.5% · +37.9 pts on 39 of 41", whose phrases break as wholes. The detection floor
+  moved to a note at the top of the row's expanded detail, where it can say what it means.
+  Where the request's result differs from its total, the note says the result is read
+  governorate by governorate (the shelf-share request reads Worsened on a +2.4-pt total).
+  Per-outlet deltas use "pts".
+- **K4.** Fixed in the brand `Tabs`, so every tab strip has it: the edge that hides tabs
+  fades, with a chevron there that pages the strip along, and the selected tab is kept clear
+  of the fade. The chevrons are pointer-only (`aria-hidden`, out of the tab order); the
+  tablist's arrow keys already reach every tab. The fade is an alpha mask, marked
+  `brand-check-ignore` because it paints no colour.
+- **K5.** POS Explorer says what bold means in its footnote: below target in Avail. and POSM,
+  never bold in Shelf share (no single-outlet target), and a dash where nothing was measured.

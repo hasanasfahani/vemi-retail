@@ -28,6 +28,8 @@ export default function Dropdown({
   onToggle,
   single,
   block,
+  size = "md",
+  inlineLabel = true,
 }: {
   label: string;
   summary: string;
@@ -38,13 +40,20 @@ export default function Dropdown({
   single?: boolean;
   /* Full width, for a field in a form rather than a filter in a bar. */
   block?: boolean;
+  /* `sm` (36px) inside a card's toolbar or a table's filter row; `md`
+     (44px) in the page's filter bar and in forms. */
+  size?: "md" | "sm";
+  /* Off where the label is already printed beside the control (a table
+     facet's "GOVERNORATE"), so it is not said twice once a value is
+     picked. It still names the control for a screen reader. */
+  inlineLabel?: boolean;
 }) {
   const container = usePortalContainer();
 
   const trigger = (
     <Select.Trigger
       aria-label={`${label}: ${summary}`}
-      className={`group flex h-11 ${block ? "w-full justify-between" : "max-w-[260px]"} items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 ${
+      className={`group flex ${size === "sm" ? "h-9" : "h-11"} ${block ? "w-full justify-between" : "max-w-[260px]"} items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 ${
         active
           ? "border-primary-tint bg-primary-tint font-semibold text-primary-text"
           : "border-line-strong bg-surface text-text hover:bg-bg"
@@ -52,7 +61,7 @@ export default function Dropdown({
     >
       {/* The default summaries name themselves ("All governorates"); the
           label joins once a specific value is chosen ("GOVERNORATE Basra"). */}
-      {active && (
+      {active && inlineLabel && (
         <span className="shrink-0 font-mono text-xs font-medium uppercase tracking-[0.08em] text-primary-text">{label}</span>
       )}
       <span className="min-w-0 truncate">{summary}</span>

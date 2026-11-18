@@ -18,9 +18,12 @@
    exposed in the UI: `hidden` lets a page ship a column it doesn't
    want yet without a control nobody asked for. */
 
+import Dropdown from "@/components/market/Dropdown";
 import { LOCALE } from "@/lib/format";
 import { useMemo, useState, type ReactNode } from "react";
 import EmptyState from "./EmptyState";
+
+const FACET_ALL = "__all";
 
 /* A column the reader can narrow by. Search finds one row; a facet
    answers "show me only Basra" — a different act, and one a
@@ -184,28 +187,30 @@ export default function DataTable<T>({
           ) : null}
 
           {(facets ?? []).map((facet) => (
-            <label key={facet.id} className="flex items-center gap-1.5">
-              <span className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <span key={facet.id} className="flex items-center gap-1.5">
+              <span className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted" aria-hidden>
                 {facet.label}
               </span>
-              <select
-                value={picked[facet.id] ?? ""}
-                onChange={(e) => {
-                  setPicked((held) => ({ ...held, [facet.id]: e.target.value }));
+              {/* The portal's own dropdown (docs/PORTAL-UX-PLAN.md K2). "All"
+                  is a sentinel value, since an empty string is not one. */}
+              <Dropdown
+                single
+                size="sm"
+                inlineLabel={false}
+                label={facet.label}
+                summary={picked[facet.id] || "All"}
+                active={Boolean(picked[facet.id])}
+                options={[
+                  { value: FACET_ALL, label: "All" },
+                  ...(facetOptions[facet.id] ?? []).map((option) => ({ value: option, label: option })),
+                ]}
+                selected={[picked[facet.id] || FACET_ALL]}
+                onToggle={(next) => {
+                  setPicked((held) => ({ ...held, [facet.id]: next === FACET_ALL ? "" : next }));
                   setPage(0);
                 }}
-                className={`rounded-md border bg-surface px-2 py-1 text-xs outline-none transition-colors ${
-                  picked[facet.id]
-                    ? "border-primary-tint bg-primary-tint font-semibold text-primary-text"
-                    : "border-line-strong text-text hover:border-text-muted"
-                }`}
-              >
-                <option value="">All</option>
-                {(facetOptions[facet.id] ?? []).map((option) => (
-                  <option key={option} value={option}>{option}</option>
-                ))}
-              </select>
-            </label>
+              />
+            </span>
           ))}
 
           {Object.values(picked).some(Boolean) && (

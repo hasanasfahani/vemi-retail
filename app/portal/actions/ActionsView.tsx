@@ -19,6 +19,7 @@
    follow-up and the change together rather than leaving a filtered row
    list under an unfiltered headline. */
 
+import Dropdown from "@/components/market/Dropdown";
 import { LOCALE, count } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { useMemo, useState } from "react";
@@ -320,7 +321,7 @@ function RequestRows({
               tags with a stage icon (docs/PORTAL-NEUTRAL-PLAN.md §3),
               filled only once the cycle is complete. No status colour. */}
           <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] ${
               row.status === "completed"
                 ? "bg-primary-tint text-text"
                 : row.status === "cancelled"
@@ -360,6 +361,18 @@ function RequestRows({
         </td>
       </tr>
 
+      {expanded && row.cohort.baseline !== null && row.cohort.matched.length > 0 && (
+        <tr className="border-b border-line bg-bg/60">
+          <td className="px-3 py-2" />
+          <td className="px-3 py-2 text-xs text-text-muted" colSpan={8}>
+            Compared on the same {count(row.cohort.matched.length, "outlet")}, read at both ends. A
+            change smaller than {row.cohort.floor} pts is within what a cohort this size moves by
+            chance, and reads as no material change.
+            {row.result !== row.cohort.result &&
+              " The result is read governorate by governorate, below, so it can differ from the total."}
+          </td>
+        </tr>
+      )}
       {expanded &&
         row.governorates.map((gov) => (
           <GovernorateRows
@@ -456,7 +469,7 @@ function GovernorateRows({
                   style={{ color: "var(--vm-text)" }}
                 >
                   {pos.delta > 0 ? "+" : ""}
-                  {pos.delta}pt
+                  {pos.delta} pts
                 </span>
               )}
             </td>
@@ -474,21 +487,23 @@ function Select({
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
 }) {
+  /* "All" is a real option with a sentinel value: an empty string is not
+     a value the list can hold. */
+  const ALL = "__all";
   return (
-    <label className="flex items-center gap-2">
-      <span className="vm-label">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className={`h-9 rounded-md border bg-surface px-2.5 text-sm outline-none transition-colors focus:border-primary ${
-          value ? "border-primary-tint bg-primary-tint font-semibold text-primary-text" : "border-line-strong text-text hover:bg-bg"
-        }`}
-      >
-        <option value="">All</option>
-        {options.map((o) => (
-          <option key={o.value} value={o.value}>{o.label}</option>
-        ))}
-      </select>
-    </label>
+    <span className="flex items-center gap-2">
+      <span className="vm-label" aria-hidden>{label}</span>
+      <Dropdown
+        single
+        size="sm"
+        inlineLabel={false}
+        label={label}
+        summary={options.find((o) => o.value === value)?.label ?? "All"}
+        active={Boolean(value)}
+        options={[{ value: ALL, label: "All" }, ...options]}
+        selected={[value || ALL]}
+        onToggle={(next) => onChange(next === ALL ? "" : next)}
+      />
+    </span>
   );
 }

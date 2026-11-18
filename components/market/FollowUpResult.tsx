@@ -7,7 +7,12 @@
    the change with its own significance already applied. A result
    claimed before the cycle is finished says PRELIMINARY, because a
    partial answer presented as a final one is the failure this page is
-   supposed to prevent. */
+   supposed to prevent.
+
+   The chip and one line: "49.6% → 87.5% · +37.9 pts on 39 of 41". The
+   cell used to stack four lines, the last one "floor 9.8 pt", which is
+   the cohort's detection floor; that now sits in the request's expanded
+   detail, where its meaning can be said (docs/PORTAL-UX-PLAN.md K3). */
 
 import { LOCALE } from "@/lib/format";
 import { BandChip, type Tone } from "@/components/vemi/BandChip";
@@ -46,28 +51,22 @@ export default function FollowUpResult({
         {preliminary && <span className="font-normal opacity-80">· preliminary</span>}
       </BandChip>
 
-      <p className="mono mt-1 text-xs text-text-muted">
-        {revisited.toLocaleString(LOCALE)} / {requested.toLocaleString(LOCALE)} revisited
-      </p>
-
-      {cohort.baseline !== null && cohort.followUp !== null && !compact && (
-        <p className="mono mt-0.5 text-xs text-text">
+      {cohort.baseline !== null && cohort.followUp !== null && !compact ? (
+        <p className="mono mt-1 text-xs text-text">
           {cohort.baseline}
           {unit} → {cohort.followUp}
-          {unit}
-          <span
-            className="ml-1.5 font-semibold"
-            style={{ color: "var(--vm-text)" }}
-          >
-            {(cohort.delta ?? 0) > 0 ? "+" : ""}
-            {cohort.delta}pt
+          {unit} ·{" "}
+          <span className="whitespace-nowrap font-semibold">
+            {(cohort.delta ?? 0) > 0 ? "+" : (cohort.delta ?? 0) < 0 ? "−" : ""}
+            {Math.abs(cohort.delta ?? 0)} pts
+          </span>{" "}
+          <span className="whitespace-nowrap text-text-muted">
+            on {revisited.toLocaleString(LOCALE)} of {requested.toLocaleString(LOCALE)}
           </span>
         </p>
-      )}
-
-      {cohort.baseline !== null && cohort.matched.length > 0 && !compact && (
-        <p className="mono mt-0.5 text-xs text-text-muted">
-          on the same {revisited} outlets · floor {cohort.floor}pt
+      ) : (
+        <p className="mono mt-1 text-xs text-text-muted">
+          {revisited.toLocaleString(LOCALE)} of {requested.toLocaleString(LOCALE)} revisited
         </p>
       )}
     </div>

@@ -13,6 +13,7 @@
    list, and carrying it to the dashboard would silently narrow figures
    nobody thought they had filtered. */
 
+import Dropdown from "@/components/market/Dropdown";
 import { LOCALE } from "@/lib/format";
 import { useCallback, useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
@@ -148,6 +149,9 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
   );
 
   const columns: Column<PosRow>[] = [
+    /* The columns a reader acts on come first, so they fit at 1280 px:
+       the outlet, its score and its issues. The Issues column used to sit
+       ninth, behind a sideways scroll (docs/PORTAL-UX-PLAN.md K1). */
     {
       id: "name",
       header: "Outlet",
@@ -162,9 +166,6 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
       ),
       csv: (r) => r.pos.name,
     },
-    { id: "governorate", header: "Governorate", sortValue: (r) => governorateName(r.pos.governorateId), render: (r) => governorateName(r.pos.governorateId) },
-    { id: "channel", header: "Channel", sortValue: (r) => r.pos.channel, render: (r) => channelName(r.pos.channel) },
-    { id: "visit", header: "Visit", sortValue: (r) => r.auditedAt, render: (r) => <span className="mono">{dayMonth(r.auditedAt)}</span> },
     {
       id: "score",
       header: "Score",
@@ -172,6 +173,33 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
       sortValue: (r) => r.score,
       render: (r) => <Badge band={scoreBand(r.score)} label={String(r.score)} size="sm" />,
     },
+    {
+      id: "issues",
+      header: "Issues",
+      sortValue: (r) => -r.issues.length,
+      csv: (r) => r.issues.map((i) => i.label).join("; "),
+      render: (r) =>
+        r.issues.length === 0 ? (
+          <span className="text-xs text-text-muted">None</span>
+        ) : (
+          <div className="flex flex-wrap gap-1">
+            {r.issues.slice(0, 2).map((issue) => (
+              <Badge
+                key={issue.kind}
+                band={issue.severity === "critical" ? "critical" : "attention"}
+                label={issue.label}
+                size="sm"
+              />
+            ))}
+            {r.issues.length > 2 && (
+              <span className="mono text-xs text-text-muted">+{r.issues.length - 2}</span>
+            )}
+          </div>
+        ),
+    },
+    { id: "visit", header: "Visit", sortValue: (r) => r.auditedAt, render: (r) => <span className="mono">{dayMonth(r.auditedAt)}</span> },
+    { id: "governorate", header: "Governorate", sortValue: (r) => governorateName(r.pos.governorateId), render: (r) => governorateName(r.pos.governorateId) },
+    { id: "channel", header: "Channel", sortValue: (r) => r.pos.channel, render: (r) => channelName(r.pos.channel) },
     {
       id: "availability",
       header: "Avail.",
@@ -198,30 +226,6 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
       sortValue: (r) => r.posm ?? 999,
       csv: (r) => r.posm ?? "",
       render: (r) => <Rate value={r.posm} target={targets.posm} />,
-    },
-    {
-      id: "issues",
-      header: "Issues",
-      sortValue: (r) => -r.issues.length,
-      csv: (r) => r.issues.map((i) => i.label).join("; "),
-      render: (r) =>
-        r.issues.length === 0 ? (
-          <span className="text-xs text-text-muted">None</span>
-        ) : (
-          <div className="flex flex-wrap gap-1">
-            {r.issues.slice(0, 2).map((issue) => (
-              <Badge
-                key={issue.kind}
-                band={issue.severity === "critical" ? "critical" : "attention"}
-                label={issue.label}
-                size="sm"
-              />
-            ))}
-            {r.issues.length > 2 && (
-              <span className="mono text-xs text-text-muted">+{r.issues.length - 2}</span>
-            )}
-          </div>
-        ),
     },
     {
       id: "revisit",
@@ -261,7 +265,13 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
         />
       </div>
 
-      <Card padded={false}>
+      {/* The bold in Avail. and POSM means "below target"; it is now said,
+          rather than left for the reader to guess (docs/PORTAL-UX-PLAN.md
+          K5). */}
+      <Card
+        padded={false}
+        footnote="In Avail. and POSM, a figure in bold is below its target and a muted one meets it. Shelf share has no target for a single outlet, so it is never bold. A dash means nothing was there to measure."
+      >
         <div className="flex flex-wrap items-center gap-4 border-b border-line px-6 py-4">
           {/* Two views of the same outlets: a SegmentedControl, not tabs. */}
           <SegmentedControl
@@ -274,18 +284,20 @@ function Explorer({ view, query }: { view: MarketView; query: string }) {
               { value: "map", label: "Map" },
             ]}
           />
-          <label className="ml-auto flex items-center gap-2">
-            <span className="vm-label">Score</span>
-            <select
-              value={band}
-              onChange={(e) => setBand(e.target.value)}
-              className="h-9 rounded-md border border-line-strong bg-surface px-2.5 text-sm text-text outline-none transition-colors hover:bg-bg focus:border-primary"
-            >
-              {SCORE_BANDS.map((b) => (
-                <option key={b.id} value={b.id}>{b.label}</option>
-              ))}
-            </select>
-          </label>
+          <span className="ml-auto flex items-center gap-2">
+            <span className="vm-label" aria-hidden>Score</span>
+            <Dropdown
+              single
+              size="sm"
+              inlineLabel={false}
+              label="Score"
+              summary={SCORE_BANDS.find((b) => b.id === band)?.label ?? "Any score"}
+              active={band !== "all"}
+              options={SCORE_BANDS.map((b) => ({ value: b.id, label: b.label }))}
+              selected={[band]}
+              onToggle={setBand}
+            />
+          </span>
           <label className="flex min-h-9 items-center gap-2 text-sm text-text">
             <input
               type="checkbox"

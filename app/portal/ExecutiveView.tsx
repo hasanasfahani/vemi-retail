@@ -18,9 +18,9 @@
    the KPI row, the insight cards and the map cannot disagree about
    what is in scope. */
 
+import Dropdown from "@/components/market/Dropdown";
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Icon from "@/components/vemi/Icon";
 import { buttonClass } from "@/components/vemi/Button";
 import PageShell from "@/components/market/PageShell";
 import { useTargets } from "@/components/market/useTargets";
@@ -819,19 +819,20 @@ function MetricSwitch({
   onChange: (id: MetricId) => void;
   metrics: { id: MetricId; label: string }[];
 }) {
+  /* The portal's own dropdown rather than the browser's, so it opens,
+     reads and answers the keyboard like every other list here
+     (docs/PORTAL-UX-PLAN.md K2). */
   return (
-    <label className="vm-select">
-      <span className="sr-only">Measure</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value as MetricId)}
-        className="vm-input !h-9 !w-auto !pr-9 !text-sm font-medium"
-      >
-        {metrics.map((m) => (
-          <option key={m.id} value={m.id}>{m.label}</option>
-        ))}
-      </select>
-      <span className="vm-select__chevron"><Icon name="chevron-down" size={16} /></span>
-    </label>
+    <Dropdown
+      single
+      size="sm"
+      inlineLabel={false}
+      label="Measure"
+      summary={metrics.find((m) => m.id === value)?.label ?? ""}
+      active={false}
+      options={metrics.map((m) => ({ value: m.id, label: m.label }))}
+      selected={[value]}
+      onToggle={(id) => onChange(id as MetricId)}
+    />
   );
 }
