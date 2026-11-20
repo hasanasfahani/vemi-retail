@@ -10,13 +10,6 @@
 export type { Band } from "@/components/vemi/BandChip";
 import type { Band } from "@/components/vemi/BandChip";
 
-export const BAND_LABEL: Record<Band, string> = {
-  strong: "Strong",
-  average: "Average",
-  attention: "Needs attention",
-  critical: "Critical",
-};
-
 /* Band marks: pins, clusters, heat cells, gap bars, the swatches that
    explain a chip. Each is a role token (brand/tokens.css), so the Vemi
    surface draws the D1 violet ramp and the client portal
@@ -82,33 +75,7 @@ export const BAND_CLASS: Record<Band, string> = {
   critical: "vm-band vm-band--critical",
 };
 
-/* Score bands, from the execution score's own scale. */
-export const SCORE_BANDS: { band: Band; min: number }[] = [
-  { band: "strong", min: 85 },
-  { band: "average", min: 70 },
-  { band: "attention", min: 55 },
-  { band: "critical", min: 0 },
-];
-
-export function scoreBand(score: number): Band {
-  return SCORE_BANDS.find((b) => score >= b.min)!.band;
-}
-
-/* A rate against its target: at or above target is strong, and each
-   step below widens by a tenth of the target. Relative rather than
-   absolute, so the same function reads availability (target 95) and
-   POSM compliance (target 70) without a table of special cases. */
-export function rateBand(value: number, target: number): Band {
-  if (value >= target) return "strong";
-  const step = target * 0.1;
-  if (value >= target - step) return "average";
-  if (value >= target - step * 2) return "attention";
-  return "critical";
-}
-
-/* Movement is judged against a detection floor, not against zero. A
-   change smaller than the floor is noise from the rotating panel and
-   must read as flat, whatever its sign. */
-export function isMaterial(delta: number, floor: number): boolean {
-  return Math.abs(delta) >= floor;
-}
+/* The band rules (SCORE_BANDS, scoreBand, rateBand, isMaterial) and the
+   band words live in the metric core, so code with no UI bands a figure
+   the same way; the colours stay here. */
+export { BAND_LABEL, SCORE_BANDS, scoreBand, rateBand, isMaterial } from "@/lib/market/core/bands";

@@ -21,37 +21,24 @@
 
    Targets live in a tiny external store rather than React context,
    because pure modules — the report, the outlet rows, the story
-   templates — need to read them too, and threading a context through
-   non-React code would mean passing targets into every function.
+   templates — need to read them too. The market context hands them
+   this store's getter (./index.ts), so the metric core reads the live
+   targets without importing the portal.
    ============================================================ */
 
-import { kpiTargets, sharePar } from "./index";
-import { KPI_HINT, KPI_NAME } from "./kpiLabels";
+import { market } from "./staticData";
+import { defaultTargets, TARGET_META, type Targets } from "./core/targets";
 
-export type Targets = {
-  availability: number;
-  shelfShare: number;
-  assortment: number;
-  price: number;
-  posm: number;
-  score: number;
-};
+/* The Targets shape, the defaults and the names (TARGET_META) live in
+   the metric core (./core/targets.ts); this file is the portal's live
+   store. The metric core reads it through the market context
+   (`targets: getTargets` in ./index.ts). TARGET_META's names and hints
+   both come from the one map: this page used to call availability
+   "On-shelf availability" and shelf share "Share of shelf" — reasonable
+   names, and two more than the portal needed. */
+export { TARGET_META, type Targets };
 
-export const DEFAULT_TARGETS: Targets = {
-  availability: kpiTargets.availability,
-  shelfShare: Math.round(sharePar * 100),
-  assortment: kpiTargets.assortment,
-  price: kpiTargets.price,
-  posm: kpiTargets.posm,
-  score: kpiTargets.score,
-};
-
-/* Names and hints both come from the one map. This page used to call
-   availability "On-shelf availability" and shelf share "Share of
-   shelf" — reasonable names, and two more than the portal needed. */
-export const TARGET_META: { id: keyof Targets; label: string; hint: string }[] = (
-  ["availability", "shelfShare", "assortment", "price", "posm", "score"] as const
-).map((id) => ({ id, label: KPI_NAME[id], hint: KPI_HINT[id] }));
+export const DEFAULT_TARGETS: Targets = defaultTargets(market);
 
 const KEY = "vemi.targets.v1";
 

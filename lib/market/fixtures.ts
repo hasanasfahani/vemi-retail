@@ -25,7 +25,7 @@
    components/portal/DevDataBar.tsx.
    ============================================================ */
 
-import type { Market, Trends } from "./types";
+import type { Market, RawMonth, Trends } from "./core/types";
 
 export const DATA_MODES = ["demo", "worst", "empty", "one"] as const;
 export type DataMode = (typeof DATA_MODES)[number];
@@ -60,16 +60,7 @@ export const dataMode: DataMode = readMode();
 
 /* ---------- the raw month, as the payload ships it ---------- */
 
-export type RawMonth = {
-  month: string;
-  audited: [number, string, number][];
-  matrix: [number, number, number, number, number][];
-  oos: [number, number, number, number][];
-  prices: [number, number, number][];
-  posm: [number, number, number][];
-  promos: [number, number, number, number][];
-  scores: [number, number, number, number, number, number, number][];
-};
+export type { RawMonth };
 
 /* The one outlet the `one` view keeps: the first core outlet audited
    this cycle with a reading on every component, so each tile and card
