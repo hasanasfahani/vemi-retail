@@ -30,7 +30,7 @@ export default function PortalLayout({
       <Surface name="portal" className="flex min-h-screen items-start bg-bg text-text print:bg-surface">
       {/* Sidebar reads the URL to keep filters across navigation, so
           it suspends during prerender like the shell does. */}
-      <Suspense fallback={<div className="sticky top-0 hidden h-screen w-[256px] shrink-0 border-r border-line bg-surface lg:block" />}>
+      <Suspense fallback={<div className="sticky top-0 hidden h-screen w-[256px] shrink-0 bg-bg lg:block" />}>
         <Sidebar />
       </Suspense>
       {/* min-w-0 so a wide child — the assortment matrix, the POS table —

@@ -46,10 +46,6 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 /* v2.0: Measured is a white pill with a green dot. */
 .vm-badge--measured { background: var(--vm-surface); color: var(--vm-text-body); box-shadow: var(--vm-shadow-pill); }
 .vm-badge--measured .vm-badge__dot { background: var(--vm-status-strong-fill); }
-/* In the client portal data quality is not Vemi's colour: measured is a
-   neutral badge with a solid dark dot (estimated stays dashed, stale grey). */
-[data-surface="portal"] .vm-badge--measured { background: var(--vm-primary-tint); color: var(--vm-text); }
-[data-surface="portal"] .vm-badge--measured .vm-badge__dot { background: var(--vm-text); }
 .vm-badge--estimated { background: transparent; color: var(--vm-text-muted); border: 1px dashed var(--vm-line-strong); }
 .vm-badge--estimated .vm-badge__dot { border: 1.5px solid var(--vm-text-muted); }
 .vm-badge--stale { background: var(--vm-bg); color: var(--vm-text-muted); border-color: var(--vm-line); }
@@ -179,12 +175,16 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 
 /* ---- PageHeader ------------------------------------------------------ */
 .vm-pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--vm-space-6); flex-wrap: wrap; }
-.vm-pagehead__text { display: flex; flex-direction: column; gap: var(--vm-space-2); min-inline-size: 0; }
-.vm-pagehead__title { margin: 0; font-size: 44px; line-height: 52px; font-weight: 600; letter-spacing: -0.02em; }
-.vm-pagehead__desc { margin: 0; font-size: 18px; line-height: 28px; color: var(--vm-text-muted); max-inline-size: 60ch; }
+/* v2.0 app scale (BRAND.md §4): the page title is the finding, 40/1.12
+   at 700, two lines at most; the eyebrow names the scope in Slate; the
+   lead is Ink 70. */
+.vm-pagehead__text { display: flex; flex-direction: column; gap: var(--vm-space-3); min-inline-size: 0; }
+.vm-pagehead__title { margin: 0; max-inline-size: 26ch; font-size: 40px; line-height: 1.12; font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+.vm-pagehead__desc { margin: 0; font-size: 17px; line-height: 1.5; color: var(--vm-text-body); max-inline-size: 64ch; }
+.vm-pagehead .vm-label { font-size: 13.5px; font-weight: 500; color: var(--vm-text-muted); }
 .vm-pagehead__actions { display: flex; gap: var(--vm-space-3); flex-wrap: wrap; }
 @media (max-width: 767px) {
-  .vm-pagehead__title { font-size: 32px; line-height: 40px; }
+  .vm-pagehead__title { font-size: 30px; line-height: 1.15; }
 }
 
 /* ---- Table: <table class="vm-table"> --------------------------------- */
@@ -259,7 +259,7 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
   .vm-btn--secondary:hover:not(:disabled) { background: var(--vm-primary-softer); }
   .vm-btn--soft:hover:not(:disabled) { background: var(--vm-primary-softer); }
   .vm-btn--text:hover:not(:disabled) { background: var(--vm-primary-tint); }
-  .vm-iconbtn:hover { background: var(--vm-bg); color: var(--vm-text); }
+  .vm-iconbtn:hover { background: var(--vm-track); color: var(--vm-text); }
   .vm-input:hover { border-color: var(--vm-text-muted); }
   .vm-seg__opt:hover { color: var(--vm-text); }
   .vm-tab:hover { color: var(--vm-text); }

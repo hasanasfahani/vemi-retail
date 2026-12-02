@@ -165,8 +165,8 @@
      neutrals), as with the Vemi series above. Ramps are monotone in
      OKLab L (portfolio 0.55 / 0.65 / 0.77 / 0.91; heat 0.94 → 0.43). */
   --vm-data-1: #3B6FF0;
-  --vm-data-2: #3A3F4A;
-  --vm-data-3: #858B97;
+  --vm-data-2: #15133A;        /* v2.0: Ink */
+  --vm-data-3: #8A889E;        /* v2.0: a violet grey at 3.4:1 on white */
   --vm-data-portfolio-1: #3B6FF0;
   --vm-data-portfolio-2: #5E8EE3;
   --vm-data-portfolio-3: #95B5EE;
@@ -234,31 +234,25 @@
    4 the neutral frame, 5 chart colours.
    ========================================================================== */
 [data-surface="portal"] {
-  /* The neutral frame (phase 4). Violet primary, its hover, Violet 700
-     links and the focus ring stay: Vemi's actions, "where you are" and
-     keyboard focus. The selection tint goes grey, so a selected control
-     is marked by its Violet 700 label rather than a violet field. */
-  --vm-bg: var(--vm-neutral-50);
+  /* v2.0 (docs/BRAND-V2-PLAN.md, Phase 5): the portal frame is the brand
+     frame. Mist ground, Ink text, Slate captions, Line dividers and
+     Violet 100 for soft fills all come from :root unchanged, so they are
+     no longer restated here; the cool-grey frame of PORTAL-NEUTRAL (N3)
+     is retired. What stays the portal's own: the status colours on
+     marks, the data greys below, and form errors in Critical red. Muted
+     text never sits on Violet 100 (4.3:1); use Ink there. */
   --vm-surface: #FFFFFF;
-  --vm-line: var(--vm-neutral-200);
-  --vm-line-strong: var(--vm-neutral-500);
-  --vm-text: var(--vm-neutral-900);
-  --vm-text-muted: var(--vm-neutral-600);
-  --vm-primary-tint: var(--vm-neutral-100);
-  --vm-scrim: rgba(22, 24, 29, 0.4);
   --vm-focus-ring: 0 0 0 2px var(--vm-surface), 0 0 0 4px var(--vm-focus);
   /* Form errors speak the same red as Critical (§3). */
   --vm-danger: var(--vm-status-critical-text);
 
-  /* Charts (phase 5): your portfolio in data blue, the key competitor
-     dark grey, everyone else grey; baselines and grids neutral; the
-     portfolio split and magnitude heat on blue ramps; a trend's notable
-     point in near-black (amber would read as "Average" here). */
+  /* Charts: your portfolio in data blue, the key competitor in Ink,
+     everyone else in a grey that still holds 3:1 on white (the guide's
+     Slate 300 is 2.5:1, too faint for a series a client has to read);
+     the portfolio split and magnitude heat on blue ramps. */
   --vm-chart-1: var(--vm-data-1);
   --vm-chart-2: var(--vm-data-2);
   --vm-chart-3: var(--vm-data-3);
-  --vm-chart-base: var(--vm-neutral-100);
-  --vm-chart-grid: var(--vm-neutral-200);
   --vm-portfolio-1: var(--vm-data-portfolio-1);
   --vm-portfolio-2: var(--vm-data-portfolio-2);
   --vm-portfolio-3: var(--vm-data-portfolio-3);
@@ -268,7 +262,6 @@
   --vm-heat-2: var(--vm-data-heat-2);
   --vm-heat-3: var(--vm-data-heat-3);
   --vm-heat-4: var(--vm-data-heat-4);
-  --vm-chart-marker: var(--vm-neutral-900);
 
   /* Marks (plan phase 2). Declared again in full here, not inherited:
      a var() in a custom property resolves where it is declared, so a

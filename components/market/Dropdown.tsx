@@ -30,6 +30,7 @@ export default function Dropdown({
   block,
   size = "md",
   inlineLabel = true,
+  emphasis,
 }: {
   label: string;
   summary: string;
@@ -47,25 +48,37 @@ export default function Dropdown({
      facet's "GOVERNORATE"), so it is not said twice once a value is
      picked. It still names the control for a screen reader. */
   inlineLabel?: boolean;
+  /* The page's main control (the period): filled Ink (BRAND.md §6). */
+  emphasis?: boolean;
 }) {
   const container = usePortalContainer();
+
+  /* v2.0 pills (BRAND.md §6). Where the control sits decides its fill:
+     a form field is a white box with a Line outline; the page's filter
+     row is white pills lifted off the ground; a card's toolbar uses Haze
+     pills, since a white pill would vanish on a white card. A chosen
+     value turns the pill Violet 100. */
+  const look = block
+    ? `h-11 w-full justify-between rounded-[14px] border border-line-strong bg-surface px-3 text-text hover:border-text-muted ${active ? "font-semibold" : ""}`
+    : emphasis
+      ? "h-10 max-w-[260px] rounded-full bg-text px-4 font-medium text-surface"
+      : size === "sm"
+        ? `h-9 max-w-[260px] rounded-full px-3.5 font-medium text-text ${active ? "bg-primary-tint" : "bg-panel hover:bg-panel-2"}`
+        : `h-10 max-w-[260px] rounded-full px-4 font-medium text-text ${active ? "bg-primary-tint" : "bg-surface shadow-pill hover:bg-primary-softer"}`;
 
   const trigger = (
     <Select.Trigger
       aria-label={`${label}: ${summary}`}
-      className={`group flex ${size === "sm" ? "h-9" : "h-11"} ${block ? "w-full justify-between" : "max-w-[260px]"} items-center gap-1.5 rounded-md border px-2.5 text-left text-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 ${
-        active
-          ? "border-primary-tint bg-primary-tint font-semibold text-primary-text"
-          : "border-line-strong bg-surface text-text hover:bg-bg"
-      }`}
+      className={`group flex items-center gap-2 text-left text-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 ${look}`}
     >
+      {emphasis && <Icon name="calendar" size={16} className="h-[15px] w-[15px] shrink-0 opacity-75" />}
       {/* The default summaries name themselves ("All governorates"); the
-          label joins once a specific value is chosen ("GOVERNORATE Basra"). */}
-      {active && inlineLabel && (
-        <span className="shrink-0 font-mono text-xs font-medium uppercase tracking-[0.08em] text-primary-text">{label}</span>
+          label joins once a specific value is chosen ("Governorate Basra"). */}
+      {active && inlineLabel && !emphasis && !block && (
+        <span className="shrink-0 text-[13px] font-semibold text-primary-text">{label}</span>
       )}
       <span className="min-w-0 truncate">{summary}</span>
-      <span className="shrink-0 text-text-muted group-data-[popup-open]:rotate-180">
+      <span className={`shrink-0 group-data-[popup-open]:rotate-180 ${emphasis ? "opacity-75" : "text-text-muted"}`}>
         <Icon name="chevron-down" size={16} />
       </span>
     </Select.Trigger>
@@ -81,20 +94,20 @@ export default function Dropdown({
         sideOffset={4}
         collisionPadding={8}
       >
-        <Select.Popup className={`vm-float max-h-[min(320px,var(--available-height))] ${block ? "w-[var(--anchor-width)]" : "w-[248px]"} overflow-y-auto rounded-md border border-line bg-surface p-1 shadow-[var(--vm-shadow-overlay)] outline-none`}>
+        <Select.Popup className={`vm-float max-h-[min(320px,var(--available-height))] ${block ? "w-[var(--anchor-width)]" : "w-[248px]"} overflow-y-auto rounded-2xl bg-surface p-1.5 shadow-[var(--vm-shadow-overlay)] outline-none`}>
           {options.map((option) => {
             const on = selected.includes(option.value);
             return (
               <Select.Item
                 key={option.value}
                 value={option.value}
-                className={`flex min-h-9 w-full cursor-default items-center gap-2 rounded-sm px-2 text-left text-sm text-text outline-none data-[highlighted]:bg-bg ${
+                className={`flex min-h-9 w-full cursor-default items-center gap-2 rounded-[12px] px-2.5 text-left text-sm text-text outline-none data-[highlighted]:bg-track ${
                   on ? "font-semibold" : ""
                 }`}
               >
                 {!single && (
                   <span
-                    className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${
+                    className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-[5px] border ${
                       on ? "border-primary bg-primary" : "border-line-strong bg-surface"
                     }`}
                     aria-hidden

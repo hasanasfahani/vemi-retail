@@ -35,15 +35,18 @@ export default function MobileNav() {
         <nav aria-label="Sections" className="-mx-3 -mt-2">
           {NAV.map((group, i) => (
             <div key={group.label} className={i > 0 ? "mt-5" : undefined}>
-              <div className="vm-label px-3 pb-1">{group.label}</div>
+              <div className="px-3.5 pb-1 text-xs font-medium text-text-muted">{group.label}</div>
               {group.items.map((item) => {
                 const active = pathname === item.href;
                 if (item.locked) {
                   return (
-                    <div key={item.href} aria-disabled="true" className="flex min-h-11 items-center gap-3 px-3 text-[15px] font-medium text-text-muted">
-                      <Icon name={item.icon} className="h-5 w-5 text-line-strong" />
+                    <div key={item.href} aria-disabled="true" className="flex min-h-11 items-center gap-3 px-3.5 text-[15px] font-medium text-text-muted">
+                      <Icon name={item.icon} className="h-[18px] w-[18px] text-line-strong" />
                       {item.label}
-                      <span className="ml-auto font-mono text-xs uppercase tracking-[0.1em]">Soon</span>
+                      <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium">
+                        <Icon name="lock" size={16} className="h-3 w-3" />
+                        Soon
+                      </span>
                     </div>
                   );
                 }
@@ -56,13 +59,13 @@ export default function MobileNav() {
                     href={withFilters(item.href)}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className={`flex min-h-11 items-center gap-3 rounded-md px-3 text-[15px] ${
+                    className={`mb-1 flex min-h-11 items-center gap-3 rounded-full px-3.5 text-[15px] ${
                       active
                         ? "bg-primary-tint font-semibold text-text"
-                        : `font-medium hover:bg-bg ${outside ? "text-text-muted" : "text-text"}`
+                        : `font-medium hover:bg-track ${outside ? "text-text-muted" : "text-text-body"}`
                     }`}
                   >
-                    <Icon name={item.icon} className={`h-5 w-5 ${active ? "text-primary" : "text-text-muted"}`} />
+                    <Icon name={item.icon} className={`h-[18px] w-[18px] ${active ? "text-primary" : "text-text-muted"}`} />
                     {item.label}
                     {outside && (
                       <>

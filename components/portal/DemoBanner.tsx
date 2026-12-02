@@ -25,7 +25,9 @@ export default function DemoBanner() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-bg px-4 py-2.5 sm:px-6 print:hidden">
+      {/* v2.0: a Haze strip above the top bar, so it reads as a note about
+          the whole portal rather than part of any one page. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-panel px-4 py-2 sm:px-6 print:hidden">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-text">
           <ConfidenceBadge level="estimated" size="sm">Sample data</ConfidenceBadge>
           <span>The figures are illustrative and are not measurements of your brand.</span>

@@ -1,10 +1,10 @@
 import { cx } from "@/components/vemi/cx";
 
 /* The client's mark in its own portal (docs/PORTAL-NEUTRAL-PLAN.md, N5):
-   a neutral monogram from the client's name. Deliberately not the
-   client's logo — uploading real trademarks is a later feature — and
-   deliberately not violet, because this is the client's identity, not
-   Vemi's. */
+   a monogram from the client's name. Deliberately not the client's logo
+   (uploading real trademarks is a later feature) and deliberately not
+   violet, because this is the client's identity, not Vemi's. v2.0
+   (BRAND.md §6): an Ink circle with white initials. */
 export function monogram(name: string): string {
   return name
     .split(/\s+/)
@@ -27,8 +27,8 @@ export default function ClientMark({
     <span
       aria-hidden
       className={cx(
-        "inline-flex shrink-0 items-center justify-center rounded-md border border-line bg-primary-tint font-semibold text-text",
-        size === 40 ? "h-10 w-10 text-sm" : size === 32 ? "h-8 w-8 text-xs" : "h-7 w-7 text-xs",
+        "inline-flex shrink-0 items-center justify-center rounded-full bg-text font-bold text-surface",
+        size === 40 ? "h-10 w-10 text-[13px]" : size === 32 ? "h-8 w-8 text-xs" : "h-7 w-7 text-[11px]",
         className
       )}
     >

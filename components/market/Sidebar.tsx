@@ -76,31 +76,34 @@ export default function Sidebar() {
     }
   };
 
+  /* v2.0 (BRAND.md §6): the rail sits on the ground with no border; the
+     page you are on is a white pill with the soft shadow and a violet
+     icon, everything else is plain text that tints on hover. */
   const itemClass = (active: boolean) =>
-    `mb-0.5 flex min-h-11 items-center gap-3 rounded-md px-3 text-[15px] leading-5 transition-colors ${
+    `mb-1 flex min-h-[42px] items-center gap-3 rounded-full px-3.5 text-[14.5px] leading-5 transition-[background-color,box-shadow,color] duration-150 ${
       collapsed ? "justify-center px-0" : ""
     } ${
       active
-        ? "bg-primary-tint font-semibold text-text"
-        : "font-medium text-text hover:bg-bg"
+        ? "bg-surface font-semibold text-text shadow-pill"
+        : "font-medium text-text-body hover:bg-track hover:text-text"
     }`;
   const iconClass = (active: boolean) => (active ? "text-primary" : "text-text-muted");
 
   return (
     <nav
-      className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-surface lg:flex ${
+      className={`sticky top-0 hidden h-screen shrink-0 flex-col bg-bg lg:flex ${
         collapsed ? "w-[72px]" : "w-[256px]"
       }`}
       aria-label="Sections"
     >
       <div
-        className={`flex h-16 shrink-0 items-center border-b border-line ${
-          collapsed ? "justify-center px-2" : "justify-between pl-5 pr-2"
+        className={`flex h-[76px] shrink-0 items-center ${
+          collapsed ? "justify-center px-2" : "justify-between pl-6 pr-2"
         }`}
       >
         {!collapsed && (
           <Link href={withFilters("/portal")} className="flex items-center rounded-sm" aria-label="Vemi, executive dashboard">
-            <Logo height={20} title="" />
+            <Logo height={24} title="" />
           </Link>
         )}
         <IconButton label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={toggle}>
@@ -108,12 +111,12 @@ export default function Sidebar() {
         </IconButton>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
+      <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-1">
         {NAV.map((group, i) => (
           <div key={group.label} className={i > 0 ? "mt-5" : undefined}>
             {!collapsed && (
-              <div className="flex min-h-8 items-center justify-between gap-2 pb-1 pl-3">
-                <span className="vm-label">{group.label}</span>
+              <div className="flex min-h-8 items-center justify-between gap-2 pb-1 pl-3.5">
+                <span className="text-xs font-medium text-text-muted">{group.label}</span>
                 {group.id === "reports" && (
                   <IconButton
                     label="Build a report"
@@ -144,16 +147,16 @@ export default function Sidebar() {
                     key={item.href}
                     title={`${item.label} — coming soon`}
                     aria-disabled="true"
-                    className={`mb-0.5 flex min-h-11 cursor-default items-center gap-3 rounded-md px-3 text-[15px] font-medium text-text-muted ${
+                    className={`mb-1 flex min-h-[42px] cursor-default items-center gap-3 rounded-full px-3.5 text-[14.5px] font-medium text-text-muted ${
                       collapsed ? "justify-center px-0" : ""
                     }`}
                   >
-                    <Icon name={item.icon} className="h-5 w-5 text-line-strong" />
+                    <Icon name={item.icon} className="h-[18px] w-[18px] text-line-strong" />
                     {!collapsed && (
                       <>
                         <span className="truncate">{item.label}</span>
-                        <span className="ml-auto inline-flex items-center gap-1 font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-muted">
-                          <Icon name="lock" size={16} />
+                        <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-text-muted">
+                          <Icon name="lock" size={16} className="h-3 w-3" />
                           Soon
                         </span>
                       </>
@@ -174,7 +177,7 @@ export default function Sidebar() {
                   title={collapsed || outside ? `${item.label}${outside ? " — not in your plan" : ""}` : undefined}
                   className={`${itemClass(active)} ${outside && !active ? "!text-text-muted" : ""}`}
                 >
-                  <Icon name={item.icon} className={`h-5 w-5 ${iconClass(active)}`} />
+                  <Icon name={item.icon} className={`h-[18px] w-[18px] ${iconClass(active)}`} />
                   {!collapsed && <span className="truncate">{item.label}</span>}
                   {outside && (
                     <>
@@ -201,7 +204,7 @@ export default function Sidebar() {
                       title={collapsed ? report.name : undefined}
                       className={itemClass(active)}
                     >
-                      <Icon name="custom-report" className={`h-5 w-5 ${iconClass(active)}`} />
+                      <Icon name="custom-report" className={`h-[18px] w-[18px] ${iconClass(active)}`} />
                       {!collapsed && <span className="truncate">{report.name}</span>}
                     </Link>
                   );
@@ -209,7 +212,7 @@ export default function Sidebar() {
                 {!collapsed && recent.length > RAIL_CAP && (
                   <Link
                     href={withFilters("/portal/reports/custom")}
-                    className="mb-0.5 flex min-h-9 items-center rounded-md px-3 text-sm font-semibold text-primary-text transition-colors hover:bg-primary-tint"
+                    className="mb-1 flex min-h-9 items-center rounded-full px-3.5 text-sm font-semibold text-primary-text transition-colors hover:bg-track"
                   >
                     All {recent.length} reports
                   </Link>

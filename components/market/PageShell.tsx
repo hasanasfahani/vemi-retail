@@ -43,13 +43,13 @@ export default function PageShell(props: ShellProps) {
 function ShellSkeleton() {
   return (
     <>
-      <div className="sticky top-0 z-30 border-b border-line bg-surface">
-        <div className="h-16" />
-        <div className="h-[69px] border-t border-line" />
+      <div className="sticky top-0 z-30 bg-bg">
+        <div className="h-[76px]" />
+        <div className="h-14" />
       </div>
-      <main className="mx-auto w-full min-w-0 max-w-[1360px] flex-1 px-4 pb-16 pt-8 sm:px-6">
+      <main className="mx-auto w-full min-w-0 max-w-[1360px] flex-1 px-4 pb-16 pt-4 sm:px-6">
         <Skeleton width={220} height={28} />
-        <Skeleton className="mt-6" height={160} radius={16} />
+        <Skeleton className="mt-6" height={160} radius={24} />
       </main>
     </>
   );
@@ -99,7 +99,7 @@ function Shell({ children, search, searchPlaceholder }: ShellProps) {
       />
       {/* The page container (brand layout.md): at most 1360px, 24px
           sides (16 on a phone), 32px above, room to breathe below. */}
-      <main className="mx-auto w-full min-w-0 max-w-[1360px] flex-1 overflow-x-hidden px-4 pb-16 pt-8 sm:px-6">
+      <main className="mx-auto w-full min-w-0 max-w-[1360px] flex-1 overflow-x-hidden px-4 pb-16 pt-4 sm:px-6">
         {children(view, query, data)}
       </main>
     </>

@@ -69,8 +69,12 @@ const SITE = [
   ["ink on Violet 100", "--vm-text", "--vm-primary-tint", 4.5],
   ...["strong", "average", "attention", "critical"].map((b) => [`${b} pill text`, `--vm-status-${b}-text`, `--vm-status-${b}-tint`, 4.5]),
 ];
+/* v2.0 portal: the brand frame (Mist, Ink, Slate, Violet 100). Muted
+   text is never set on Violet 100 (4.3:1), so the tint pair is Ink. */
 const PORTAL = [
-  ["muted on tint", "--vm-text-muted", "--vm-primary-tint", 4.5],
+  ["ink on Violet 100", "--vm-text", "--vm-primary-tint", 4.5],
+  ["body text on surface", "--vm-text-body", "--vm-surface", 4.5],
+  ["ink on Haze (pill selects in cards)", "--vm-text", "--vm-panel", 4.5],
   ...["strong", "average", "attention", "critical"].flatMap((b) => [
     [`${b} text on its tint`, `--vm-status-${b}-text`, `--vm-status-${b}-tint`, 4.5],
     [`${b} text on surface`, `--vm-status-${b}-text`, "--vm-surface", 4.5],

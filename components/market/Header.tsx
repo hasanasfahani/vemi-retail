@@ -25,6 +25,8 @@ import Dropdown from "./Dropdown";
 import MobileNav from "./MobileNav";
 import ClientMark from "@/components/portal/ClientMark";
 import { usePortalContainer } from "@/components/vemi/Surface";
+import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
+import { asOf } from "@/lib/market/asOf";
 import { FILTER_OPTIONS as OPTIONS, FILTER_VALUE_LABEL as LABEL } from "@/lib/market/filterOptions";
 
 
@@ -90,30 +92,37 @@ export default function Header({
   ].join(" · ");
 
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-surface">
-      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
+    /* v2.0 (BRAND.md §6, §8): the top bar sits on the Mist ground with no
+       band of its own. It is sticky, so it keeps the ground behind it and
+       draws a Line under itself once the page scrolls beneath. */
+    <header className={`sticky top-0 z-30 border-b bg-bg transition-colors ${folded ? "border-line" : "border-transparent"}`}>
+      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:h-[76px] sm:px-6">
         <MobileNav />
         {/* The client leads (docs/PORTAL-NEUTRAL-PLAN.md, N5): their
             monogram and name, then where in the portal they are. The page
             name is a label, not the heading: each page opens with its own
             PageHeader h1, written as the decision it supports. */}
         <div className="mr-auto flex min-w-0 items-center gap-3">
-          <span className="hidden sm:inline-flex"><ClientMark name={contract.clientShort} /></span>
-          <p className="flex min-w-0 items-baseline gap-2">
+          <span className="hidden sm:inline-flex"><ClientMark name={contract.clientShort} size={40} /></span>
+          <p className="flex min-w-0 items-baseline gap-2.5">
             <span className="hidden truncate text-[15px] font-semibold leading-5 text-text md:inline">
               {contract.clientShort}
             </span>
-            <span className="hidden shrink-0 text-sm text-text-muted lg:inline">
+            <span className="hidden shrink-0 text-sm font-medium text-text-muted lg:inline">
               {contract.brand} · {contract.country}
             </span>
-            <span aria-hidden className="hidden text-text-muted md:inline">/</span>
-            <span className="truncate text-[15px] font-medium leading-5 text-text">{titleFor(pathname)}</span>
+            <span aria-hidden className="hidden text-line-strong md:inline">/</span>
+            <span className="truncate text-[15px] font-semibold leading-5 text-text">{titleFor(pathname)}</span>
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-2.5">
+          {/* How fresh the figures are, once, for every page. */}
+          <span className="hidden xl:inline-flex">
+            <ConfidenceBadge level="measured">{`Measured · ${asOf()}`}</ConfidenceBadge>
+          </span>
           {onSearch && (
-            <label className="relative mr-2 hidden md:block">
+            <label className="relative hidden md:block">
               <span className="sr-only">{searchPlaceholder}</span>
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-muted">
                 <Icon name="search" size={16} />
@@ -122,7 +131,7 @@ export default function Header({
                 value={search ?? ""}
                 onChange={(e) => onSearch(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="vm-input !h-10 w-[220px] !pl-9 !text-sm"
+                className="vm-input !h-10 w-[220px] !rounded-full !border-transparent !pl-9 !text-sm shadow-pill"
               />
             </label>
           )}
@@ -130,7 +139,7 @@ export default function Header({
           <Notifications />
 
           <span
-            className="ml-1 flex h-9 w-9 items-center justify-center rounded-full bg-primary-tint text-sm font-semibold text-primary-text"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-tint text-sm font-semibold text-text"
             title="Commercial Director"
           >
             HA
@@ -139,10 +148,11 @@ export default function Header({
       </div>
 
       {showFilters && (
-        <div className={`${phoneFold ? "hidden sm:flex" : "flex"} flex-wrap items-center gap-1.5 border-t border-line px-4 py-3 sm:px-6`}>
+        <div className={`${phoneFold ? "hidden sm:flex" : "flex"} flex-wrap items-center gap-2 px-4 pb-4 sm:px-6`}>
           <Dropdown
             label="Period"
             summary={periodLabel}
+            emphasis
             active={filters.month !== contract.currentMonth}
             options={months.map((m) => ({ value: m.id, label: m.label }))}
             selected={[filters.month]}
@@ -184,10 +194,10 @@ export default function Header({
         </div>
       )}
       {(!showFilters || phoneFold) && (
-        <div className={`${phoneFold ? "flex sm:hidden" : "flex"} min-h-11 items-center gap-3 border-t border-line px-4 sm:px-6`}>
-          <span className="vm-label shrink-0">{active > 0 ? `${active} active` : "Showing"}</span>
-          <span className="min-w-0 flex-1 truncate font-mono text-xs text-text">{summary}</span>
-          <Button variant="text" size="sm" onClick={() => setPinnedOpen(true)}>
+        <div className={`${phoneFold ? "flex sm:hidden" : "flex"} min-h-12 items-center gap-3 px-4 pb-3 sm:px-6`}>
+          <span className="shrink-0 text-[13px] font-medium text-text-muted">{active > 0 ? `${active} active` : "Showing"}</span>
+          <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-text">{summary}</span>
+          <Button variant="secondary" size="sm" onClick={() => setPinnedOpen(true)}>
             Edit filters
           </Button>
         </div>
@@ -197,8 +207,8 @@ export default function Header({
           forgotten is the most expensive kind of wrong on a page whose
           title says "market". */}
       {showFilters && active > 0 && (
-        <div className={`${phoneFold ? "hidden sm:flex" : "flex"} flex-wrap items-center gap-2 border-t border-line bg-bg px-4 py-2 sm:px-6`}>
-          <span className="vm-label">Showing</span>
+        <div className={`${phoneFold ? "hidden sm:flex" : "flex"} flex-wrap items-center gap-2 px-4 pb-4 sm:px-6`}>
+          <span className="text-[13px] font-medium text-text-muted">Showing</span>
           {filters.month !== contract.currentMonth && (
             <Chip
               label={periodLabel}
@@ -218,13 +228,13 @@ export default function Header({
 
 function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="flex h-8 items-center gap-1 rounded-full bg-primary-tint pl-3 pr-1 text-sm font-medium text-primary-text">
+    <span className="flex h-8 items-center gap-1 rounded-full bg-primary-tint pl-3 pr-1 text-sm font-medium text-text">
       {label}
       <button
         type="button"
         onClick={onRemove}
         aria-label={`Remove ${label}`}
-        className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-surface"
+        className="flex h-6 w-6 items-center justify-center rounded-full transition-colors hover:bg-surface"
       >
         <Icon name="close" size={16} />
       </button>
@@ -249,20 +259,20 @@ function Notifications() {
       <span className="relative">
         <Popover.Trigger
           render={
-            <IconButton label="Notifications, 1 unread">
-              <Icon name="bell" />
+            <IconButton label="Notifications, 1 unread" className="!h-10 !w-10 bg-surface !text-text shadow-pill">
+              <Icon name="bell" size={16} className="h-[18px] w-[18px]" />
             </IconButton>
           }
         />
-        <span className="pointer-events-none absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-primary ring-2 ring-white" aria-hidden />
+        <span className="pointer-events-none absolute right-2 top-2 h-2 w-2 rounded-full bg-primary ring-2 ring-surface" aria-hidden />
       </span>
       <Popover.Portal container={container}>
         <Popover.Positioner className="vm-positioner" side="bottom" align="end" sideOffset={8} collisionPadding={8}>
-          <Popover.Popup className="vm-float w-[340px] max-w-[calc(100vw-16px)] rounded-md border border-line bg-surface p-2 shadow-[var(--vm-shadow-overlay)] outline-none">
-            <Popover.Title className="vm-label px-2 py-2">Notifications</Popover.Title>
+          <Popover.Popup className="vm-float w-[340px] max-w-[calc(100vw-16px)] rounded-2xl bg-surface p-2 shadow-[var(--vm-shadow-overlay)] outline-none">
+            <Popover.Title className="px-2.5 py-2 text-sm font-semibold text-text">Notifications</Popover.Title>
             <ul>
               {items.map((n) => (
-                <li key={n.title} className="flex gap-3 rounded-md px-2 py-2.5">
+                <li key={n.title} className="flex gap-3 rounded-[12px] px-2.5 py-2.5">
                   <span
                     className="mt-[6px] h-2 w-2 shrink-0 rounded-full"
                     style={{ background: BAND_COLOR[n.band], boxShadow: `inset 0 0 0 1px ${BAND_EDGE[n.band]}` }}
@@ -270,7 +280,7 @@ function Notifications() {
                   />
                   <span className="min-w-0">
                     <span className="block text-sm text-text">{n.title}</span>
-                    <span className="block font-mono text-xs text-text-muted">{n.when}</span>
+                    <span className="block text-xs text-text-muted">{n.when}</span>
                   </span>
                 </li>
               ))}
