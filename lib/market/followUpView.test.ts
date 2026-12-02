@@ -79,7 +79,7 @@ describe("the hierarchy", () => {
 
   it("recalculates every level under a SKU filter", () => {
     /* The requirement a cached count would silently break. */
-    const filtered = buildRows(requests, monthsFor({ skus: ["pepsi-pet-500"] }), complete);
+    const filtered = buildRows(requests, monthsFor({ skus: ["brand-a-pet-500"] }), complete);
     const wide = rows.find((r) => r.kpi === "availability")!;
     const narrow = filtered.find((r) => r.kpi === "availability")!;
 

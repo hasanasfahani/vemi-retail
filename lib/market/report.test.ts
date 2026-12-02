@@ -193,7 +193,7 @@ describe("why a status says what it says", () => {
   it("flags the measure that COSTS the most, not the one that adds least", () => {
     /* POSM can only ever put 10 points in, so it looks like the
        smallest contributor even when nearly full. Ranking by
-       contribution flagged it as Mountain Dew's weak spot while the
+       contribution flagged it as Brand D's weak spot while the
        card beside it named shelf share — the two disagreeing about the
        same brand. */
     const detail = componentDetail(66, [

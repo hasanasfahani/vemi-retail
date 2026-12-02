@@ -6,7 +6,7 @@ import { useMemo } from "react";
 /* AVAILABILITY — is the product on the shelf where it is listed.
 
    Listings are the denominator throughout, never outlets: an outlet
-   that never carried Pepsi 2.25L has not "run out" of it, and counting
+   that never carried Brand A 2.25L has not "run out" of it, and counting
    it as a failure would make the range look like a supply problem. */
 
 import WatchEye from "@/components/market/WatchEye";
@@ -198,7 +198,7 @@ export default function AvailabilityTab({ view }: { view: MarketView }) {
               id: row.id,
               label: row.label,
               value: row.value,
-              color: brandColor("pepsi"),
+              color: brandColor("brand-a"),
               watch: (
                 <WatchEye
                   kpi="availability"

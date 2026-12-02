@@ -68,8 +68,8 @@ export const BLOCK_GROUPS = Object.keys(BLOCK_GROUP_LABEL) as BlockGroup[];
    brand-unfiltered one and trusted it to pick. That is a rule a block
    can silently break: declare `ignoresBrandFilter`, then read the
    filtered view anyway, and nothing fails until somebody scopes a
-   report to one brand and finds Pepsi holding 100% of a shelf
-   containing only Pepsi.
+   report to one brand and finds Brand A holding 100% of a shelf
+   containing only Brand A.
 
    So the choice is made OUTSIDE the block, by `scopeForBlock`, and the
    context carries the single view that choice produced. A block cannot
@@ -103,8 +103,8 @@ export type BlockDef = {
   /* A COMPARISON IS NOT A COMPARISON WITH FIVE OF SIX BRANDS REMOVED.
      Blocks that set this are rendered over `wide`, and the scope editor
      hides the brand and SKU controls for them — otherwise scoping a
-     shelf battle to Pepsi would draw Pepsi holding 100% of a shelf
-     containing only Pepsi, which is true and useless. */
+     shelf battle to Brand A would draw Brand A holding 100% of a shelf
+     containing only Brand A, which is true and useless. */
   ignoresBrandFilter?: boolean;
   render: (ctx: BlockContext) => ReactNode;
   /* THE ROWS BEHIND THE PICTURE. Given, the block offers a download —

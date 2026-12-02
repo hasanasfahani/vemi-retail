@@ -197,7 +197,7 @@ function Setup({ view }: { view: MarketView }) {
           Monitored brands
         </h2>
         {/* Three columns at most: at six, every brand and owner name was cut
-            ("Coca-…", "Baghdad Sof…") (docs/PORTAL-UX-PLAN.md C7). */}
+            ("Competit…", "Baghdad Sof…") (docs/PORTAL-UX-PLAN.md C7). */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {brands.map((brand) => {
             const own = skus.filter((s) => s.brandId === brand.id);

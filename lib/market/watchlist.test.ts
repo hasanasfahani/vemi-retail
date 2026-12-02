@@ -203,7 +203,7 @@ describe("the measures the tabs state directly", () => {
     /* Coverage is a property of the collection plan, not of a shelf.
        Answering it with the same number under a brand scope would let
        two different questions share one figure. */
-    expect(watchValue(make({ kpi: "coverage", scope: { brandId: "coca-cola" } }), view)).toBeNull();
+    expect(watchValue(make({ kpi: "coverage", scope: { brandId: "competitor-x" } }), view)).toBeNull();
   });
 
   it("splits the two sides of off-list pricing", () => {

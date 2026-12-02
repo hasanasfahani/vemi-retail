@@ -8,7 +8,7 @@
    and a reference back to the visit that saw it.
 
    The export follows the ACTIVE FILTERS. A report downloaded from a
-   page narrowed to Pepsi 500ml in Baghdad contains Pepsi 500ml in
+   page narrowed to Brand A 500ml in Baghdad contains Brand A 500ml in
    Baghdad, or the file and the screen disagree and the file wins the
    argument in somebody's inbox a week later.
    ============================================================ */

@@ -39,7 +39,7 @@ describe("scoreboard", () => {
   });
 
   it("indexes price on comparable packs only, so range cannot move it", () => {
-    /* Pepsi carries a 2.25L bottle no rival sells. A raw average put it
+    /* Brand A carries a 2.25L bottle no rival sells. A raw average put it
        at a 116 index — a mix effect wearing a price label. Every index
        must now sit near par, because the brands really are within a few
        dinars on the packs they both sell, except the value brand. */
@@ -54,7 +54,7 @@ describe("scoreboard", () => {
     expect(client.priceIndex).toBeGreaterThan(95);
     expect(client.priceIndex).toBeLessThan(110);
     /* And the value challenger is genuinely below par. */
-    const value = rows.find((r) => r.id === "rc-cola")!;
+    const value = rows.find((r) => r.id === "competitor-y")!;
     expect(value.priceIndex).toBeLessThan(client.priceIndex);
   });
 });
@@ -92,23 +92,23 @@ describe("who leads where", () => {
 });
 
 describe("the Basra story, held in the data itself", () => {
-  /* Coca-Cola did something in Basra and the shelf moved. Both halves
+  /* Competitor X did something in Basra and the shelf moved. Both halves
      used to be asserted against the activity feed; the feed is gone,
      replaced by findings from the insight engine, but the FACT is a
      property of the dataset rather than of whichever component reports
      it. So it is pinned here, against the rows, where no future
      refactor of the reporting layer can quietly lose it. */
 
-  it("has Coca-Cola gaining Basra shelf across the window to date", () => {
+  it("has Competitor X gaining Basra shelf across the window to date", () => {
     const line = trends.byGovernorate.basra.filter((p) => p.month <= view.month);
     const first = line[0];
     const last = line[line.length - 1];
-    const moved = (last.brandShare["coca-cola"] ?? 0) - (first.brandShare["coca-cola"] ?? 0);
+    const moved = (last.brandShare["competitor-x"] ?? 0) - (first.brandShare["competitor-x"] ?? 0);
     /* Basra's own bootstrapped detection floor is 4.63pt. */
     expect(moved).toBeGreaterThan(4.63);
   });
 
-  it("has Coca-Cola promoting in more Basra outlets than the client", () => {
+  it("has Competitor X promoting in more Basra outlets than the client", () => {
     const basra = new Set(
       view.outlets.filter((o) => o.governorateId === "basra").map((o) => o.id)
     );
@@ -116,7 +116,7 @@ describe("the Basra story, held in the data itself", () => {
       new Set(
         view.promos.filter((p) => p.brandId === brandId && basra.has(p.posId)).map((p) => p.posId)
       ).size;
-    expect(cover("coca-cola")).toBeGreaterThan(cover(clientBrand.id));
+    expect(cover("competitor-x")).toBeGreaterThan(cover(clientBrand.id));
   });
 });
 

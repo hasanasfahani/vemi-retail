@@ -9,7 +9,7 @@
       those three — "Your portfolio", the strongest rival, "Others" —
       built from each row's brand figures by `threeSeriesRows`.
 
-   2. Colour follows the ENTITY, never its rank. Pepsi is the same
+   2. Colour follows the ENTITY, never its rank. Brand A is the same
       colour whether it sits first or fourth, so a filter that drops a
       brand cannot repaint the survivors.
 

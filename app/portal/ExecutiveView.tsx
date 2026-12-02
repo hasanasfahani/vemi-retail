@@ -2,8 +2,8 @@
 
 /* PAGE 1 · Executive Dashboard.
 
-   The order is the argument. A commercial director at Baghdad Soft
-   Drinks opens this to find out how their OWN BRANDS are doing, so
+   The order is the argument. A commercial director at Sample
+   Beverages opens this to find out how their OWN BRANDS are doing, so
    portfolio health leads. The market KPIs come second because they
    answer a different question — which execution dimension is weak,
    across everything — and a reader needs the first answer before the
@@ -235,8 +235,8 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
   /* Which brand the global filter has singled out, if it is one of the
      company's own. A rival selected there leaves this section alone —
      "portfolio health" must not quietly become a competitor's, and its
-     price compliance would be judged against a list price Baghdad Soft
-     Drinks does not set. */
+     price compliance would be judged against a list price Sample
+     Beverages does not set. */
   const focusBrand =
     view.filters.brands.length === 1 && isPortfolio(view.filters.brands[0])
       ? view.filters.brands[0]
@@ -618,7 +618,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
                 assortment 20, price 15, POSM 10.{" "}
                 <strong className="font-semibold text-text">Shelf is scored as conversion</strong>{" "}
                 here: the share of facings a brand holds against the share of shelf slots it is
-                listed in. Judging Mountain Dew&apos;s 4% against {clientBrand.name}&apos;s 40% par
+                listed in. Judging Brand D&apos;s 4% against {clientBrand.name}&apos;s 40% par
                 would rate a small brand as failing for being small, which is size rather than
                 health. POSM is recorded per outlet, not per brand, so each brand takes the material
                 compliance of the outlets that stock it.
@@ -670,7 +670,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
 
           {/* Focused on one brand: keep the rest of the house visible
               as a compact list, because a portfolio manager narrowing
-              to Mirinda has not stopped owning the other three. */}
+              to Brand C has not stopped owning the other three. */}
           {focusBrand && (
             <div className="flex min-w-0 flex-col rounded-lg border border-line bg-surface p-6 sm:col-span-1 lg:col-span-2">
               <h3 className="vm-label">The rest of the portfolio</h3>

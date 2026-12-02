@@ -72,7 +72,7 @@ export default function DotPlot({
   format?: (value: number) => string;
   referenceLabel?: string;
   /* Names the filled dot in the legend line, when a row has a reference
-     too ("Pepsi" against "Rest of category"). */
+     too ("Brand A" against "Rest of category"). */
   valueLabel?: string;
   height?: number;
 }) {

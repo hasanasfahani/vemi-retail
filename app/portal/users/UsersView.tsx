@@ -118,7 +118,7 @@ function Users({ view }: { view: MarketView }) {
 
       <Card
         title="Users"
-        lead="Everyone with access to the Pepsi Iraq workspace, and what each is carrying."
+        lead="Everyone with access to the Sample Beverages workspace, and what each is carrying."
         padded={false}
         action={
           <Button size="sm" iconStart={<Icon name="plus" size={16} />} onClick={() => setInviting(true)}>

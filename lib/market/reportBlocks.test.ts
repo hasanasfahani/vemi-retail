@@ -36,9 +36,9 @@ const SCOPES: [string, Filters][] = [
   ["one governorate", { ...EMPTY_FILTERS, governorates: ["karbala"] }],
   ["one channel", { ...EMPTY_FILTERS, channels: ["kiosk"] }],
   ["a governorate and a channel", { ...EMPTY_FILTERS, governorates: ["karbala"], channels: ["kiosk"] }],
-  ["one brand", { ...EMPTY_FILTERS, brands: ["pepsi"] }],
-  ["one rival brand", { ...EMPTY_FILTERS, brands: ["coca-cola"] }],
-  ["one SKU", { ...EMPTY_FILTERS, skus: ["sku-pepsi-500-pet"] }],
+  ["one brand", { ...EMPTY_FILTERS, brands: ["brand-a"] }],
+  ["one rival brand", { ...EMPTY_FILTERS, brands: ["competitor-x"] }],
+  ["one SKU", { ...EMPTY_FILTERS, skus: ["sku-brand-a-500-pet"] }],
   ["a combination that reaches nothing", {
     ...EMPTY_FILTERS,
     governorates: ["karbala"],
@@ -92,7 +92,7 @@ describe("a comparison is not a comparison with five of six brands removed", () 
      asserted. */
 
   it("drops brand and SKU for the blocks that compare brands", () => {
-    const narrow: Filters = { ...EMPTY_FILTERS, brands: ["pepsi"], skus: ["sku-pepsi-500-pet"] };
+    const narrow: Filters = { ...EMPTY_FILTERS, brands: ["brand-a"], skus: ["sku-brand-a-500-pet"] };
     for (const block of BLOCKS.filter((b) => b.ignoresBrandFilter)) {
       const out = scopeForBlock(block, narrow);
       expect(out.brands, block.id).toEqual([]);
@@ -101,9 +101,9 @@ describe("a comparison is not a comparison with five of six brands removed", () 
   });
 
   it("keeps brand and SKU for every other block", () => {
-    const narrow: Filters = { ...EMPTY_FILTERS, brands: ["pepsi"], skus: ["sku-pepsi-500-pet"] };
+    const narrow: Filters = { ...EMPTY_FILTERS, brands: ["brand-a"], skus: ["sku-brand-a-500-pet"] };
     for (const block of BLOCKS.filter((b) => !b.ignoresBrandFilter)) {
-      expect(scopeForBlock(block, narrow).brands, block.id).toEqual(["pepsi"]);
+      expect(scopeForBlock(block, narrow).brands, block.id).toEqual(["brand-a"]);
     }
   });
 
@@ -116,7 +116,7 @@ describe("a comparison is not a comparison with five of six brands removed", () 
       governorates: ["basra"],
       channels: ["kiosk"],
       retailers: ["Independent"],
-      brands: ["pepsi"],
+      brands: ["brand-a"],
       skus: [],
     };
     for (const block of BLOCKS) {

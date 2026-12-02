@@ -16,7 +16,7 @@
 
    A BASELINE IS NEVER A STORED NUMBER. It is recomputed from the
    issue records every time, which is what lets a SKU filter move it:
-   filter to Pepsi 500ml and the baseline, the follow-up and the change
+   filter to Brand A 500ml and the baseline, the follow-up and the change
    all have to describe that SKU. A stored 84.2% cannot do that, and an
    implementation that stores one will look right until somebody
    filters.

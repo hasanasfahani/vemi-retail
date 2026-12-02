@@ -50,8 +50,8 @@ export type BrandRow = {
 /* ---------- like-for-like pricing ----------
 
    A brand's raw average price is a mix figure, not a price position.
-   Pepsi carries a 2.25L bottle no rival sells; averaging it in put
-   Pepsi at a 116 index and Coca-Cola at 94, which reads as "Pepsi is
+   Brand A carries a 2.25L bottle no rival sells; averaging it in put
+   Brand A at a 116 index and Competitor X at 94, which reads as "Brand A is
    16% more expensive" when the two brands are within a few dinars on
    every pack they both sell. That is a mix effect wearing a price
    label, and it would have sent someone into a pricing conversation

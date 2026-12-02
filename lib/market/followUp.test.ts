@@ -69,7 +69,7 @@ describe("issue records", () => {
     const issues = issuesFor(sep, "posm");
     const stocking = new Set(
       sep.cells
-        .filter((c) => c.state === "in-stock" && c.skuId.startsWith("pepsi"))
+        .filter((c) => c.state === "in-stock" && c.skuId.startsWith("brand-a"))
         .map((c) => c.posId)
     );
     for (const issue of issues) expect(stocking.has(issue.posId)).toBe(true);
@@ -136,7 +136,7 @@ describe("matched cohorts", () => {
     /* §18: filter to one line and the baseline, the follow-up and the
        change all have to describe that line. A stored baseline cannot
        do this, which is why none is stored. */
-    const sku = "pepsi-pet-500";
+    const sku = "brand-a-pet-500";
     const sepSku = applyFilters({ ...EMPTY_FILTERS, skus: [sku] }, current);
     const octSku = applyFilters({ ...EMPTY_FILTERS, month: "2026-10", skus: [sku] }, octRaw);
     const filtered = compareCohort(
@@ -187,7 +187,7 @@ describe("results across a hierarchy", () => {
 
 describe("status, kept apart from result", () => {
   const request = {
-    id: "r", kpi: "availability", brandId: "pepsi", originMonth: "2026-09",
+    id: "r", kpi: "availability", brandId: "brand-a", originMonth: "2026-09",
     cycle: "2026-10", createdAt: "2026-09-22", posIds: ["a", "b", "c"], issueIds: [],
   } as FollowUpRequest;
 
@@ -231,7 +231,7 @@ describe("storage and seeding", () => {
   it("carries only the outlets the active filter selected", () => {
     /* §4 — narrow to one SKU on the Performance page and the request
        must contain only the outlets with a gap on that SKU. */
-    const sku = "pepsi-pet-500";
+    const sku = "brand-a-pet-500";
     const filtered = applyFilters({ ...EMPTY_FILTERS, skus: [sku] }, current);
     const issues = issuesFor(filtered, "availability");
     const request = createRequest({
@@ -263,10 +263,10 @@ describe("gap reports", () => {
   it("carries the filter it was downloaded under", () => {
     /* A file that quietly differs from the screen wins the argument in
        somebody's inbox a week later. */
-    const filtered = applyFilters({ ...EMPTY_FILTERS, skus: ["pepsi-pet-500"] }, current);
+    const filtered = applyFilters({ ...EMPTY_FILTERS, skus: ["brand-a-pet-500"] }, current);
     const issues = issuesFor(filtered, "availability");
     const csv = gapReportCsv(issues, "availability", filtered, sep);
-    expect(csv).not.toContain("Pepsi 1L");
+    expect(csv).not.toContain("Brand A 1L");
     expect(csv.split("\n").length).toBeLessThan(
       gapReportCsv(issuesFor(sep, "availability"), "availability", sep, sep).split("\n").length
     );

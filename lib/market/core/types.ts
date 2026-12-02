@@ -197,7 +197,7 @@ export type PriceReading = {
 export type PosmReading = { posId: string; typeId: string; present: boolean };
 
 /* What a brand was DOING at an outlet, as opposed to what it held.
-   Observed per brand, not per SKU: an auditor records that Coca-Cola
+   Observed per brand, not per SKU: an auditor records that Competitor X
    is running something here, not that a particular can is. */
 export type PromoReading = {
   posId: string;

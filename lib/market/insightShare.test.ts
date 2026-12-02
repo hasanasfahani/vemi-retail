@@ -34,10 +34,10 @@ describe("sharing a finding", () => {
 
   it("escapes the subject, so a headline with an ampersand survives", () => {
     const mail = mailtoFor(
-      { ...insight, headline: "Coca-Cola & 7UP hold 40%" },
+      { ...insight, headline: "Competitor X & Brand B hold 40%" },
       view.month,
       "http://x"
     );
-    expect(mail).toContain("Coca-Cola%20%26%207UP");
+    expect(mail).toContain("Competitor%20X%20%26%20Brand%20B");
   });
 });

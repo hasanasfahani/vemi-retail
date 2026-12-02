@@ -10,7 +10,7 @@
    field team spends a day.
 
    Whatever the page was filtered to is what the request carries: narrow
-   to Pepsi 500ml in Baghdad and the request is Pepsi 500ml in Baghdad. */
+   to Brand A 500ml in Baghdad and the request is Brand A 500ml in Baghdad. */
 
 import { LOCALE, count } from "@/lib/format";
 import { useMemo, useState } from "react";

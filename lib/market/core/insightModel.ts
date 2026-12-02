@@ -571,7 +571,7 @@ export const byPriority = (a: DecisionInsight, b: DecisionInsight) => {
    THE TOP OF THE LIST
 
    Priority alone produces a repetitive board. Ranked straight, the
-   September panel opens with three consecutive "3 Pepsi lines empty at
+   September panel opens with three consecutive "3 Brand A lines empty at
    <outlet>" cards: the same rule, the same severity, three different
    street names, and nothing a reader learns from the second and third
    that they did not learn from the first.

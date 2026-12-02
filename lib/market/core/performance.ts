@@ -172,7 +172,7 @@ export function availability(view: MarketView) {
       const listed = listedGrid.get(key);
       return listed ? Math.round(((gapGrid.get(key) ?? 0) / listed) * 1000) / 10 : null;
     },
-    /* "Pepsi 500ml accounts for 38% of detected Pepsi OOS cases" — the
+    /* "Brand A 500ml accounts for 38% of detected Brand A OOS cases" — the
        brief's own sentence, computed rather than written. */
     worstSku: worst
       ? { ...worst, shareOfGaps: pct(worst.out, totalGaps) }

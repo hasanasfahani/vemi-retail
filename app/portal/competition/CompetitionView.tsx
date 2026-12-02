@@ -116,7 +116,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
   const scopeName =
     view.filters.governorates.length === 1 ? governorateName(view.filters.governorates[0]) : contract.country;
   /* The headline compares brands and "Shelf battle" compares the whole
-     portfolio, and both are true at once: Pepsi trails Coca-Cola while
+     portfolio, and both are true at once: Brand A trails Competitor X while
      the portfolio out-shelves it. Each sentence names what it compares,
      or the page reads as contradicting itself (docs/PORTAL-UX-PLAN.md T5). */
   const headline = leader.isClient
@@ -534,7 +534,7 @@ function ScoreCard({ row, leader, month }: { row: BrandRow; leader: BrandRow; mo
               style={brandSwatch(row.id)}
               aria-hidden
             />
-            {/* Words never split: "Coca-Cola" broke at its hyphen beside
+            {/* Words never split: "Competitor X" broke at its hyphen beside
                 the "Category leader" pill. */}
             <h3 className="text-lg font-semibold text-text">
               {row.name.split(" ").map((word, i) => (

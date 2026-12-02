@@ -140,7 +140,7 @@ export default function KitView() {
         />
         <ChartCard
           title="Shelf share by governorate"
-          soWhat="Your share trails Coca-Cola in every governorate; Basra has the widest gap at 11 pts."
+          soWhat="Your share trails Competitor X in every governorate; Basra has the widest gap at 11 pts."
           howToRead="Each row is a governorate. Violet is your portfolio, Ink the key competitor, Slate all others."
           asOf="As of 26 Sep"
           base="742 outlets"

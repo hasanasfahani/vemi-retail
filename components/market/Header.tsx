@@ -239,8 +239,8 @@ function Chip({ label, onRemove }: { label: string; onRemove: () => void }) {
 function Notifications() {
   const container = usePortalContainer();
   const items = [
-    { band: "critical", title: "Pepsi 500ml out of stock in 91 audited outlets", when: "2h ago" },
-    { band: "attention", title: "Coca-Cola gained shelf share in Basra", when: "Yesterday" },
+    { band: "critical", title: "Brand A 500ml out of stock in 91 audited outlets", when: "2h ago" },
+    { band: "attention", title: "Competitor X gained shelf share in Basra", when: "Yesterday" },
     { band: "average", title: "September audit is 74% complete", when: "Yesterday" },
     { band: "strong", title: "12 flagged outlets were revisited and verified", when: "3 days ago" },
   ] as const;

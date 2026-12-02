@@ -44,7 +44,7 @@ export default function PricingTab({ view }: { view: MarketView }) {
   );
   /* Compliance per LINE, for the baseline a per-SKU watch stores. The
      tab's headline compliance is the client's whole book, and pinning
-     that against a Coca-Cola row would record a number describing a
+     that against a Competitor X row would record a number describing a
      different brand. */
   const complianceBySku = useMemo(() => {
     const held = new Map<string, { n: number; ok: number }>();

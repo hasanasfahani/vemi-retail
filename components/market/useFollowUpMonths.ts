@@ -9,8 +9,8 @@
 
    Each month comes as a PAIR: the filtered view, and the same month
    without the brand and SKU filters. Shelf share needs the second one
-   for its denominator — filtered to Pepsi, the client would hold 100%
-   of a fixture containing only Pepsi. */
+   for its denominator — filtered to Brand A, the client would hold 100%
+   of a fixture containing only Brand A. */
 
 import { useEffect, useMemo, useState } from "react";
 import { cachedMonth, current, loadMonth } from "@/lib/market";

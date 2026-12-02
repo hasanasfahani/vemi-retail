@@ -44,10 +44,10 @@ export default function BrandHealthCard({
     <>
       <div className="flex items-start justify-between gap-2">
         {/* The brand's role sits under its name rather than beside it:
-            sharing the row, it truncated "Pepsi" to "Pe…" at 1280. Every
+            sharing the row, it truncated "Brand A" to "Pe…" at 1280. Every
             card carries one, so the scores line up across the row. The
             name wraps to two lines rather than truncating (plan D5): it
-            is what identifies the card, and "Pepsi Black Z…" did not. */}
+            is what identifies the card, and "Brand A Black Z…" did not. */}
         <span className="min-w-0">
           <span className="flex min-w-0 items-start gap-2">
             <span

@@ -84,9 +84,9 @@ export function pickOneOutlet(current: RawMonth, market: Market): number {
    one-word one. Spread across different rows, the way real data mixes
    them, rather than stacked on the first. */
 const WORST_BRANDS: Record<string, string> = {
-  "mountain-dew": "Mountain Dew Code Red Zero Sugar",
-  "7up": "7UP Free",
-  "rc-cola": "آر سي كولا",
+  "brand-d": "Brand D Extra Citrus Zero Sugar",
+  "brand-b": "Brand B Free",
+  "competitor-y": "آر سي كولا",
 };
 
 const WORST_RETAILER: [string, string] = ["Al Rasheed", "Al Rasheed Hypermarkets & General Trading Co."];
@@ -119,7 +119,7 @@ function worstMarket(m: Market): Market {
   });
   return {
     ...m,
-    contract: { ...m.contract, client: "Baghdad Soft Drinks Industries Company" },
+    contract: { ...m.contract, client: "Sample Beverages Industries Company" },
     brands,
     skus,
     pos,

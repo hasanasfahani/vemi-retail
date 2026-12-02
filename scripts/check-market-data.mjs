@@ -6,8 +6,8 @@
    contradicts.
 
    The second is specific to a demo built from a brief. The brief
-   asserts a dozen concrete facts — "Pepsi 500ml is unavailable in 42
-   POS", "Coca-Cola gained 4.2 points in Basra" — and a generator that
+   asserts a dozen concrete facts — "Brand A 500ml is unavailable in 42
+   POS", "Competitor X gained 4.2 points in Basra" — and a generator that
    produces beautiful data telling a DIFFERENT story is worse than no
    generator, because the narrative and the numbers would quietly
    disagree in front of a client. So the narrative is asserted too.
@@ -88,12 +88,12 @@ const total = [...facings.values()].reduce((a, b) => a + b, 0);
 const share = (b) => ((facings.get(b) ?? 0) / total) * 100;
 
 near("On-shelf availability", mean(2), 87, 1, "%");
-near("Share of shelf (Pepsi)", share("pepsi"), 34, 1, "%");
+near("Share of shelf (Brand A)", share("brand-a"), 34, 1, "%");
 near("Assortment compliance", mean(4), 81, 1, "%");
 near("Price compliance", mean(5), 92, 1, "%");
 near("POSM compliance", mean(6), 68, 1.5, "%");
 near("Execution score", mean(1), 82, 1, "/100");
-near("Coca-Cola share of shelf", share("coca-cola"), 39, 1, "%");
+near("Competitor X share of shelf", share("competitor-x"), 39, 1, "%");
 
 console.log("\nFOLLOW-UP AUDITS");
 {
@@ -125,8 +125,8 @@ console.log("\nFOLLOW-UP AUDITS");
 
 console.log("\nTHE BRIEF'S NARRATIVE");
 /* The brief states "unavailable in 42 audited POS" AND "38% of
-   detected Pepsi OOS cases". At 742 POS and 87% availability those
-   cannot both hold — 38% of ~347 Pepsi gaps is ~132, not 42 — so the
+   detected Brand A OOS cases". At 742 POS and 87% availability those
+   cannot both hold — 38% of ~347 Brand A gaps is ~132, not 42 — so the
    brief's own two figures disagree by roughly 3x.
 
    Resolved the way the client asked: every figure on screen is derived
@@ -134,7 +134,7 @@ console.log("\nTHE BRIEF'S NARRATIVE");
    asserted here is the CLAIM the brief makes rather than the number it
    guessed — that 500ml is the worst of the client's SKUs, which is the
    thing the whole demo narrative hangs on. */
-const p500 = market.skus.findIndex((s) => s.id === "pepsi-pet-500");
+const p500 = market.skus.findIndex((s) => s.id === "brand-a-pet-500");
 const p500Oos = cur.oos.filter((o) => o[1] === p500).length;
 const clientOos = cur.oos.filter((o) => sku(o[1]).brandId === CLIENT.id);
 
@@ -150,20 +150,20 @@ const ranked = [...rateBySku.entries()]
   .map(([si, e]) => ({ id: si, rate: e.oos / e.listed }))
   .sort((a, b) => b.rate - a.rate);
 
-check("Pepsi 500ml is the worst client SKU for availability",
+check("Brand A 500ml is the worst client SKU for availability",
   ranked[0].id === p500,
-  `${(ranked[0].rate * 100).toFixed(1)}% OOS — ${p500Oos} POS, ${((p500Oos / clientOos.length) * 100).toFixed(0)}% of Pepsi gaps`);
+  `${(ranked[0].rate * 100).toFixed(1)}% OOS — ${p500Oos} POS, ${((p500Oos / clientOos.length) * 100).toFixed(0)}% of Brand A gaps`);
 check("its lead over the next SKU is visible, not a rounding artefact",
   ranked[0].rate - ranked[1].rate > 0.03,
   `+${((ranked[0].rate - ranked[1].rate) * 100).toFixed(1)}pt over ${sku(ranked[1].id).name}`);
 
-/* "Coca-Cola gained +4.2pp of shelf share in Basra" */
+/* "Competitor X gained +4.2pp of shelf share in Basra" */
 const basra = trends.byGovernorate.basra;
-near("Coca-Cola gain in Basra, Apr → Sep",
-  basra[basra.length - 1].brandShare["coca-cola"] - basra[0].brandShare["coca-cola"],
+near("Competitor X gain in Basra, Apr → Sep",
+  basra[basra.length - 1].brandShare["competitor-x"] - basra[0].brandShare["competitor-x"],
   4.2, 3.5, "pp");
 
-/* "POSM is missing in 64 POS despite Pepsi being available" */
+/* "POSM is missing in 64 POS despite Brand A being available" */
 const posmByPos = new Map();
 for (const [pi, , present] of cur.posm) {
   const e = posmByPos.get(pi) ?? { n: 0, missing: 0 };
@@ -173,7 +173,7 @@ for (const [pi, , present] of cur.posm) {
 const noPosm = [...posmByPos.values()].filter((e) => e.missing === e.n).length;
 near("POS with no POSM at all", noPosm, 64, 40);
 
-/* "Pepsi shelf share below 25% in high-volume Baghdad supermarkets" */
+/* "Brand A shelf share below 25% in high-volume Baghdad supermarkets" */
 const bagSuper = new Set(
   market.pos.map((p, i) => [p, i]).filter(([p]) => p.governorateId === "baghdad" && p.channel === "supermarket").map(([, i]) => i)
 );
@@ -185,13 +185,13 @@ for (const [pi, si, state, f] of cur.matrix) {
   perPos.set(pi, e);
 }
 const weak = [...perPos.values()].filter((e) => e.all && (e.mine / e.all) * 100 < 25).length;
-near("Baghdad supermarkets under 25% Pepsi share", weak, 31, 22);
+near("Baghdad supermarkets under 25% Brand A share", weak, 31, 22);
 
-/* "Pepsi 500ml: RRP 750, average observed 770, compliance 91%" */
+/* "Brand A 500ml: RRP 750, average observed 770, compliance 91%" */
 const p500Prices = cur.prices.filter((p) => p[1] === p500).map((p) => p[2]);
-near("Pepsi 500ml average shelf price",
+near("Brand A 500ml average shelf price",
   p500Prices.reduce((a, b) => a + b, 0) / p500Prices.length, 770, 25, " IQD");
-near("Pepsi 500ml price compliance",
+near("Brand A 500ml price compliance",
   (p500Prices.filter((v) => Math.abs(v - 750) / 750 <= 0.05).length / p500Prices.length) * 100,
   91, 6, "%");
 
@@ -199,8 +199,8 @@ near("Pepsi 500ml price compliance",
 check("POSM is the worst-performing KPI",
   mean(6) < mean(2) && mean(6) < mean(4) && mean(6) < mean(5),
   `POSM ${mean(6).toFixed(0)}% vs availability ${mean(2).toFixed(0)}%`);
-check("Coca-Cola leads Pepsi on shelf", share("coca-cola") > share("pepsi"),
-  `${share("coca-cola").toFixed(1)}% vs ${share("pepsi").toFixed(1)}%`);
+check("Competitor X leads Brand A on shelf", share("competitor-x") > share("brand-a"),
+  `${share("competitor-x").toFixed(1)}% vs ${share("brand-a").toFixed(1)}%`);
 check("execution has declined across the half",
   trends.core[0].score > trends.core[trends.core.length - 1].score,
   `core panel ${trends.core[0].score} → ${trends.core[trends.core.length - 1].score}`);

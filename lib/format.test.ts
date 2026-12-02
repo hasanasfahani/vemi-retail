@@ -33,10 +33,10 @@ describe("count", () => {
 
 describe("possessive", () => {
   it("adds 's to a name that does not end in s", () => {
-    expect(possessive("Pepsi")).toBe("Pepsi's");
+    expect(possessive("Brand A")).toBe("Brand A's");
   });
 
   it("adds only an apostrophe to a name ending in s", () => {
-    expect(possessive("Baghdad Soft Drinks")).toBe("Baghdad Soft Drinks'");
+    expect(possessive("Sample Beverages")).toBe("Sample Beverages'");
   });
 });

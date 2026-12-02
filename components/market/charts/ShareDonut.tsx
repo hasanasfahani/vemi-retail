@@ -37,7 +37,7 @@ export default function ShareDonut({
   size?: number;
   centerLabel?: string;
   centerValue?: string;
-  /* "brand" keys colour to the brand id, so Pepsi is the same colour in
+  /* "brand" keys colour to the brand id, so Brand A is the same colour in
      every chart; "category" assigns from the fixed sequence. */
   palette?: "brand" | "category";
 }) {

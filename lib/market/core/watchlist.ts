@@ -336,7 +336,7 @@ export function watchValue(watch: Watch, view: MarketView): number | null {
     /* `promos` carries a row per brand per audited outlet; the boolean
        on it says whether one was actually running. Counting the rows
        instead of the true ones counted every audited door as promoting
-       — Coca-Cola read 35.4% against the scoreboard's 28.2%. */
+       — Competitor X read 35.4% against the scoreboard's 28.2%. */
     const promoting = new Set(
       view.promos
         .filter((p) => ids.has(p.posId) && p.brandId === brandId && p.promo)

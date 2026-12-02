@@ -69,7 +69,7 @@ export default function GapBars({
                   as punctuation at the end of each row. */}
               {row.watch && <span className="shrink-0">{row.watch}</span>}
               {/* The name wraps rather than truncates: it is how the reader
-                  identifies the row, and "Coca-…" / "Mount…" were cut with
+                  identifies the row, and "Competit…" / "Bran…" were cut with
                   room to spare (docs/PORTAL-UX-PLAN.md C7). */}
               <span className="min-w-[6.5rem] flex-1 break-words text-sm leading-5 text-text">
                 {row.label}

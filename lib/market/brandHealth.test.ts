@@ -19,7 +19,7 @@ describe("the composite", () => {
   it("covers every brand the company owns, and nobody else's", () => {
     expect(rows.length).toBe(portfolioBrands.length);
     for (const row of rows) expect(isPortfolio(row.brandId)).toBe(true);
-    expect(rows.some((r) => r.brandId === "coca-cola")).toBe(false);
+    expect(rows.some((r) => r.brandId === "competitor-x")).toBe(false);
   });
 
   it("weights the five components exactly as the execution score does", () => {
@@ -49,10 +49,10 @@ describe("the composite", () => {
   });
 
   it("does not punish a brand for being small", () => {
-    /* The whole reason shelf is scored as conversion. Against Pepsi's
-       40% par, Mountain Dew's 4% share would score 10 and drag its
+    /* The whole reason shelf is scored as conversion. Against Brand A's
+       40% par, Brand D's 4% share would score 10 and drag its
        composite to a number that describes size, not health. */
-    const dew = rows.find((r) => r.brandId === "mountain-dew")!;
+    const dew = rows.find((r) => r.brandId === "brand-d")!;
     const shelf = dew.components.find((c) => c.id === "shelfShare")!;
     expect(dew.share).toBeLessThan(10);
     expect(shelf.score).toBeGreaterThan(dew.share * 2);

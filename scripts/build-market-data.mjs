@@ -1,5 +1,5 @@
 /* ============================================================
-   VEMI MARKET DATA — Pepsi Iraq, 1,000 POS, six cities, six months.
+   VEMI MARKET DATA — Brand A Iraq, 1,000 POS, six cities, six months.
 
    Replaces the Erbil-only builder. The geography here is GENERIC:
    nothing knows the name of a city, every rule reads city → district →
@@ -42,9 +42,9 @@ function normal(mean = 0, sd = 1) {
 /* ---------------- the contract ---------------- */
 
 const CONTRACT = {
-  client: "Baghdad Soft Drinks Company",
-  clientShort: "Baghdad Soft Drinks",
-  brand: "Pepsi",
+  client: "Sample Beverages Company",
+  clientShort: "Sample Beverages",
+  brand: "Brand A",
   country: "Iraq",
   category: "Soft Drinks",
   currency: "IQD",
@@ -217,17 +217,17 @@ const CHANNELS = [
 
 /* Named chains give the retailer filter something real to group by;
    the rest are independents, which is how this trade actually looks. */
-const RETAILERS = ["Miral", "Family Mall", "Carrefour", "Al Rasheed", "City Center", "Independent"];
+const RETAILERS = ["Chain A", "Chain B", "Chain C", "Chain D", "Chain E", "Independent"];
 
 /* ---------------- brands and range ---------------- */
 
 const BRANDS = [
-  { id: "pepsi", name: "Pepsi", owner: "Baghdad Soft Drinks", client: true, strength: 0.94 },
-  { id: "coca-cola", name: "Coca-Cola", owner: "Coca-Cola Iraq", client: false, strength: 0.95 },
-  { id: "7up", name: "7UP", owner: "Baghdad Soft Drinks", client: false, strength: 0.80 },
-  { id: "mirinda", name: "Mirinda", owner: "Baghdad Soft Drinks", client: false, strength: 0.76 },
-  { id: "mountain-dew", name: "Mountain Dew", owner: "Baghdad Soft Drinks", client: false, strength: 0.62 },
-  { id: "rc-cola", name: "RC Cola", owner: "RC Bottling Iraq", client: false, strength: 0.55 },
+  { id: "brand-a", name: "Brand A", owner: "Sample Beverages", client: true, strength: 0.94 },
+  { id: "competitor-x", name: "Competitor X", owner: "Competitor X Co.", client: false, strength: 0.95 },
+  { id: "brand-b", name: "Brand B", owner: "Sample Beverages", client: false, strength: 0.80 },
+  { id: "brand-c", name: "Brand C", owner: "Sample Beverages", client: false, strength: 0.76 },
+  { id: "brand-d", name: "Brand D", owner: "Sample Beverages", client: false, strength: 0.62 },
+  { id: "competitor-y", name: "Competitor Y", owner: "Competitor Y Co.", client: false, strength: 0.55 },
 ];
 
 const PACKS = {
@@ -238,12 +238,12 @@ const PACKS = {
   "pet-2250": { label: "2.25L PET", rrp: 2000, cooler: false },
 };
 
-/* Pepsi's six, per the brief. Rivals carry a comparable range so shelf
+/* Brand A's six, per the brief. Rivals carry a comparable range so shelf
    share is a fair contest rather than an artefact of listing counts. */
 const CLIENT_PACKS = ["can-250", "can-330", "pet-500", "pet-1000", "pet-2250"];
 const SKUS = [];
 for (const brand of BRANDS) {
-  const packs = brand.id === "pepsi" ? CLIENT_PACKS : CLIENT_PACKS.slice(0, 4);
+  const packs = brand.id === "brand-a" ? CLIENT_PACKS : CLIENT_PACKS.slice(0, 4);
   for (const pack of packs) {
     SKUS.push({
       id: `${brand.id}-${pack}`,
@@ -254,13 +254,13 @@ for (const brand of BRANDS) {
     });
   }
 }
-/* Pepsi Zero — a sixth Pepsi SKU with its own listing story, which is
+/* Brand A Zero — a sixth Brand A SKU with its own listing story, which is
    what makes the assortment matrix worth looking at. */
 SKUS.push({
-  id: "pepsi-zero-330",
-  brandId: "pepsi",
+  id: "brand-a-zero-330",
+  brandId: "brand-a",
   pack: "can-330",
-  name: "Pepsi Zero 330ml",
+  name: "Brand A Zero 330ml",
   rrp: 750,
 });
 
@@ -292,7 +292,7 @@ console.log("constants loaded:",
   Object.values(DISTRICTS).flat().length, "districts ·",
   BRANDS.length, "brands ·",
   SKUS.length, "SKUs ·",
-  CLIENT_SKUS.length, "Pepsi SKUs");
+  CLIENT_SKUS.length, "Brand A SKUs");
 
 /* ------------------------------------------------------------------
    THE UNIVERSE — 1,000 outlets, distributed by city and channel.
@@ -460,7 +460,7 @@ for (const p of POS) {
     const odds =
       brand.strength *
       (0.417 + channel.share * 0.4 + channel.size * 0.055) *
-      (sku.id === "pepsi-zero-330" ? 0.55 : 1) * // the newest line, thinnest range
+      (sku.id === "brand-a-zero-330" ? 0.55 : 1) * // the newest line, thinnest range
       (sku.pack === "pet-2250" ? 0.84 : 1) *
       brandBias.get(`${p.id}|${brand.id}`);
     baseListed.set(`${p.id}|${sku.id}`, pick(clamp(0.05, 0.97, odds)));
@@ -468,10 +468,10 @@ for (const p of POS) {
 }
 
 /* Shelf weight per brand — calibrated to the market the brief
-   describes: Pepsi 34% of shelf against Coca-Cola at 39%. */
+   describes: Brand A 34% of shelf against Competitor X at 39%. */
 const SHELF_WEIGHT = {
-  pepsi: 0.265, "coca-cola": 0.372, "7up": 0.125,
-  mirinda: 0.102, "mountain-dew": 0.060, "rc-cola": 0.054,
+  "brand-a": 0.265, "competitor-x": 0.372, "brand-b": 0.125,
+  "brand-c": 0.102, "brand-d": 0.060, "competitor-y": 0.054,
 };
 
 /* Required range and POSM by channel — what "compliance" is measured
@@ -490,10 +490,10 @@ const requiredPosm = (channelId) =>
    Movement card has nothing to point at. The brief's narrative is
    specific, so the drift is too:
 
-     · Coca-Cola has been taking shelf all half, hardest in Basra,
+     · Competitor X has been taking shelf all half, hardest in Basra,
        where the brief puts them at 35% → 42% in supermarkets
-     · Pepsi has been giving it up at the same rate
-     · Pepsi 500ml's availability has been deteriorating — it is the
+     · Brand A has been giving it up at the same rate
+     · Brand A 500ml's availability has been deteriorating — it is the
        SKU the whole demo narrative hangs on
      · POSM has drifted down and is the worst-performing KPI
 
@@ -516,23 +516,23 @@ const MONTH_INDEX = Object.fromEntries(MONTHS.map((m, i) => [m.id, i]));
 const progress = (monthId) => MONTH_INDEX[monthId] / MONTH_INDEX[CURRENT];
 
 /* Where each brand stands in each city, independent of time. The
-   brief puts Baghdad at Pepsi 31% / Coca-Cola 41% against a national
-   34 / 39 — the capital is where Pepsi is weakest on shelf, and that
+   brief puts Baghdad at Brand A 31% / Competitor X 41% against a national
+   34 / 39 — the capital is where Brand A is weakest on shelf, and that
    is the whole basis of its "31 Baghdad supermarkets" insight. */
 const CITY_SHELF = {
-  baghdad: { pepsi: 0.86, "coca-cola": 1.10 },
-  basra: { pepsi: 0.95, "coca-cola": 1.06 },
+  baghdad: { "brand-a": 0.86, "competitor-x": 1.10 },
+  basra: { "brand-a": 0.95, "competitor-x": 1.06 },
 };
 
 function shelfDrift(monthId, brandId, cityId) {
   const t = progress(monthId);
   const place = CITY_SHELF[cityId]?.[brandId] ?? 1;
-  if (brandId === "coca-cola") {
+  if (brandId === "competitor-x") {
     /* Basra is where the brief says the swing happened. */
     const gain = cityId === "basra" ? 0.13 : 0.055;
     return place * (1 - gain * (1 - t));
   }
-  if (brandId === "pepsi") {
+  if (brandId === "brand-a") {
     const loss = cityId === "basra" ? 0.09 : 0.04;
     return place * (1 + loss * (1 - t));
   }
@@ -554,15 +554,15 @@ function shelfDrift(monthId, brandId, cityId) {
    position around it.
 ------------------------------------------------------------------ */
 const BRAND_PRICE = {
-  pepsi: 1,
-  "coca-cola": 1.005,   // shoulder to shoulder with the client
-  "7up": 0.975,
-  mirinda: 0.97,
-  "mountain-dew": 0.99,
-  "rc-cola": 0.9,       // the value challenger, and it shows on shelf
+  "brand-a": 1,
+  "competitor-x": 1.005,   // shoulder to shoulder with the client
+  "brand-b": 0.975,
+  "brand-c": 0.97,
+  "brand-d": 0.99,
+  "competitor-y": 0.9,       // the value challenger, and it shows on shelf
 };
 
-/* Pepsi 500ml has been emptying more often as the half went on. */
+/* Brand A 500ml has been emptying more often as the half went on. */
 function oosDrift(monthId, sku) {
   const t = progress(monthId);
   return sku.pack === "pet-500" && sku.brandId === CLIENT.id ? 1 - 0.3 * (1 - t) : 1;
@@ -577,7 +577,7 @@ const posmDrift = (monthId) => 1 + 0.16 * (1 - progress(monthId));
    A real audit records these — a gondola end, a price flash, a branded
    chiller by the till — and the brief asks the Competition page to
    report them. They are observed per BRAND per outlet, not per SKU:
-   an auditor notes that Coca-Cola is running something here, not that
+   an auditor notes that Competitor X is running something here, not that
    a particular can is.
 
    Drawn from their own random stream, for the same reason placement
@@ -585,7 +585,7 @@ const posmDrift = (monthId) => 1 + 0.16 * (1 - progress(monthId));
    and sharing the main generator would have shifted every later draw
    and moved numbers the checks are tuned against.
 
-   The drift is the brief's story told a second way. Coca-Cola's
+   The drift is the brief's story told a second way. Competitor X's
    activity has climbed hard through the half and hardest in Basra —
    which is where its shelf gain shows up. A competitor taking shelf
    without visible activity behind it would be a market nobody could
@@ -596,14 +596,14 @@ const promoPick = (p) => promoRand() < p;
 
 /* Baseline share of audited outlets running something, per brand. */
 const PROMO_BASE = {
-  pepsi: 0.22, "coca-cola": 0.26, "7up": 0.12,
-  mirinda: 0.10, "mountain-dew": 0.07, "rc-cola": 0.06,
+  "brand-a": 0.22, "competitor-x": 0.26, "brand-b": 0.12,
+  "brand-c": 0.10, "brand-d": 0.07, "competitor-y": 0.06,
 };
 
 function promoRate(monthId, brandId, cityId) {
   const t = progress(monthId);
   const base = PROMO_BASE[brandId] ?? 0.08;
-  if (brandId === "coca-cola") {
+  if (brandId === "competitor-x") {
     /* From roughly half its September level in April, and steeper in
        Basra, where the shelf swing happened. */
     const climb = cityId === "basra" ? 0.62 : 0.3;
@@ -800,7 +800,7 @@ function visitFor(monthId, pos) {
       : 0;
 
     const position = inStock
-      ? (pick(brand.client ? 0.42 : brand.id === "coca-cola" ? 0.55 : 0.3)
+      ? (pick(brand.client ? 0.42 : brand.id === "competitor-x" ? 0.55 : 0.3)
           ? "eye" : pick(0.5) ? "upper" : "lower")
       : null;
 
@@ -1045,11 +1045,11 @@ const totalFacings = [...facingsByBrand.values()].reduce((a, b) => a + b, 0);
 console.log(`\n--- September 2026, ${cur.audited.length} POS audited ---`);
 console.log(`  Execution score        ${Math.round(avg(cur.scores.map((s) => s[1])))} / 100   (target 82)`);
 console.log(`  On-shelf availability  ${avg(cur.scores.map((s) => s[2])).toFixed(1)}%   (target 87)`);
-console.log(`  Share of shelf         ${((facingsByBrand.get("pepsi") / totalFacings) * 100).toFixed(1)}%   (target 34)`);
+console.log(`  Share of shelf         ${((facingsByBrand.get("brand-a") / totalFacings) * 100).toFixed(1)}%   (target 34)`);
 console.log(`  Assortment compliance  ${avg(cur.scores.map((s) => s[4])).toFixed(1)}%   (target 81)`);
 console.log(`  Price compliance       ${avg(cur.scores.map((s) => s[5])).toFixed(1)}%   (target 92)`);
 console.log(`  POSM compliance        ${avg(cur.scores.map((s) => s[6])).toFixed(1)}%   (target 68)`);
-console.log(`  Coca-Cola share        ${((facingsByBrand.get("coca-cola") / totalFacings) * 100).toFixed(1)}%   (target 39)`);
+console.log(`  Competitor X share        ${((facingsByBrand.get("competitor-x") / totalFacings) * 100).toFixed(1)}%   (target 39)`);
 
 /* ------------------------------------------------------------------
    TRENDS — six months, pre-aggregated.

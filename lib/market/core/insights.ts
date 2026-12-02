@@ -156,7 +156,7 @@ export const THRESHOLDS = {
 
   /* A client SKU's distribution against the median of same-pack rivals.
      Observed: five of six client SKUs lead their pack peers by 9–14pt;
-     the exception is Pepsi Zero 330ml, 16.8pt BEHIND the peer median
+     the exception is Brand A Zero 330ml, 16.8pt BEHIND the peer median
      for 330ml cans. Sized so that one lone laggard is a warning and
      something twice as bad would be critical. Packs with no rival
      entry are skipped: "60pt ahead of nobody" is not a finding. */
@@ -164,7 +164,7 @@ export const THRESHOLDS = {
 
   /* The top rival's share of facings at outlets where the client is
      out of stock — who is standing in the space.
-     Observed: Coca-Cola 59.4% of contested facings, then 7UP 16.3%.
+     Observed: Competitor X 59.4% of contested facings, then Brand B 16.3%.
      With six brands, even split is 20%, so 30% is already a one-name
      story and 45% is dominance. */
   r4RivalSubstitution: { criticalSharePct: 45, warningSharePct: 30 },
@@ -215,14 +215,14 @@ export const THRESHOLDS = {
      month-over-month competitor card would therefore be manufacturing
      signal from panel noise every single month.
 
-     Over the half the picture is real: Coca-Cola +4.7pt in Basra
+     Over the half the picture is real: Competitor X +4.7pt in Basra
      against that city's 4.63pt floor. That is the one city movement
      this dataset can honestly claim, and the rule claims exactly it. */
   r14Movement: { windowMonths: 6, minPt: 1 },
 
   /* A single client SKU out of stock across the market, counted only
      where it is actually listed.
-     Observed: Pepsi 500ml PET is empty in 91 of the outlets that list
+     Observed: Brand A 500ml PET is empty in 91 of the outlets that list
      it — by far the worst, with 250ml Can next at 52. */
   r15SkuStockout: { warningOutlets: 40, criticalOutlets: 75 },
 
@@ -275,7 +275,7 @@ export const THRESHOLDS = {
 
      Observed listing rates across the 742-outlet panel: 1L PET 70.5%,
      500ml PET 69.7%, 250ml Can 68.9%, 330ml Can 67.5%, 2.25L PET 60.0%,
-     Pepsi Zero 330ml 41.5%. The range clusters tightly between 60 and
+     Brand A Zero 330ml 41.5%. The range clusters tightly between 60 and
      71 with one clear outlier below, so the bar is set at 60 — five
      lines in, the tail line out. A 70 bar would have admitted a single
      SKU and left nothing for it to be missing alongside. */
@@ -616,7 +616,7 @@ function r3DistributionGap(ctx: RuleCtx): RawInsight[] {
    R4 · who stands in the client's empty space
 
    At outlets where the client is out of stock, whose facings fill the
-   fixture. A shopper who came for Pepsi and left with something else
+   fixture. A shopper who came for Brand A and left with something else
    is the real cost of a stockout, and this names which competitor
    collected it.
 ================================================================== */
@@ -645,8 +645,8 @@ function r4RivalSubstitution(ctx: RuleCtx): RawInsight[] {
   const [topId, topFacings] = ranked[0];
   const share = pct(topFacings, all);
   if (share < THRESHOLDS.r4RivalSubstitution.warningSharePct) return [];
-  /* Portfolio stablemates are not substitution — a shopper taking 7UP
-     when Pepsi is out keeps the money inside Baghdad Soft Drinks. */
+  /* Portfolio stablemates are not substitution — a shopper taking Brand B
+     when Brand A is out keeps the money inside Sample Beverages. */
   if (portfolioBrands.some((b) => b.id === topId)) return [];
 
   const rival = brands.find((b) => b.id === topId)!;

@@ -16,7 +16,7 @@
    with plausible-looking labels.
 
    Packs are drawn in the portal's brand series colours (plan D2), not
-   in Pepsi blue and Coca-Cola red: a reader matching this shelf to the
+   in Brand A blue and Competitor X red: a reader matching this shelf to the
    charts beside it needs the same colour to mean the same brand. Gaps
    are an Ink dashed outline with their label, never red. */
 

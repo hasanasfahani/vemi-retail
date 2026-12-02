@@ -114,7 +114,7 @@ export function componentDetail(
      only ever put 10 points into the composite, so it looks like the
      smallest contributor even when it is nearly full, while shelf
      share can be a third of the way to par and still contribute more.
-     For Mountain Dew that flagged POSM as the weak spot while the card
+     For Brand D that flagged POSM as the weak spot while the card
      beside it named shelf share — the popover and the card disagreeing
      about the same brand. Lost points is the measure that matches what
      "main gap" means everywhere else. */

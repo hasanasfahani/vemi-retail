@@ -60,28 +60,28 @@
       "price": 93.1,
       "posm": 76.2,
       "brandShare": {
-        "pepsi": 36.4,
-        "coca-cola": 36.6,
-        "7up": 10.9,
-        "mirinda": 8.7,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.3
+        "brand-a": 36.4,
+        "competitor-x": 36.6,
+        "brand-b": 10.9,
+        "brand-c": 8.7,
+        "brand-d": 4.1,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 26.5,
-        "coca-cola": 21.9,
-        "7up": 15.3,
-        "mirinda": 11.7,
-        "mountain-dew": 8.1,
-        "rc-cola": 5.5
+        "brand-a": 26.5,
+        "competitor-x": 21.9,
+        "brand-b": 15.3,
+        "brand-c": 11.7,
+        "brand-d": 8.1,
+        "competitor-y": 5.5
       },
       "displayShare": {
-        "pepsi": 7.7,
-        "coca-cola": 6.6,
-        "7up": 5,
-        "mirinda": 4.1,
-        "mountain-dew": 2.2,
-        "rc-cola": 3
+        "brand-a": 7.7,
+        "competitor-x": 6.6,
+        "brand-b": 5,
+        "brand-c": 4.1,
+        "brand-d": 2.2,
+        "competitor-y": 3
       }
     },
     {
@@ -94,28 +94,28 @@
       "price": 91.7,
       "posm": 76.4,
       "brandShare": {
-        "pepsi": 36.3,
-        "coca-cola": 37.2,
-        "7up": 10.6,
-        "mirinda": 8.7,
-        "mountain-dew": 4,
-        "rc-cola": 3.2
+        "brand-a": 36.3,
+        "competitor-x": 37.2,
+        "brand-b": 10.6,
+        "brand-c": 8.7,
+        "brand-d": 4,
+        "competitor-y": 3.2
       },
       "promoShare": {
-        "pepsi": 27,
-        "coca-cola": 23.9,
-        "7up": 12.7,
-        "mirinda": 10.9,
-        "mountain-dew": 9.2,
-        "rc-cola": 5.5
+        "brand-a": 27,
+        "competitor-x": 23.9,
+        "brand-b": 12.7,
+        "brand-c": 10.9,
+        "brand-d": 9.2,
+        "competitor-y": 5.5
       },
       "displayShare": {
-        "pepsi": 7.2,
-        "coca-cola": 6.1,
-        "7up": 3.9,
-        "mirinda": 3.2,
-        "mountain-dew": 1.3,
-        "rc-cola": 2.6
+        "brand-a": 7.2,
+        "competitor-x": 6.1,
+        "brand-b": 3.9,
+        "brand-c": 3.2,
+        "brand-d": 1.3,
+        "competitor-y": 2.6
       }
     },
     {
@@ -128,28 +128,28 @@
       "price": 91.5,
       "posm": 72.8,
       "brandShare": {
-        "pepsi": 35.7,
-        "coca-cola": 37.7,
-        "7up": 10.7,
-        "mirinda": 8.5,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.3
+        "brand-a": 35.7,
+        "competitor-x": 37.7,
+        "brand-b": 10.7,
+        "brand-c": 8.5,
+        "brand-d": 4.1,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 24.9,
-        "coca-cola": 24.7,
-        "7up": 14.1,
-        "mirinda": 10.5,
-        "mountain-dew": 8.6,
-        "rc-cola": 7.2
+        "brand-a": 24.9,
+        "competitor-x": 24.7,
+        "brand-b": 14.1,
+        "brand-c": 10.5,
+        "brand-d": 8.6,
+        "competitor-y": 7.2
       },
       "displayShare": {
-        "pepsi": 7.2,
-        "coca-cola": 7.4,
-        "7up": 4.2,
-        "mirinda": 2.5,
-        "mountain-dew": 1.7,
-        "rc-cola": 1.1
+        "brand-a": 7.2,
+        "competitor-x": 7.4,
+        "brand-b": 4.2,
+        "brand-c": 2.5,
+        "brand-d": 1.7,
+        "competitor-y": 1.1
       }
     },
     {
@@ -162,28 +162,28 @@
       "price": 92.2,
       "posm": 72.6,
       "brandShare": {
-        "pepsi": 34.6,
-        "coca-cola": 39,
-        "7up": 10.6,
-        "mirinda": 8.5,
-        "mountain-dew": 4,
-        "rc-cola": 3.3
+        "brand-a": 34.6,
+        "competitor-x": 39,
+        "brand-b": 10.6,
+        "brand-c": 8.5,
+        "brand-d": 4,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 25.9,
-        "coca-cola": 26.6,
-        "7up": 11.7,
-        "mirinda": 10.6,
-        "mountain-dew": 8.4,
-        "rc-cola": 5.5
+        "brand-a": 25.9,
+        "competitor-x": 26.6,
+        "brand-b": 11.7,
+        "brand-c": 10.6,
+        "brand-d": 8.4,
+        "competitor-y": 5.5
       },
       "displayShare": {
-        "pepsi": 8.9,
-        "coca-cola": 9.7,
-        "7up": 3.5,
-        "mirinda": 3.1,
-        "mountain-dew": 2.6,
-        "rc-cola": 1.9
+        "brand-a": 8.9,
+        "competitor-x": 9.7,
+        "brand-b": 3.5,
+        "brand-c": 3.1,
+        "brand-d": 2.6,
+        "competitor-y": 1.9
       }
     },
     {
@@ -196,28 +196,28 @@
       "price": 91.9,
       "posm": 70.4,
       "brandShare": {
-        "pepsi": 34.6,
-        "coca-cola": 38.8,
-        "7up": 10.6,
-        "mirinda": 8.6,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.3
+        "brand-a": 34.6,
+        "competitor-x": 38.8,
+        "brand-b": 10.6,
+        "brand-c": 8.6,
+        "brand-d": 4.1,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 25,
-        "coca-cola": 27.4,
-        "7up": 14.7,
-        "mirinda": 12.6,
-        "mountain-dew": 9.4,
-        "rc-cola": 7.6
+        "brand-a": 25,
+        "competitor-x": 27.4,
+        "brand-b": 14.7,
+        "brand-c": 12.6,
+        "brand-d": 9.4,
+        "competitor-y": 7.6
       },
       "displayShare": {
-        "pepsi": 8.4,
-        "coca-cola": 8.5,
-        "7up": 4.8,
-        "mirinda": 4,
-        "mountain-dew": 2.7,
-        "rc-cola": 2
+        "brand-a": 8.4,
+        "competitor-x": 8.5,
+        "brand-b": 4.8,
+        "brand-c": 4,
+        "brand-d": 2.7,
+        "competitor-y": 2
       }
     },
     {
@@ -230,28 +230,28 @@
       "price": 92.1,
       "posm": 67.8,
       "brandShare": {
-        "pepsi": 34,
-        "coca-cola": 38.6,
-        "7up": 11.1,
-        "mirinda": 8.8,
-        "mountain-dew": 4,
-        "rc-cola": 3.4
+        "brand-a": 34,
+        "competitor-x": 38.6,
+        "brand-b": 11.1,
+        "brand-c": 8.8,
+        "brand-d": 4,
+        "competitor-y": 3.4
       },
       "promoShare": {
-        "pepsi": 23.6,
-        "coca-cola": 28.2,
-        "7up": 16.8,
-        "mirinda": 9.8,
-        "mountain-dew": 7.8,
-        "rc-cola": 6.9
+        "brand-a": 23.6,
+        "competitor-x": 28.2,
+        "brand-b": 16.8,
+        "brand-c": 9.8,
+        "brand-d": 7.8,
+        "competitor-y": 6.9
       },
       "displayShare": {
-        "pepsi": 7.4,
-        "coca-cola": 9.3,
-        "7up": 3.8,
-        "mirinda": 3.2,
-        "mountain-dew": 2.7,
-        "rc-cola": 1.5
+        "brand-a": 7.4,
+        "competitor-x": 9.3,
+        "brand-b": 3.8,
+        "brand-c": 3.2,
+        "brand-d": 2.7,
+        "competitor-y": 1.5
       }
     },
     {
@@ -264,28 +264,28 @@
       "price": 91.4,
       "posm": 67,
       "brandShare": {
-        "pepsi": 33.9,
-        "coca-cola": 39.7,
-        "7up": 10.4,
-        "mirinda": 8.5,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.3
+        "brand-a": 33.9,
+        "competitor-x": 39.7,
+        "brand-b": 10.4,
+        "brand-c": 8.5,
+        "brand-d": 4.1,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 25.5,
-        "coca-cola": 34.3,
-        "7up": 14,
-        "mirinda": 11.9,
-        "mountain-dew": 8.6,
-        "rc-cola": 6.7
+        "brand-a": 25.5,
+        "competitor-x": 34.3,
+        "brand-b": 14,
+        "brand-c": 11.9,
+        "brand-d": 8.6,
+        "competitor-y": 6.7
       },
       "displayShare": {
-        "pepsi": 10.1,
-        "coca-cola": 10.1,
-        "7up": 4.9,
-        "mirinda": 3.2,
-        "mountain-dew": 2.4,
-        "rc-cola": 1.5
+        "brand-a": 10.1,
+        "competitor-x": 10.1,
+        "brand-b": 4.9,
+        "brand-c": 3.2,
+        "brand-d": 2.4,
+        "competitor-y": 1.5
       }
     },
     {
@@ -298,28 +298,28 @@
       "price": 93,
       "posm": 66.4,
       "brandShare": {
-        "pepsi": 33.8,
-        "coca-cola": 39,
-        "7up": 10.8,
-        "mirinda": 8.8,
-        "mountain-dew": 4.2,
-        "rc-cola": 3.4
+        "brand-a": 33.8,
+        "competitor-x": 39,
+        "brand-b": 10.8,
+        "brand-c": 8.8,
+        "brand-d": 4.2,
+        "competitor-y": 3.4
       },
       "promoShare": {
-        "pepsi": 25.6,
-        "coca-cola": 35.6,
-        "7up": 13,
-        "mirinda": 13.3,
-        "mountain-dew": 9.3,
-        "rc-cola": 7.4
+        "brand-a": 25.6,
+        "competitor-x": 35.6,
+        "brand-b": 13,
+        "brand-c": 13.3,
+        "brand-d": 9.3,
+        "competitor-y": 7.4
       },
       "displayShare": {
-        "pepsi": 9.1,
-        "coca-cola": 10.5,
-        "7up": 3.5,
-        "mirinda": 3.5,
-        "mountain-dew": 1.9,
-        "rc-cola": 3.5
+        "brand-a": 9.1,
+        "competitor-x": 10.5,
+        "brand-b": 3.5,
+        "brand-c": 3.5,
+        "brand-d": 1.9,
+        "competitor-y": 3.5
       }
     }
   ],
@@ -334,28 +334,28 @@
       "price": 91.9,
       "posm": 77.1,
       "brandShare": {
-        "pepsi": 37,
-        "coca-cola": 35.9,
-        "7up": 10.7,
-        "mirinda": 8.9,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.4
+        "brand-a": 37,
+        "competitor-x": 35.9,
+        "brand-b": 10.7,
+        "brand-c": 8.9,
+        "brand-d": 4.1,
+        "competitor-y": 3.4
       },
       "promoShare": {
-        "pepsi": 26.5,
-        "coca-cola": 21.5,
-        "7up": 13.5,
-        "mirinda": 10,
-        "mountain-dew": 9.5,
-        "rc-cola": 5.3
+        "brand-a": 26.5,
+        "competitor-x": 21.5,
+        "brand-b": 13.5,
+        "brand-c": 10,
+        "brand-d": 9.5,
+        "competitor-y": 5.3
       },
       "displayShare": {
-        "pepsi": 7.5,
-        "coca-cola": 7,
-        "7up": 4.5,
-        "mirinda": 5,
-        "mountain-dew": 2.8,
-        "rc-cola": 3.8
+        "brand-a": 7.5,
+        "competitor-x": 7,
+        "brand-b": 4.5,
+        "brand-c": 5,
+        "brand-d": 2.8,
+        "competitor-y": 3.8
       }
     },
     {
@@ -368,28 +368,28 @@
       "price": 91.7,
       "posm": 77.7,
       "brandShare": {
-        "pepsi": 36.4,
-        "coca-cola": 36.9,
-        "7up": 10.2,
-        "mirinda": 9.1,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.3
+        "brand-a": 36.4,
+        "competitor-x": 36.9,
+        "brand-b": 10.2,
+        "brand-c": 9.1,
+        "brand-d": 4.1,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 29.5,
-        "coca-cola": 23.5,
-        "7up": 13,
-        "mirinda": 11.8,
-        "mountain-dew": 9.3,
-        "rc-cola": 5
+        "brand-a": 29.5,
+        "competitor-x": 23.5,
+        "brand-b": 13,
+        "brand-c": 11.8,
+        "brand-d": 9.3,
+        "competitor-y": 5
       },
       "displayShare": {
-        "pepsi": 8.5,
-        "coca-cola": 4.8,
-        "7up": 3.5,
-        "mirinda": 4.3,
-        "mountain-dew": 1.3,
-        "rc-cola": 2.3
+        "brand-a": 8.5,
+        "competitor-x": 4.8,
+        "brand-b": 3.5,
+        "brand-c": 4.3,
+        "brand-d": 1.3,
+        "competitor-y": 2.3
       }
     },
     {
@@ -402,28 +402,28 @@
       "price": 92,
       "posm": 72.6,
       "brandShare": {
-        "pepsi": 35.8,
-        "coca-cola": 37,
-        "7up": 10.6,
-        "mirinda": 9.1,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.4
+        "brand-a": 35.8,
+        "competitor-x": 37,
+        "brand-b": 10.6,
+        "brand-c": 9.1,
+        "brand-d": 4.1,
+        "competitor-y": 3.4
       },
       "promoShare": {
-        "pepsi": 24.3,
-        "coca-cola": 25.5,
-        "7up": 15.3,
-        "mirinda": 11.8,
-        "mountain-dew": 9.3,
-        "rc-cola": 5.5
+        "brand-a": 24.3,
+        "competitor-x": 25.5,
+        "brand-b": 15.3,
+        "brand-c": 11.8,
+        "brand-d": 9.3,
+        "competitor-y": 5.5
       },
       "displayShare": {
-        "pepsi": 7,
-        "coca-cola": 7.3,
-        "7up": 4.5,
-        "mirinda": 3.5,
-        "mountain-dew": 1.5,
-        "rc-cola": 1.3
+        "brand-a": 7,
+        "competitor-x": 7.3,
+        "brand-b": 4.5,
+        "brand-c": 3.5,
+        "brand-d": 1.5,
+        "competitor-y": 1.3
       }
     },
     {
@@ -436,28 +436,28 @@
       "price": 92.7,
       "posm": 73.2,
       "brandShare": {
-        "pepsi": 34.9,
-        "coca-cola": 38.7,
-        "7up": 10.3,
-        "mirinda": 8.8,
-        "mountain-dew": 4,
-        "rc-cola": 3.4
+        "brand-a": 34.9,
+        "competitor-x": 38.7,
+        "brand-b": 10.3,
+        "brand-c": 8.8,
+        "brand-d": 4,
+        "competitor-y": 3.4
       },
       "promoShare": {
-        "pepsi": 27.8,
-        "coca-cola": 27.5,
-        "7up": 10,
-        "mirinda": 10,
-        "mountain-dew": 9.3,
-        "rc-cola": 6
+        "brand-a": 27.8,
+        "competitor-x": 27.5,
+        "brand-b": 10,
+        "brand-c": 10,
+        "brand-d": 9.3,
+        "competitor-y": 6
       },
       "displayShare": {
-        "pepsi": 8.3,
-        "coca-cola": 11.8,
-        "7up": 3.3,
-        "mirinda": 3.5,
-        "mountain-dew": 3.8,
-        "rc-cola": 2.3
+        "brand-a": 8.3,
+        "competitor-x": 11.8,
+        "brand-b": 3.3,
+        "brand-c": 3.5,
+        "brand-d": 3.8,
+        "competitor-y": 2.3
       }
     },
     {
@@ -470,28 +470,28 @@
       "price": 91.9,
       "posm": 73.4,
       "brandShare": {
-        "pepsi": 34.6,
-        "coca-cola": 38.6,
-        "7up": 10.4,
-        "mirinda": 8.9,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.3
+        "brand-a": 34.6,
+        "competitor-x": 38.6,
+        "brand-b": 10.4,
+        "brand-c": 8.9,
+        "brand-d": 4.1,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 28,
-        "coca-cola": 29.3,
-        "7up": 15.5,
-        "mirinda": 14,
-        "mountain-dew": 11,
-        "rc-cola": 7.5
+        "brand-a": 28,
+        "competitor-x": 29.3,
+        "brand-b": 15.5,
+        "brand-c": 14,
+        "brand-d": 11,
+        "competitor-y": 7.5
       },
       "displayShare": {
-        "pepsi": 8.5,
-        "coca-cola": 8.8,
-        "7up": 5,
-        "mirinda": 4.8,
-        "mountain-dew": 3,
-        "rc-cola": 1.8
+        "brand-a": 8.5,
+        "competitor-x": 8.8,
+        "brand-b": 5,
+        "brand-c": 4.8,
+        "brand-d": 3,
+        "competitor-y": 1.8
       }
     },
     {
@@ -504,28 +504,28 @@
       "price": 92.2,
       "posm": 68.6,
       "brandShare": {
-        "pepsi": 34.1,
-        "coca-cola": 39.1,
-        "7up": 10.5,
-        "mirinda": 9,
-        "mountain-dew": 4,
-        "rc-cola": 3.4
+        "brand-a": 34.1,
+        "competitor-x": 39.1,
+        "brand-b": 10.5,
+        "brand-c": 9,
+        "brand-d": 4,
+        "competitor-y": 3.4
       },
       "promoShare": {
-        "pepsi": 23,
-        "coca-cola": 29.5,
-        "7up": 16.5,
-        "mirinda": 7.5,
-        "mountain-dew": 8,
-        "rc-cola": 6.8
+        "brand-a": 23,
+        "competitor-x": 29.5,
+        "brand-b": 16.5,
+        "brand-c": 7.5,
+        "brand-d": 8,
+        "competitor-y": 6.8
       },
       "displayShare": {
-        "pepsi": 8.5,
-        "coca-cola": 11,
-        "7up": 3.5,
-        "mirinda": 4,
-        "mountain-dew": 3,
-        "rc-cola": 2.5
+        "brand-a": 8.5,
+        "competitor-x": 11,
+        "brand-b": 3.5,
+        "brand-c": 4,
+        "brand-d": 3,
+        "competitor-y": 2.5
       }
     },
     {
@@ -538,28 +538,28 @@
       "price": 91.4,
       "posm": 66.9,
       "brandShare": {
-        "pepsi": 34.4,
-        "coca-cola": 39.2,
-        "7up": 10.3,
-        "mirinda": 8.8,
-        "mountain-dew": 4,
-        "rc-cola": 3.3
+        "brand-a": 34.4,
+        "competitor-x": 39.2,
+        "brand-b": 10.3,
+        "brand-c": 8.8,
+        "brand-d": 4,
+        "competitor-y": 3.3
       },
       "promoShare": {
-        "pepsi": 24.3,
-        "coca-cola": 32.8,
-        "7up": 13.3,
-        "mirinda": 12,
-        "mountain-dew": 8.3,
-        "rc-cola": 6.8
+        "brand-a": 24.3,
+        "competitor-x": 32.8,
+        "brand-b": 13.3,
+        "brand-c": 12,
+        "brand-d": 8.3,
+        "competitor-y": 6.8
       },
       "displayShare": {
-        "pepsi": 9.5,
-        "coca-cola": 11,
-        "7up": 4.5,
-        "mirinda": 3.8,
-        "mountain-dew": 2.3,
-        "rc-cola": 1.3
+        "brand-a": 9.5,
+        "competitor-x": 11,
+        "brand-b": 4.5,
+        "brand-c": 3.8,
+        "brand-d": 2.3,
+        "competitor-y": 1.3
       }
     },
     {
@@ -572,28 +572,28 @@
       "price": 92.9,
       "posm": 66.2,
       "brandShare": {
-        "pepsi": 33.8,
-        "coca-cola": 39.2,
-        "7up": 10.8,
-        "mirinda": 8.8,
-        "mountain-dew": 4.1,
-        "rc-cola": 3.4
+        "brand-a": 33.8,
+        "competitor-x": 39.2,
+        "brand-b": 10.8,
+        "brand-c": 8.8,
+        "brand-d": 4.1,
+        "competitor-y": 3.4
       },
       "promoShare": {
-        "pepsi": 25.8,
-        "coca-cola": 36.3,
-        "7up": 12.5,
-        "mirinda": 14,
-        "mountain-dew": 9.3,
-        "rc-cola": 7.8
+        "brand-a": 25.8,
+        "competitor-x": 36.3,
+        "brand-b": 12.5,
+        "brand-c": 14,
+        "brand-d": 9.3,
+        "competitor-y": 7.8
       },
       "displayShare": {
-        "pepsi": 9,
-        "coca-cola": 11,
-        "7up": 3.5,
-        "mirinda": 3,
-        "mountain-dew": 1.8,
-        "rc-cola": 3.8
+        "brand-a": 9,
+        "competitor-x": 11,
+        "brand-b": 3.5,
+        "brand-c": 3,
+        "brand-d": 1.8,
+        "competitor-y": 3.8
       }
     }
   ],
@@ -609,28 +609,28 @@
         "price": 93.9,
         "posm": 76.4,
         "brandShare": {
-          "pepsi": 33.5,
-          "coca-cola": 39.3,
-          "7up": 11.3,
-          "mirinda": 8.6,
-          "mountain-dew": 4,
-          "rc-cola": 3.4
+          "brand-a": 33.5,
+          "competitor-x": 39.3,
+          "brand-b": 11.3,
+          "brand-c": 8.6,
+          "brand-d": 4,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 26,
-          "coca-cola": 24.2,
-          "7up": 14.1,
-          "mirinda": 11.3,
-          "mountain-dew": 9.8,
-          "rc-cola": 4.9
+          "brand-a": 26,
+          "competitor-x": 24.2,
+          "brand-b": 14.1,
+          "brand-c": 11.3,
+          "brand-d": 9.8,
+          "competitor-y": 4.9
         },
         "displayShare": {
-          "pepsi": 9.5,
-          "coca-cola": 5.2,
-          "7up": 6.4,
-          "mirinda": 4.3,
-          "mountain-dew": 1.5,
-          "rc-cola": 2.8
+          "brand-a": 9.5,
+          "competitor-x": 5.2,
+          "brand-b": 6.4,
+          "brand-c": 4.3,
+          "brand-d": 1.5,
+          "competitor-y": 2.8
         }
       },
       {
@@ -643,28 +643,28 @@
         "price": 92.3,
         "posm": 75.9,
         "brandShare": {
-          "pepsi": 33.4,
-          "coca-cola": 38.9,
-          "7up": 11.6,
-          "mirinda": 8.8,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.2
+          "brand-a": 33.4,
+          "competitor-x": 38.9,
+          "brand-b": 11.6,
+          "brand-c": 8.8,
+          "brand-d": 4.1,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 26,
-          "coca-cola": 21.5,
-          "7up": 13.1,
-          "mirinda": 9.6,
-          "mountain-dew": 7.1,
-          "rc-cola": 4.5
+          "brand-a": 26,
+          "competitor-x": 21.5,
+          "brand-b": 13.1,
+          "brand-c": 9.6,
+          "brand-d": 7.1,
+          "competitor-y": 4.5
         },
         "displayShare": {
-          "pepsi": 7.1,
-          "coca-cola": 7.1,
-          "7up": 4.2,
-          "mirinda": 3.2,
-          "mountain-dew": 1.9,
-          "rc-cola": 3.5
+          "brand-a": 7.1,
+          "competitor-x": 7.1,
+          "brand-b": 4.2,
+          "brand-c": 3.2,
+          "brand-d": 1.9,
+          "competitor-y": 3.5
         }
       },
       {
@@ -677,28 +677,28 @@
         "price": 91.5,
         "posm": 73.8,
         "brandShare": {
-          "pepsi": 32.9,
-          "coca-cola": 40.4,
-          "7up": 11.2,
-          "mirinda": 8.3,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.2
+          "brand-a": 32.9,
+          "competitor-x": 40.4,
+          "brand-b": 11.2,
+          "brand-c": 8.3,
+          "brand-d": 4.1,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 27.5,
-          "coca-cola": 25.6,
-          "7up": 13,
-          "mirinda": 11.4,
-          "mountain-dew": 8.3,
-          "rc-cola": 8.6
+          "brand-a": 27.5,
+          "competitor-x": 25.6,
+          "brand-b": 13,
+          "brand-c": 11.4,
+          "brand-d": 8.3,
+          "competitor-y": 8.6
         },
         "displayShare": {
-          "pepsi": 7.4,
-          "coca-cola": 8.3,
-          "7up": 4,
-          "mirinda": 0.6,
-          "mountain-dew": 1.5,
-          "rc-cola": 0.6
+          "brand-a": 7.4,
+          "competitor-x": 8.3,
+          "brand-b": 4,
+          "brand-c": 0.6,
+          "brand-d": 1.5,
+          "competitor-y": 0.6
         }
       },
       {
@@ -711,28 +711,28 @@
         "price": 91.4,
         "posm": 72.2,
         "brandShare": {
-          "pepsi": 31.5,
-          "coca-cola": 41.8,
-          "7up": 11.4,
-          "mirinda": 8.2,
-          "mountain-dew": 3.9,
-          "rc-cola": 3.3
+          "brand-a": 31.5,
+          "competitor-x": 41.8,
+          "brand-b": 11.4,
+          "brand-c": 8.2,
+          "brand-d": 3.9,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 26.7,
-          "coca-cola": 28.2,
-          "7up": 11.7,
-          "mirinda": 11.3,
-          "mountain-dew": 5.8,
-          "rc-cola": 5.2
+          "brand-a": 26.7,
+          "competitor-x": 28.2,
+          "brand-b": 11.7,
+          "brand-c": 11.3,
+          "brand-d": 5.8,
+          "competitor-y": 5.2
         },
         "displayShare": {
-          "pepsi": 10.4,
-          "coca-cola": 10.1,
-          "7up": 3.1,
-          "mirinda": 3.1,
-          "mountain-dew": 1.5,
-          "rc-cola": 2.1
+          "brand-a": 10.4,
+          "competitor-x": 10.1,
+          "brand-b": 3.1,
+          "brand-c": 3.1,
+          "brand-d": 1.5,
+          "competitor-y": 2.1
         }
       },
       {
@@ -745,28 +745,28 @@
         "price": 91.3,
         "posm": 69.1,
         "brandShare": {
-          "pepsi": 32.6,
-          "coca-cola": 40.9,
-          "7up": 11,
-          "mirinda": 8.1,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.2
+          "brand-a": 32.6,
+          "competitor-x": 40.9,
+          "brand-b": 11,
+          "brand-c": 8.1,
+          "brand-d": 4.1,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 23.2,
-          "coca-cola": 21.3,
-          "7up": 14.8,
-          "mirinda": 12.6,
-          "mountain-dew": 8.1,
-          "rc-cola": 7.4
+          "brand-a": 23.2,
+          "competitor-x": 21.3,
+          "brand-b": 14.8,
+          "brand-c": 12.6,
+          "brand-d": 8.1,
+          "competitor-y": 7.4
         },
         "displayShare": {
-          "pepsi": 8.4,
-          "coca-cola": 8.7,
-          "7up": 5.2,
-          "mirinda": 3.9,
-          "mountain-dew": 2.3,
-          "rc-cola": 1.9
+          "brand-a": 8.4,
+          "competitor-x": 8.7,
+          "brand-b": 5.2,
+          "brand-c": 3.9,
+          "brand-d": 2.3,
+          "competitor-y": 1.9
         }
       },
       {
@@ -779,28 +779,28 @@
         "price": 91.8,
         "posm": 70.7,
         "brandShare": {
-          "pepsi": 31.3,
-          "coca-cola": 40.8,
-          "7up": 11.7,
-          "mirinda": 8.6,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.5
+          "brand-a": 31.3,
+          "competitor-x": 40.8,
+          "brand-b": 11.7,
+          "brand-c": 8.6,
+          "brand-d": 4.1,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 23.5,
-          "coca-cola": 26.5,
-          "7up": 17,
-          "mirinda": 11.3,
-          "mountain-dew": 10,
-          "rc-cola": 9.6
+          "brand-a": 23.5,
+          "competitor-x": 26.5,
+          "brand-b": 17,
+          "brand-c": 11.3,
+          "brand-d": 10,
+          "competitor-y": 9.6
         },
         "displayShare": {
-          "pepsi": 7.8,
-          "coca-cola": 8.3,
-          "7up": 1.7,
-          "mirinda": 2.6,
-          "mountain-dew": 1.7,
-          "rc-cola": 0.4
+          "brand-a": 7.8,
+          "competitor-x": 8.3,
+          "brand-b": 1.7,
+          "brand-c": 2.6,
+          "brand-d": 1.7,
+          "competitor-y": 0.4
         }
       },
       {
@@ -813,28 +813,28 @@
         "price": 91,
         "posm": 67,
         "brandShare": {
-          "pepsi": 31.7,
-          "coca-cola": 41.4,
-          "7up": 11,
-          "mirinda": 8.4,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.2
+          "brand-a": 31.7,
+          "competitor-x": 41.4,
+          "brand-b": 11,
+          "brand-c": 8.4,
+          "brand-d": 4.2,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 21.8,
-          "coca-cola": 34.9,
-          "7up": 16.5,
-          "mirinda": 9.7,
-          "mountain-dew": 7.8,
-          "rc-cola": 7.8
+          "brand-a": 21.8,
+          "competitor-x": 34.9,
+          "brand-b": 16.5,
+          "brand-c": 9.7,
+          "brand-d": 7.8,
+          "competitor-y": 7.8
         },
         "displayShare": {
-          "pepsi": 11.8,
-          "coca-cola": 9,
-          "7up": 3.7,
-          "mirinda": 3.4,
-          "mountain-dew": 3.4,
-          "rc-cola": 1.6
+          "brand-a": 11.8,
+          "competitor-x": 9,
+          "brand-b": 3.7,
+          "brand-c": 3.4,
+          "brand-d": 3.4,
+          "competitor-y": 1.6
         }
       },
       {
@@ -847,28 +847,28 @@
         "price": 94.6,
         "posm": 70.3,
         "brandShare": {
-          "pepsi": 30.6,
-          "coca-cola": 40.6,
-          "7up": 12.1,
-          "mirinda": 9,
-          "mountain-dew": 4.4,
-          "rc-cola": 3.3
+          "brand-a": 30.6,
+          "competitor-x": 40.6,
+          "brand-b": 12.1,
+          "brand-c": 9,
+          "brand-d": 4.4,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 27.9,
-          "coca-cola": 32.6,
-          "7up": 17.4,
-          "mirinda": 15.1,
-          "mountain-dew": 8.1,
-          "rc-cola": 10.5
+          "brand-a": 27.9,
+          "competitor-x": 32.6,
+          "brand-b": 17.4,
+          "brand-c": 15.1,
+          "brand-d": 8.1,
+          "competitor-y": 10.5
         },
         "displayShare": {
-          "pepsi": 10.5,
-          "coca-cola": 9.3,
-          "7up": 7,
-          "mirinda": 3.5,
-          "mountain-dew": 2.3,
-          "rc-cola": 5.8
+          "brand-a": 10.5,
+          "competitor-x": 9.3,
+          "brand-b": 7,
+          "brand-c": 3.5,
+          "brand-d": 2.3,
+          "competitor-y": 5.8
         }
       }
     ],
@@ -883,28 +883,28 @@
         "price": 92.6,
         "posm": 76.1,
         "brandShare": {
-          "pepsi": 37.7,
-          "coca-cola": 35.2,
-          "7up": 10.1,
-          "mirinda": 9.1,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.5
+          "brand-a": 37.7,
+          "competitor-x": 35.2,
+          "brand-b": 10.1,
+          "brand-c": 9.1,
+          "brand-d": 4.3,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 26.4,
-          "coca-cola": 15.1,
-          "7up": 13.8,
-          "mirinda": 11.3,
-          "mountain-dew": 8.8,
-          "rc-cola": 6.9
+          "brand-a": 26.4,
+          "competitor-x": 15.1,
+          "brand-b": 13.8,
+          "brand-c": 11.3,
+          "brand-d": 8.8,
+          "competitor-y": 6.9
         },
         "displayShare": {
-          "pepsi": 6.9,
-          "coca-cola": 6.3,
-          "7up": 4.4,
-          "mirinda": 4.4,
-          "mountain-dew": 2.5,
-          "rc-cola": 3.8
+          "brand-a": 6.9,
+          "competitor-x": 6.3,
+          "brand-b": 4.4,
+          "brand-c": 4.4,
+          "brand-d": 2.5,
+          "competitor-y": 3.8
         }
       },
       {
@@ -917,28 +917,28 @@
         "price": 92,
         "posm": 75.5,
         "brandShare": {
-          "pepsi": 37,
-          "coca-cola": 36.7,
-          "7up": 9.5,
-          "mirinda": 9.1,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.4
+          "brand-a": 37,
+          "competitor-x": 36.7,
+          "brand-b": 9.5,
+          "brand-c": 9.1,
+          "brand-d": 4.2,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 32.2,
-          "coca-cola": 24.8,
-          "7up": 12.8,
-          "mirinda": 10.1,
-          "mountain-dew": 15.4,
-          "rc-cola": 6.7
+          "brand-a": 32.2,
+          "competitor-x": 24.8,
+          "brand-b": 12.8,
+          "brand-c": 10.1,
+          "brand-d": 15.4,
+          "competitor-y": 6.7
         },
         "displayShare": {
-          "pepsi": 5.4,
-          "coca-cola": 8.1,
-          "7up": 5.4,
-          "mirinda": 3.4,
-          "mountain-dew": 1.3,
-          "rc-cola": 2
+          "brand-a": 5.4,
+          "competitor-x": 8.1,
+          "brand-b": 5.4,
+          "brand-c": 3.4,
+          "brand-d": 1.3,
+          "competitor-y": 2
         }
       },
       {
@@ -951,28 +951,28 @@
         "price": 91.3,
         "posm": 70.7,
         "brandShare": {
-          "pepsi": 37.3,
-          "coca-cola": 36.5,
-          "7up": 10,
-          "mirinda": 8.9,
-          "mountain-dew": 4,
-          "rc-cola": 3.3
+          "brand-a": 37.3,
+          "competitor-x": 36.5,
+          "brand-b": 10,
+          "brand-c": 8.9,
+          "brand-d": 4,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 25,
-          "coca-cola": 25,
-          "7up": 14.4,
-          "mirinda": 10.6,
-          "mountain-dew": 12.1,
-          "rc-cola": 6.8
+          "brand-a": 25,
+          "competitor-x": 25,
+          "brand-b": 14.4,
+          "brand-c": 10.6,
+          "brand-d": 12.1,
+          "competitor-y": 6.8
         },
         "displayShare": {
-          "pepsi": 9.1,
-          "coca-cola": 5.3,
-          "7up": 3.8,
-          "mirinda": 4.5,
-          "mountain-dew": 1.5,
-          "rc-cola": 0.8
+          "brand-a": 9.1,
+          "competitor-x": 5.3,
+          "brand-b": 3.8,
+          "brand-c": 4.5,
+          "brand-d": 1.5,
+          "competitor-y": 0.8
         }
       },
       {
@@ -985,28 +985,28 @@
         "price": 93.4,
         "posm": 72.1,
         "brandShare": {
-          "pepsi": 36,
-          "coca-cola": 37.8,
-          "7up": 9.6,
-          "mirinda": 8.9,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.4
+          "brand-a": 36,
+          "competitor-x": 37.8,
+          "brand-b": 9.6,
+          "brand-c": 8.9,
+          "brand-d": 4.2,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 23,
-          "coca-cola": 30.9,
-          "7up": 15.8,
-          "mirinda": 10.1,
-          "mountain-dew": 9.4,
-          "rc-cola": 5.8
+          "brand-a": 23,
+          "competitor-x": 30.9,
+          "brand-b": 15.8,
+          "brand-c": 10.1,
+          "brand-d": 9.4,
+          "competitor-y": 5.8
         },
         "displayShare": {
-          "pepsi": 7.9,
-          "coca-cola": 10.8,
-          "7up": 4.3,
-          "mirinda": 4.3,
-          "mountain-dew": 2.2,
-          "rc-cola": 1.4
+          "brand-a": 7.9,
+          "competitor-x": 10.8,
+          "brand-b": 4.3,
+          "brand-c": 4.3,
+          "brand-d": 2.2,
+          "competitor-y": 1.4
         }
       },
       {
@@ -1019,28 +1019,28 @@
         "price": 92.7,
         "posm": 69.7,
         "brandShare": {
-          "pepsi": 35.3,
-          "coca-cola": 38.4,
-          "7up": 9.6,
-          "mirinda": 9.1,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.4
+          "brand-a": 35.3,
+          "competitor-x": 38.4,
+          "brand-b": 9.6,
+          "brand-c": 9.1,
+          "brand-d": 4.2,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 26.1,
-          "coca-cola": 33.8,
-          "7up": 14,
-          "mirinda": 12.1,
-          "mountain-dew": 7.6,
-          "rc-cola": 7
+          "brand-a": 26.1,
+          "competitor-x": 33.8,
+          "brand-b": 14,
+          "brand-c": 12.1,
+          "brand-d": 7.6,
+          "competitor-y": 7
         },
         "displayShare": {
-          "pepsi": 7,
-          "coca-cola": 8.3,
-          "7up": 3.2,
-          "mirinda": 3.8,
-          "mountain-dew": 6.4,
-          "rc-cola": 1.9
+          "brand-a": 7,
+          "competitor-x": 8.3,
+          "brand-b": 3.2,
+          "brand-c": 3.8,
+          "brand-d": 6.4,
+          "competitor-y": 1.9
         }
       },
       {
@@ -1053,28 +1053,28 @@
         "price": 92.1,
         "posm": 66.1,
         "brandShare": {
-          "pepsi": 33.8,
-          "coca-cola": 39.9,
-          "7up": 10.5,
-          "mirinda": 9,
-          "mountain-dew": 3.7,
-          "rc-cola": 3.1
+          "brand-a": 33.8,
+          "competitor-x": 39.9,
+          "brand-b": 10.5,
+          "brand-c": 9,
+          "brand-d": 3.7,
+          "competitor-y": 3.1
         },
         "promoShare": {
-          "pepsi": 25.4,
-          "coca-cola": 36.2,
-          "7up": 16.2,
-          "mirinda": 12.3,
-          "mountain-dew": 6.2,
-          "rc-cola": 4.6
+          "brand-a": 25.4,
+          "competitor-x": 36.2,
+          "brand-b": 16.2,
+          "brand-c": 12.3,
+          "brand-d": 6.2,
+          "competitor-y": 4.6
         },
         "displayShare": {
-          "pepsi": 5.4,
-          "coca-cola": 8.5,
-          "7up": 7.7,
-          "mirinda": 4.6,
-          "mountain-dew": 4.6,
-          "rc-cola": 1.5
+          "brand-a": 5.4,
+          "competitor-x": 8.5,
+          "brand-b": 7.7,
+          "brand-c": 4.6,
+          "brand-d": 4.6,
+          "competitor-y": 1.5
         }
       },
       {
@@ -1087,28 +1087,28 @@
         "price": 91.3,
         "posm": 67,
         "brandShare": {
-          "pepsi": 33.1,
-          "coca-cola": 41.1,
-          "7up": 9.8,
-          "mirinda": 8.6,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.3
+          "brand-a": 33.1,
+          "competitor-x": 41.1,
+          "brand-b": 9.8,
+          "brand-c": 8.6,
+          "brand-d": 4.1,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 26.9,
-          "coca-cola": 44.8,
-          "7up": 11.7,
-          "mirinda": 14.5,
-          "mountain-dew": 9,
-          "rc-cola": 6.2
+          "brand-a": 26.9,
+          "competitor-x": 44.8,
+          "brand-b": 11.7,
+          "brand-c": 14.5,
+          "brand-d": 9,
+          "competitor-y": 6.2
         },
         "displayShare": {
-          "pepsi": 4.8,
-          "coca-cola": 20,
-          "7up": 5.5,
-          "mirinda": 4.1,
-          "mountain-dew": 3.4,
-          "rc-cola": 0.7
+          "brand-a": 4.8,
+          "competitor-x": 20,
+          "brand-b": 5.5,
+          "brand-c": 4.1,
+          "brand-d": 3.4,
+          "competitor-y": 0.7
         }
       },
       {
@@ -1121,28 +1121,28 @@
         "price": 91.1,
         "posm": 67.4,
         "brandShare": {
-          "pepsi": 30.8,
-          "coca-cola": 42,
-          "7up": 9.7,
-          "mirinda": 9.3,
-          "mountain-dew": 4.3,
-          "rc-cola": 4
+          "brand-a": 30.8,
+          "competitor-x": 42,
+          "brand-b": 9.7,
+          "brand-c": 9.3,
+          "brand-d": 4.3,
+          "competitor-y": 4
         },
         "promoShare": {
-          "pepsi": 25.3,
-          "coca-cola": 54.4,
-          "7up": 10.1,
-          "mirinda": 13.9,
-          "mountain-dew": 7.6,
-          "rc-cola": 8.9
+          "brand-a": 25.3,
+          "competitor-x": 54.4,
+          "brand-b": 10.1,
+          "brand-c": 13.9,
+          "brand-d": 7.6,
+          "competitor-y": 8.9
         },
         "displayShare": {
-          "pepsi": 13.9,
-          "coca-cola": 20.3,
-          "7up": 5.1,
-          "mirinda": 5.1,
-          "mountain-dew": 0,
-          "rc-cola": 2.5
+          "brand-a": 13.9,
+          "competitor-x": 20.3,
+          "brand-b": 5.1,
+          "brand-c": 5.1,
+          "brand-d": 0,
+          "competitor-y": 2.5
         }
       }
     ],
@@ -1157,28 +1157,28 @@
         "price": 91.5,
         "posm": 76.6,
         "brandShare": {
-          "pepsi": 39.3,
-          "coca-cola": 33.2,
-          "7up": 12,
-          "mirinda": 8.3,
-          "mountain-dew": 4,
-          "rc-cola": 3.3
+          "brand-a": 39.3,
+          "competitor-x": 33.2,
+          "brand-b": 12,
+          "brand-c": 8.3,
+          "brand-d": 4,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 27.2,
-          "coca-cola": 24.5,
-          "7up": 16.3,
-          "mirinda": 15,
-          "mountain-dew": 5.4,
-          "rc-cola": 4.1
+          "brand-a": 27.2,
+          "competitor-x": 24.5,
+          "brand-b": 16.3,
+          "brand-c": 15,
+          "brand-d": 5.4,
+          "competitor-y": 4.1
         },
         "displayShare": {
-          "pepsi": 5.4,
-          "coca-cola": 6.8,
-          "7up": 4.1,
-          "mirinda": 2.7,
-          "mountain-dew": 2,
-          "rc-cola": 2
+          "brand-a": 5.4,
+          "competitor-x": 6.8,
+          "brand-b": 4.1,
+          "brand-c": 2.7,
+          "brand-d": 2,
+          "competitor-y": 2
         }
       },
       {
@@ -1191,28 +1191,28 @@
         "price": 90.1,
         "posm": 75.1,
         "brandShare": {
-          "pepsi": 38.8,
-          "coca-cola": 35.1,
-          "7up": 10.1,
-          "mirinda": 8.6,
-          "mountain-dew": 4,
-          "rc-cola": 3.4
+          "brand-a": 38.8,
+          "competitor-x": 35.1,
+          "brand-b": 10.1,
+          "brand-c": 8.6,
+          "brand-d": 4,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 27.9,
-          "coca-cola": 20.6,
-          "7up": 13.2,
-          "mirinda": 16.2,
-          "mountain-dew": 8.8,
-          "rc-cola": 3.7
+          "brand-a": 27.9,
+          "competitor-x": 20.6,
+          "brand-b": 13.2,
+          "brand-c": 16.2,
+          "brand-d": 8.8,
+          "competitor-y": 3.7
         },
         "displayShare": {
-          "pepsi": 10.3,
-          "coca-cola": 2.9,
-          "7up": 2.9,
-          "mirinda": 2.2,
-          "mountain-dew": 0,
-          "rc-cola": 2.2
+          "brand-a": 10.3,
+          "competitor-x": 2.9,
+          "brand-b": 2.9,
+          "brand-c": 2.2,
+          "brand-d": 0,
+          "competitor-y": 2.2
         }
       },
       {
@@ -1225,28 +1225,28 @@
         "price": 93.4,
         "posm": 73.3,
         "brandShare": {
-          "pepsi": 36.5,
-          "coca-cola": 35.3,
-          "7up": 11.8,
-          "mirinda": 8.5,
-          "mountain-dew": 4.4,
-          "rc-cola": 3.5
+          "brand-a": 36.5,
+          "competitor-x": 35.3,
+          "brand-b": 11.8,
+          "brand-c": 8.5,
+          "brand-d": 4.4,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 23.2,
-          "coca-cola": 26.1,
-          "7up": 18.3,
-          "mirinda": 9.9,
-          "mountain-dew": 10.6,
-          "rc-cola": 8.5
+          "brand-a": 23.2,
+          "competitor-x": 26.1,
+          "brand-b": 18.3,
+          "brand-c": 9.9,
+          "brand-d": 10.6,
+          "competitor-y": 8.5
         },
         "displayShare": {
-          "pepsi": 4.2,
-          "coca-cola": 4.9,
-          "7up": 3.5,
-          "mirinda": 2.8,
-          "mountain-dew": 1.4,
-          "rc-cola": 1.4
+          "brand-a": 4.2,
+          "competitor-x": 4.9,
+          "brand-b": 3.5,
+          "brand-c": 2.8,
+          "brand-d": 1.4,
+          "competitor-y": 1.4
         }
       },
       {
@@ -1259,28 +1259,28 @@
         "price": 92.9,
         "posm": 71.9,
         "brandShare": {
-          "pepsi": 36.6,
-          "coca-cola": 36.7,
-          "7up": 10.8,
-          "mirinda": 8.6,
-          "mountain-dew": 4,
-          "rc-cola": 3.3
+          "brand-a": 36.6,
+          "competitor-x": 36.7,
+          "brand-b": 10.8,
+          "brand-c": 8.6,
+          "brand-d": 4,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 27.9,
-          "coca-cola": 22.8,
-          "7up": 10.3,
-          "mirinda": 8.8,
-          "mountain-dew": 11,
-          "rc-cola": 4.4
+          "brand-a": 27.9,
+          "competitor-x": 22.8,
+          "brand-b": 10.3,
+          "brand-c": 8.8,
+          "brand-d": 11,
+          "competitor-y": 4.4
         },
         "displayShare": {
-          "pepsi": 8.8,
-          "coca-cola": 11.8,
-          "7up": 2.2,
-          "mirinda": 2.2,
-          "mountain-dew": 2.2,
-          "rc-cola": 2.9
+          "brand-a": 8.8,
+          "competitor-x": 11.8,
+          "brand-b": 2.2,
+          "brand-c": 2.2,
+          "brand-d": 2.2,
+          "competitor-y": 2.9
         }
       },
       {
@@ -1293,28 +1293,28 @@
         "price": 91.5,
         "posm": 68.2,
         "brandShare": {
-          "pepsi": 35.2,
-          "coca-cola": 36.7,
-          "7up": 11.5,
-          "mirinda": 8.7,
-          "mountain-dew": 4.5,
-          "rc-cola": 3.4
+          "brand-a": 35.2,
+          "competitor-x": 36.7,
+          "brand-b": 11.5,
+          "brand-c": 8.7,
+          "brand-d": 4.5,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 21.8,
-          "coca-cola": 31.5,
-          "7up": 12.9,
-          "mirinda": 16.9,
-          "mountain-dew": 13.7,
-          "rc-cola": 6.5
+          "brand-a": 21.8,
+          "competitor-x": 31.5,
+          "brand-b": 12.9,
+          "brand-c": 16.9,
+          "brand-d": 13.7,
+          "competitor-y": 6.5
         },
         "displayShare": {
-          "pepsi": 9.7,
-          "coca-cola": 5.6,
-          "7up": 7.3,
-          "mirinda": 3.2,
-          "mountain-dew": 0.8,
-          "rc-cola": 1.6
+          "brand-a": 9.7,
+          "competitor-x": 5.6,
+          "brand-b": 7.3,
+          "brand-c": 3.2,
+          "brand-d": 0.8,
+          "competitor-y": 1.6
         }
       },
       {
@@ -1327,28 +1327,28 @@
         "price": 91.7,
         "posm": 62.3,
         "brandShare": {
-          "pepsi": 36,
-          "coca-cola": 35.7,
-          "7up": 11.7,
-          "mirinda": 9,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.6
+          "brand-a": 36,
+          "competitor-x": 35.7,
+          "brand-b": 11.7,
+          "brand-c": 9,
+          "brand-d": 4.2,
+          "competitor-y": 3.6
         },
         "promoShare": {
-          "pepsi": 26,
-          "coca-cola": 22.8,
-          "7up": 18.7,
-          "mirinda": 5.7,
-          "mountain-dew": 10.6,
-          "rc-cola": 7.3
+          "brand-a": 26,
+          "competitor-x": 22.8,
+          "brand-b": 18.7,
+          "brand-c": 5.7,
+          "brand-d": 10.6,
+          "competitor-y": 7.3
         },
         "displayShare": {
-          "pepsi": 6.5,
-          "coca-cola": 10.6,
-          "7up": 3.3,
-          "mirinda": 4.1,
-          "mountain-dew": 1.6,
-          "rc-cola": 1.6
+          "brand-a": 6.5,
+          "competitor-x": 10.6,
+          "brand-b": 3.3,
+          "brand-c": 4.1,
+          "brand-d": 1.6,
+          "competitor-y": 1.6
         }
       },
       {
@@ -1361,28 +1361,28 @@
         "price": 92.1,
         "posm": 63.3,
         "brandShare": {
-          "pepsi": 35.9,
-          "coca-cola": 37.5,
-          "7up": 10.5,
-          "mirinda": 8.8,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.3
+          "brand-a": 35.9,
+          "competitor-x": 37.5,
+          "brand-b": 10.5,
+          "brand-c": 8.8,
+          "brand-d": 4.1,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 26.5,
-          "coca-cola": 31.8,
-          "7up": 11.4,
-          "mirinda": 15.9,
-          "mountain-dew": 9.1,
-          "rc-cola": 4.5
+          "brand-a": 26.5,
+          "competitor-x": 31.8,
+          "brand-b": 11.4,
+          "brand-c": 15.9,
+          "brand-d": 9.1,
+          "competitor-y": 4.5
         },
         "displayShare": {
-          "pepsi": 10.6,
-          "coca-cola": 9.1,
-          "7up": 3.8,
-          "mirinda": 1.5,
-          "mountain-dew": 0.8,
-          "rc-cola": 2.3
+          "brand-a": 10.6,
+          "competitor-x": 9.1,
+          "brand-b": 3.8,
+          "brand-c": 1.5,
+          "brand-d": 0.8,
+          "competitor-y": 2.3
         }
       },
       {
@@ -1395,28 +1395,28 @@
         "price": 94.3,
         "posm": 59.1,
         "brandShare": {
-          "pepsi": 36.5,
-          "coca-cola": 36.7,
-          "7up": 11.1,
-          "mirinda": 8.4,
-          "mountain-dew": 4,
-          "rc-cola": 3.2
+          "brand-a": 36.5,
+          "competitor-x": 36.7,
+          "brand-b": 11.1,
+          "brand-c": 8.4,
+          "brand-d": 4,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 23.3,
-          "coca-cola": 32.6,
-          "7up": 10.5,
-          "mirinda": 8.1,
-          "mountain-dew": 8.1,
-          "rc-cola": 3.5
+          "brand-a": 23.3,
+          "competitor-x": 32.6,
+          "brand-b": 10.5,
+          "brand-c": 8.1,
+          "brand-d": 8.1,
+          "competitor-y": 3.5
         },
         "displayShare": {
-          "pepsi": 9.3,
-          "coca-cola": 10.5,
-          "7up": 3.5,
-          "mirinda": 1.2,
-          "mountain-dew": 2.3,
-          "rc-cola": 4.7
+          "brand-a": 9.3,
+          "competitor-x": 10.5,
+          "brand-b": 3.5,
+          "brand-c": 1.2,
+          "brand-d": 2.3,
+          "competitor-y": 4.7
         }
       }
     ],
@@ -1431,28 +1431,28 @@
         "price": 92.5,
         "posm": 77.3,
         "brandShare": {
-          "pepsi": 39.8,
-          "coca-cola": 34.6,
-          "7up": 10.4,
-          "mirinda": 8.3,
-          "mountain-dew": 4,
-          "rc-cola": 3
+          "brand-a": 39.8,
+          "competitor-x": 34.6,
+          "brand-b": 10.4,
+          "brand-c": 8.3,
+          "brand-d": 4,
+          "competitor-y": 3
         },
         "promoShare": {
-          "pepsi": 29.4,
-          "coca-cola": 24.8,
-          "7up": 17.4,
-          "mirinda": 10.1,
-          "mountain-dew": 4.6,
-          "rc-cola": 5.5
+          "brand-a": 29.4,
+          "competitor-x": 24.8,
+          "brand-b": 17.4,
+          "brand-c": 10.1,
+          "brand-d": 4.6,
+          "competitor-y": 5.5
         },
         "displayShare": {
-          "pepsi": 4.6,
-          "coca-cola": 7.3,
-          "7up": 5.5,
-          "mirinda": 1.8,
-          "mountain-dew": 1.8,
-          "rc-cola": 3.7
+          "brand-a": 4.6,
+          "competitor-x": 7.3,
+          "brand-b": 5.5,
+          "brand-c": 1.8,
+          "brand-d": 1.8,
+          "competitor-y": 3.7
         }
       },
       {
@@ -1465,28 +1465,28 @@
         "price": 93,
         "posm": 80.7,
         "brandShare": {
-          "pepsi": 39.3,
-          "coca-cola": 35.5,
-          "7up": 10.6,
-          "mirinda": 7.9,
-          "mountain-dew": 3.6,
-          "rc-cola": 3.1
+          "brand-a": 39.3,
+          "competitor-x": 35.5,
+          "brand-b": 10.6,
+          "brand-c": 7.9,
+          "brand-d": 3.6,
+          "competitor-y": 3.1
         },
         "promoShare": {
-          "pepsi": 26.6,
-          "coca-cola": 29,
-          "7up": 14.5,
-          "mirinda": 8.1,
-          "mountain-dew": 8.9,
-          "rc-cola": 6.5
+          "brand-a": 26.6,
+          "competitor-x": 29,
+          "brand-b": 14.5,
+          "brand-c": 8.1,
+          "brand-d": 8.9,
+          "competitor-y": 6.5
         },
         "displayShare": {
-          "pepsi": 7.3,
-          "coca-cola": 4,
-          "7up": 3.2,
-          "mirinda": 3.2,
-          "mountain-dew": 0.8,
-          "rc-cola": 1.6
+          "brand-a": 7.3,
+          "competitor-x": 4,
+          "brand-b": 3.2,
+          "brand-c": 3.2,
+          "brand-d": 0.8,
+          "competitor-y": 1.6
         }
       },
       {
@@ -1499,28 +1499,28 @@
         "price": 92.4,
         "posm": 74.4,
         "brandShare": {
-          "pepsi": 39.5,
-          "coca-cola": 35,
-          "7up": 9.6,
-          "mirinda": 8.2,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.6
+          "brand-a": 39.5,
+          "competitor-x": 35,
+          "brand-b": 9.6,
+          "brand-c": 8.2,
+          "brand-d": 4.1,
+          "competitor-y": 3.6
         },
         "promoShare": {
-          "pepsi": 25.2,
-          "coca-cola": 24.4,
-          "7up": 11,
-          "mirinda": 11,
-          "mountain-dew": 3.1,
-          "rc-cola": 3.9
+          "brand-a": 25.2,
+          "competitor-x": 24.4,
+          "brand-b": 11,
+          "brand-c": 11,
+          "brand-d": 3.1,
+          "competitor-y": 3.9
         },
         "displayShare": {
-          "pepsi": 7.9,
-          "coca-cola": 9.4,
-          "7up": 4.7,
-          "mirinda": 4.7,
-          "mountain-dew": 2.4,
-          "rc-cola": 0.8
+          "brand-a": 7.9,
+          "competitor-x": 9.4,
+          "brand-b": 4.7,
+          "brand-c": 4.7,
+          "brand-d": 2.4,
+          "competitor-y": 0.8
         }
       },
       {
@@ -1533,28 +1533,28 @@
         "price": 92.2,
         "posm": 76.3,
         "brandShare": {
-          "pepsi": 39.1,
-          "coca-cola": 34.5,
-          "7up": 10.6,
-          "mirinda": 8.2,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.4
+          "brand-a": 39.1,
+          "competitor-x": 34.5,
+          "brand-b": 10.6,
+          "brand-c": 8.2,
+          "brand-d": 4.3,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 25.2,
-          "coca-cola": 20.2,
-          "7up": 5.9,
-          "mirinda": 6.7,
-          "mountain-dew": 10.9,
-          "rc-cola": 5
+          "brand-a": 25.2,
+          "competitor-x": 20.2,
+          "brand-b": 5.9,
+          "brand-c": 6.7,
+          "brand-d": 10.9,
+          "competitor-y": 5
         },
         "displayShare": {
-          "pepsi": 5.9,
-          "coca-cola": 7.6,
-          "7up": 5,
-          "mirinda": 3.4,
-          "mountain-dew": 4.2,
-          "rc-cola": 1.7
+          "brand-a": 5.9,
+          "competitor-x": 7.6,
+          "brand-b": 5,
+          "brand-c": 3.4,
+          "brand-d": 4.2,
+          "competitor-y": 1.7
         }
       },
       {
@@ -1567,28 +1567,28 @@
         "price": 91,
         "posm": 74.1,
         "brandShare": {
-          "pepsi": 39,
-          "coca-cola": 34.7,
-          "7up": 10.5,
-          "mirinda": 8.1,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.5
+          "brand-a": 39,
+          "competitor-x": 34.7,
+          "brand-b": 10.5,
+          "brand-c": 8.1,
+          "brand-d": 4.1,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 24.8,
-          "coca-cola": 30.2,
-          "7up": 19.4,
-          "mirinda": 12.4,
-          "mountain-dew": 7.8,
-          "rc-cola": 10.1
+          "brand-a": 24.8,
+          "competitor-x": 30.2,
+          "brand-b": 19.4,
+          "brand-c": 12.4,
+          "brand-d": 7.8,
+          "competitor-y": 10.1
         },
         "displayShare": {
-          "pepsi": 5.4,
-          "coca-cola": 10.1,
-          "7up": 3.1,
-          "mirinda": 5.4,
-          "mountain-dew": 3.1,
-          "rc-cola": 2.3
+          "brand-a": 5.4,
+          "competitor-x": 10.1,
+          "brand-b": 3.1,
+          "brand-c": 5.4,
+          "brand-d": 3.1,
+          "competitor-y": 2.3
         }
       },
       {
@@ -1601,28 +1601,28 @@
         "price": 95.1,
         "posm": 71.1,
         "brandShare": {
-          "pepsi": 37.5,
-          "coca-cola": 35.5,
-          "7up": 11.1,
-          "mirinda": 8.2,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.5
+          "brand-a": 37.5,
+          "competitor-x": 35.5,
+          "brand-b": 11.1,
+          "brand-c": 8.2,
+          "brand-d": 4.2,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 20.2,
-          "coca-cola": 28.1,
-          "7up": 16.7,
-          "mirinda": 6.1,
-          "mountain-dew": 5.3,
-          "rc-cola": 6.1
+          "brand-a": 20.2,
+          "competitor-x": 28.1,
+          "brand-b": 16.7,
+          "brand-c": 6.1,
+          "brand-d": 5.3,
+          "competitor-y": 6.1
         },
         "displayShare": {
-          "pepsi": 8.8,
-          "coca-cola": 6.1,
-          "7up": 5.3,
-          "mirinda": 2.6,
-          "mountain-dew": 2.6,
-          "rc-cola": 1.8
+          "brand-a": 8.8,
+          "competitor-x": 6.1,
+          "brand-b": 5.3,
+          "brand-c": 2.6,
+          "brand-d": 2.6,
+          "competitor-y": 1.8
         }
       },
       {
@@ -1635,28 +1635,28 @@
         "price": 92.3,
         "posm": 68.7,
         "brandShare": {
-          "pepsi": 37.9,
-          "coca-cola": 36.9,
-          "7up": 9.8,
-          "mirinda": 8,
-          "mountain-dew": 3.9,
-          "rc-cola": 3.4
+          "brand-a": 37.9,
+          "competitor-x": 36.9,
+          "brand-b": 9.8,
+          "brand-c": 8,
+          "brand-d": 3.9,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 28,
-          "coca-cola": 32,
-          "7up": 11.2,
-          "mirinda": 9.6,
-          "mountain-dew": 10.4,
-          "rc-cola": 5.6
+          "brand-a": 28,
+          "competitor-x": 32,
+          "brand-b": 11.2,
+          "brand-c": 9.6,
+          "brand-d": 10.4,
+          "competitor-y": 5.6
         },
         "displayShare": {
-          "pepsi": 16,
-          "coca-cola": 6.4,
-          "7up": 8,
-          "mirinda": 3.2,
-          "mountain-dew": 1.6,
-          "rc-cola": 0.8
+          "brand-a": 16,
+          "competitor-x": 6.4,
+          "brand-b": 8,
+          "brand-c": 3.2,
+          "brand-d": 1.6,
+          "competitor-y": 0.8
         }
       },
       {
@@ -1669,28 +1669,28 @@
         "price": 93.8,
         "posm": 67.6,
         "brandShare": {
-          "pepsi": 37.1,
-          "coca-cola": 37.2,
-          "7up": 10,
-          "mirinda": 8.2,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.2
+          "brand-a": 37.1,
+          "competitor-x": 37.2,
+          "brand-b": 10,
+          "brand-c": 8.2,
+          "brand-d": 4.2,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 20,
-          "coca-cola": 33.8,
-          "7up": 12.3,
-          "mirinda": 15.4,
-          "mountain-dew": 12.3,
-          "rc-cola": 9.2
+          "brand-a": 20,
+          "competitor-x": 33.8,
+          "brand-b": 12.3,
+          "brand-c": 15.4,
+          "brand-d": 12.3,
+          "competitor-y": 9.2
         },
         "displayShare": {
-          "pepsi": 9.2,
-          "coca-cola": 4.6,
-          "7up": 3.1,
-          "mirinda": 6.2,
-          "mountain-dew": 3.1,
-          "rc-cola": 3.1
+          "brand-a": 9.2,
+          "competitor-x": 4.6,
+          "brand-b": 3.1,
+          "brand-c": 6.2,
+          "brand-d": 3.1,
+          "competitor-y": 3.1
         }
       }
     ],
@@ -1705,28 +1705,28 @@
         "price": 93,
         "posm": 71.4,
         "brandShare": {
-          "pepsi": 36.9,
-          "coca-cola": 37.3,
-          "7up": 9.8,
-          "mirinda": 9.3,
-          "mountain-dew": 3.7,
-          "rc-cola": 3
+          "brand-a": 36.9,
+          "competitor-x": 37.3,
+          "brand-b": 9.8,
+          "brand-c": 9.3,
+          "brand-d": 3.7,
+          "competitor-y": 3
         },
         "promoShare": {
-          "pepsi": 24.1,
-          "coca-cola": 20.3,
-          "7up": 15.2,
-          "mirinda": 5.1,
-          "mountain-dew": 5.1,
-          "rc-cola": 7.6
+          "brand-a": 24.1,
+          "competitor-x": 20.3,
+          "brand-b": 15.2,
+          "brand-c": 5.1,
+          "brand-d": 5.1,
+          "competitor-y": 7.6
         },
         "displayShare": {
-          "pepsi": 6.3,
-          "coca-cola": 6.3,
-          "7up": 3.8,
-          "mirinda": 3.8,
-          "mountain-dew": 3.8,
-          "rc-cola": 2.5
+          "brand-a": 6.3,
+          "competitor-x": 6.3,
+          "brand-b": 3.8,
+          "brand-c": 3.8,
+          "brand-d": 3.8,
+          "competitor-y": 2.5
         }
       },
       {
@@ -1739,28 +1739,28 @@
         "price": 91,
         "posm": 76.1,
         "brandShare": {
-          "pepsi": 36.8,
-          "coca-cola": 35.8,
-          "7up": 10.5,
-          "mirinda": 9.9,
-          "mountain-dew": 3.9,
-          "rc-cola": 3.1
+          "brand-a": 36.8,
+          "competitor-x": 35.8,
+          "brand-b": 10.5,
+          "brand-c": 9.9,
+          "brand-d": 3.9,
+          "competitor-y": 3.1
         },
         "promoShare": {
-          "pepsi": 23.6,
-          "coca-cola": 28.1,
-          "7up": 12.4,
-          "mirinda": 13.5,
-          "mountain-dew": 6.7,
-          "rc-cola": 7.9
+          "brand-a": 23.6,
+          "competitor-x": 28.1,
+          "brand-b": 12.4,
+          "brand-c": 13.5,
+          "brand-d": 6.7,
+          "competitor-y": 7.9
         },
         "displayShare": {
-          "pepsi": 5.6,
-          "coca-cola": 5.6,
-          "7up": 1.1,
-          "mirinda": 1.1,
-          "mountain-dew": 1.1,
-          "rc-cola": 2.2
+          "brand-a": 5.6,
+          "competitor-x": 5.6,
+          "brand-b": 1.1,
+          "brand-c": 1.1,
+          "brand-d": 1.1,
+          "competitor-y": 2.2
         }
       },
       {
@@ -1773,28 +1773,28 @@
         "price": 86,
         "posm": 72.4,
         "brandShare": {
-          "pepsi": 37.3,
-          "coca-cola": 35.8,
-          "7up": 10.2,
-          "mirinda": 10.1,
-          "mountain-dew": 3.7,
-          "rc-cola": 2.9
+          "brand-a": 37.3,
+          "competitor-x": 35.8,
+          "brand-b": 10.2,
+          "brand-c": 10.1,
+          "brand-d": 3.7,
+          "competitor-y": 2.9
         },
         "promoShare": {
-          "pepsi": 16.3,
-          "coca-cola": 19.8,
-          "7up": 12.8,
-          "mirinda": 11.6,
-          "mountain-dew": 9.3,
-          "rc-cola": 8.1
+          "brand-a": 16.3,
+          "competitor-x": 19.8,
+          "brand-b": 12.8,
+          "brand-c": 11.6,
+          "brand-d": 9.3,
+          "competitor-y": 8.1
         },
         "displayShare": {
-          "pepsi": 7,
-          "coca-cola": 9.3,
-          "7up": 4.7,
-          "mirinda": 1.2,
-          "mountain-dew": 2.3,
-          "rc-cola": 2.3
+          "brand-a": 7,
+          "competitor-x": 9.3,
+          "brand-b": 4.7,
+          "brand-c": 1.2,
+          "brand-d": 2.3,
+          "competitor-y": 2.3
         }
       },
       {
@@ -1807,28 +1807,28 @@
         "price": 91.2,
         "posm": 74.5,
         "brandShare": {
-          "pepsi": 36.3,
-          "coca-cola": 37.8,
-          "7up": 9.9,
-          "mirinda": 9.3,
-          "mountain-dew": 3.8,
-          "rc-cola": 2.9
+          "brand-a": 36.3,
+          "competitor-x": 37.8,
+          "brand-b": 9.9,
+          "brand-c": 9.3,
+          "brand-d": 3.8,
+          "competitor-y": 2.9
         },
         "promoShare": {
-          "pepsi": 27,
-          "coca-cola": 25.8,
-          "7up": 13.5,
-          "mirinda": 7.9,
-          "mountain-dew": 10.1,
-          "rc-cola": 5.6
+          "brand-a": 27,
+          "competitor-x": 25.8,
+          "brand-b": 13.5,
+          "brand-c": 7.9,
+          "brand-d": 10.1,
+          "competitor-y": 5.6
         },
         "displayShare": {
-          "pepsi": 9,
-          "coca-cola": 5.6,
-          "7up": 1.1,
-          "mirinda": 1.1,
-          "mountain-dew": 4.5,
-          "rc-cola": 0
+          "brand-a": 9,
+          "competitor-x": 5.6,
+          "brand-b": 1.1,
+          "brand-c": 1.1,
+          "brand-d": 4.5,
+          "competitor-y": 0
         }
       },
       {
@@ -1841,28 +1841,28 @@
         "price": 95,
         "posm": 76.1,
         "brandShare": {
-          "pepsi": 34.2,
-          "coca-cola": 38.3,
-          "7up": 10.4,
-          "mirinda": 10.1,
-          "mountain-dew": 4,
-          "rc-cola": 2.9
+          "brand-a": 34.2,
+          "competitor-x": 38.3,
+          "brand-b": 10.4,
+          "brand-c": 10.1,
+          "brand-d": 4,
+          "competitor-y": 2.9
         },
         "promoShare": {
-          "pepsi": 30,
-          "coca-cola": 27.8,
-          "7up": 12.2,
-          "mirinda": 7.8,
-          "mountain-dew": 14.4,
-          "rc-cola": 6.7
+          "brand-a": 30,
+          "competitor-x": 27.8,
+          "brand-b": 12.2,
+          "brand-c": 7.8,
+          "brand-d": 14.4,
+          "competitor-y": 6.7
         },
         "displayShare": {
-          "pepsi": 12.2,
-          "coca-cola": 7.8,
-          "7up": 3.3,
-          "mirinda": 3.3,
-          "mountain-dew": 2.2,
-          "rc-cola": 3.3
+          "brand-a": 12.2,
+          "competitor-x": 7.8,
+          "brand-b": 3.3,
+          "brand-c": 3.3,
+          "brand-d": 2.2,
+          "competitor-y": 3.3
         }
       },
       {
@@ -1875,28 +1875,28 @@
         "price": 92.9,
         "posm": 66.7,
         "brandShare": {
-          "pepsi": 36.3,
-          "coca-cola": 37.2,
-          "7up": 9.8,
-          "mirinda": 10.2,
-          "mountain-dew": 3.7,
-          "rc-cola": 2.8
+          "brand-a": 36.3,
+          "competitor-x": 37.2,
+          "brand-b": 9.8,
+          "brand-c": 10.2,
+          "brand-d": 3.7,
+          "competitor-y": 2.8
         },
         "promoShare": {
-          "pepsi": 23.5,
-          "coca-cola": 24.7,
-          "7up": 18.5,
-          "mirinda": 11.1,
-          "mountain-dew": 9.9,
-          "rc-cola": 7.4
+          "brand-a": 23.5,
+          "competitor-x": 24.7,
+          "brand-b": 18.5,
+          "brand-c": 11.1,
+          "brand-d": 9.9,
+          "competitor-y": 7.4
         },
         "displayShare": {
-          "pepsi": 7.4,
-          "coca-cola": 16,
-          "7up": 2.5,
-          "mirinda": 2.5,
-          "mountain-dew": 3.7,
-          "rc-cola": 2.5
+          "brand-a": 7.4,
+          "competitor-x": 16,
+          "brand-b": 2.5,
+          "brand-c": 2.5,
+          "brand-d": 3.7,
+          "competitor-y": 2.5
         }
       },
       {
@@ -1909,28 +1909,28 @@
         "price": 93.2,
         "posm": 71.8,
         "brandShare": {
-          "pepsi": 35,
-          "coca-cola": 38.5,
-          "7up": 10.3,
-          "mirinda": 9.4,
-          "mountain-dew": 3.8,
-          "rc-cola": 2.9
+          "brand-a": 35,
+          "competitor-x": 38.5,
+          "brand-b": 10.3,
+          "brand-c": 9.4,
+          "brand-d": 3.8,
+          "competitor-y": 2.9
         },
         "promoShare": {
-          "pepsi": 26.7,
-          "coca-cola": 28.9,
-          "7up": 17.8,
-          "mirinda": 12.2,
-          "mountain-dew": 7.8,
-          "rc-cola": 8.9
+          "brand-a": 26.7,
+          "competitor-x": 28.9,
+          "brand-b": 17.8,
+          "brand-c": 12.2,
+          "brand-d": 7.8,
+          "competitor-y": 8.9
         },
         "displayShare": {
-          "pepsi": 8.9,
-          "coca-cola": 6.7,
-          "7up": 6.7,
-          "mirinda": 4.4,
-          "mountain-dew": 1.1,
-          "rc-cola": 1.1
+          "brand-a": 8.9,
+          "competitor-x": 6.7,
+          "brand-b": 6.7,
+          "brand-c": 4.4,
+          "brand-d": 1.1,
+          "competitor-y": 1.1
         }
       },
       {
@@ -1943,28 +1943,28 @@
         "price": 92.8,
         "posm": 65,
         "brandShare": {
-          "pepsi": 36.7,
-          "coca-cola": 36.7,
-          "7up": 11,
-          "mirinda": 9.4,
-          "mountain-dew": 3.5,
-          "rc-cola": 2.8
+          "brand-a": 36.7,
+          "competitor-x": 36.7,
+          "brand-b": 11,
+          "brand-c": 9.4,
+          "brand-d": 3.5,
+          "competitor-y": 2.8
         },
         "promoShare": {
-          "pepsi": 27.9,
-          "coca-cola": 29.5,
-          "7up": 16.4,
-          "mirinda": 16.4,
-          "mountain-dew": 16.4,
-          "rc-cola": 6.6
+          "brand-a": 27.9,
+          "competitor-x": 29.5,
+          "brand-b": 16.4,
+          "brand-c": 16.4,
+          "brand-d": 16.4,
+          "competitor-y": 6.6
         },
         "displayShare": {
-          "pepsi": 3.3,
-          "coca-cola": 9.8,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 1.6,
-          "rc-cola": 0
+          "brand-a": 3.3,
+          "competitor-x": 9.8,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 1.6,
+          "competitor-y": 0
         }
       }
     ],
@@ -1979,28 +1979,28 @@
         "price": 94.8,
         "posm": 78.4,
         "brandShare": {
-          "pepsi": 36,
-          "coca-cola": 36.3,
-          "7up": 10.8,
-          "mirinda": 8.7,
-          "mountain-dew": 4.4,
-          "rc-cola": 3.7
+          "brand-a": 36,
+          "competitor-x": 36.3,
+          "brand-b": 10.8,
+          "brand-c": 8.7,
+          "brand-d": 4.4,
+          "competitor-y": 3.7
         },
         "promoShare": {
-          "pepsi": 25.4,
-          "coca-cola": 18.6,
-          "7up": 20.3,
-          "mirinda": 18.6,
-          "mountain-dew": 13.6,
-          "rc-cola": 5.1
+          "brand-a": 25.4,
+          "competitor-x": 18.6,
+          "brand-b": 20.3,
+          "brand-c": 18.6,
+          "brand-d": 13.6,
+          "competitor-y": 5.1
         },
         "displayShare": {
-          "pepsi": 13.6,
-          "coca-cola": 13.6,
-          "7up": 1.7,
-          "mirinda": 10.2,
-          "mountain-dew": 3.4,
-          "rc-cola": 3.4
+          "brand-a": 13.6,
+          "competitor-x": 13.6,
+          "brand-b": 1.7,
+          "brand-c": 10.2,
+          "brand-d": 3.4,
+          "competitor-y": 3.4
         }
       },
       {
@@ -2013,28 +2013,28 @@
         "price": 90,
         "posm": 75.8,
         "brandShare": {
-          "pepsi": 36.2,
-          "coca-cola": 38.9,
-          "7up": 10.1,
-          "mirinda": 7.8,
-          "mountain-dew": 4,
-          "rc-cola": 3.1
+          "brand-a": 36.2,
+          "competitor-x": 38.9,
+          "brand-b": 10.1,
+          "brand-c": 7.8,
+          "brand-d": 4,
+          "competitor-y": 3.1
         },
         "promoShare": {
-          "pepsi": 24.3,
-          "coca-cola": 24.3,
-          "7up": 7.1,
-          "mirinda": 10,
-          "mountain-dew": 10,
-          "rc-cola": 5.7
+          "brand-a": 24.3,
+          "competitor-x": 24.3,
+          "brand-b": 7.1,
+          "brand-c": 10,
+          "brand-d": 10,
+          "competitor-y": 5.7
         },
         "displayShare": {
-          "pepsi": 7.1,
-          "coca-cola": 8.6,
-          "7up": 5.7,
-          "mirinda": 7.1,
-          "mountain-dew": 1.4,
-          "rc-cola": 2.9
+          "brand-a": 7.1,
+          "competitor-x": 8.6,
+          "brand-b": 5.7,
+          "brand-c": 7.1,
+          "brand-d": 1.4,
+          "competitor-y": 2.9
         }
       },
       {
@@ -2047,28 +2047,28 @@
         "price": 94,
         "posm": 69.2,
         "brandShare": {
-          "pepsi": 35.9,
-          "coca-cola": 38.9,
-          "7up": 10,
-          "mirinda": 7.3,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.7
+          "brand-a": 35.9,
+          "competitor-x": 38.9,
+          "brand-b": 10,
+          "brand-c": 7.3,
+          "brand-d": 4.3,
+          "competitor-y": 3.7
         },
         "promoShare": {
-          "pepsi": 26.1,
-          "coca-cola": 23.2,
-          "7up": 17.4,
-          "mirinda": 4.3,
-          "mountain-dew": 8.7,
-          "rc-cola": 2.9
+          "brand-a": 26.1,
+          "competitor-x": 23.2,
+          "brand-b": 17.4,
+          "brand-c": 4.3,
+          "brand-d": 8.7,
+          "competitor-y": 2.9
         },
         "displayShare": {
-          "pepsi": 7.2,
-          "coca-cola": 5.8,
-          "7up": 5.8,
-          "mirinda": 4.3,
-          "mountain-dew": 1.4,
-          "rc-cola": 2.9
+          "brand-a": 7.2,
+          "competitor-x": 5.8,
+          "brand-b": 5.8,
+          "brand-c": 4.3,
+          "brand-d": 1.4,
+          "competitor-y": 2.9
         }
       },
       {
@@ -2081,28 +2081,28 @@
         "price": 93.6,
         "posm": 67.8,
         "brandShare": {
-          "pepsi": 32.4,
-          "coca-cola": 41.7,
-          "7up": 10,
-          "mirinda": 8.1,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.5
+          "brand-a": 32.4,
+          "competitor-x": 41.7,
+          "brand-b": 10,
+          "brand-c": 8.1,
+          "brand-d": 4.3,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 23.9,
-          "coca-cola": 29.6,
-          "7up": 14.1,
-          "mirinda": 21.1,
-          "mountain-dew": 7,
-          "rc-cola": 8.5
+          "brand-a": 23.9,
+          "competitor-x": 29.6,
+          "brand-b": 14.1,
+          "brand-c": 21.1,
+          "brand-d": 7,
+          "competitor-y": 8.5
         },
         "displayShare": {
-          "pepsi": 8.5,
-          "coca-cola": 9.9,
-          "7up": 7,
-          "mirinda": 4.2,
-          "mountain-dew": 4.2,
-          "rc-cola": 2.8
+          "brand-a": 8.5,
+          "competitor-x": 9.9,
+          "brand-b": 7,
+          "brand-c": 4.2,
+          "brand-d": 4.2,
+          "competitor-y": 2.8
         }
       },
       {
@@ -2115,28 +2115,28 @@
         "price": 90.4,
         "posm": 67.3,
         "brandShare": {
-          "pepsi": 33.9,
-          "coca-cola": 41.2,
-          "7up": 9.7,
-          "mirinda": 8.1,
-          "mountain-dew": 3.8,
-          "rc-cola": 3.4
+          "brand-a": 33.9,
+          "competitor-x": 41.2,
+          "brand-b": 9.7,
+          "brand-c": 8.1,
+          "brand-d": 3.8,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 30,
-          "coca-cola": 27.1,
-          "7up": 12.9,
-          "mirinda": 12.9,
-          "mountain-dew": 8.6,
-          "rc-cola": 8.6
+          "brand-a": 30,
+          "competitor-x": 27.1,
+          "brand-b": 12.9,
+          "brand-c": 12.9,
+          "brand-d": 8.6,
+          "competitor-y": 8.6
         },
         "displayShare": {
-          "pepsi": 10,
-          "coca-cola": 11.4,
-          "7up": 7.1,
-          "mirinda": 4.3,
-          "mountain-dew": 0,
-          "rc-cola": 1.4
+          "brand-a": 10,
+          "competitor-x": 11.4,
+          "brand-b": 7.1,
+          "brand-c": 4.3,
+          "brand-d": 0,
+          "competitor-y": 1.4
         }
       },
       {
@@ -2149,28 +2149,28 @@
         "price": 87.5,
         "posm": 66.8,
         "brandShare": {
-          "pepsi": 32.7,
-          "coca-cola": 40.2,
-          "7up": 10.6,
-          "mirinda": 8.4,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.9
+          "brand-a": 32.7,
+          "competitor-x": 40.2,
+          "brand-b": 10.6,
+          "brand-c": 8.4,
+          "brand-d": 4.2,
+          "competitor-y": 3.9
         },
         "promoShare": {
-          "pepsi": 21.9,
-          "coca-cola": 32.8,
-          "7up": 12.5,
-          "mirinda": 12.5,
-          "mountain-dew": 0,
-          "rc-cola": 1.6
+          "brand-a": 21.9,
+          "competitor-x": 32.8,
+          "brand-b": 12.5,
+          "brand-c": 12.5,
+          "brand-d": 0,
+          "competitor-y": 1.6
         },
         "displayShare": {
-          "pepsi": 9.4,
-          "coca-cola": 9.4,
-          "7up": 3.1,
-          "mirinda": 3.1,
-          "mountain-dew": 3.1,
-          "rc-cola": 3.1
+          "brand-a": 9.4,
+          "competitor-x": 9.4,
+          "brand-b": 3.1,
+          "brand-c": 3.1,
+          "brand-d": 3.1,
+          "competitor-y": 3.1
         }
       },
       {
@@ -2183,28 +2183,28 @@
         "price": 88.7,
         "posm": 64.9,
         "brandShare": {
-          "pepsi": 34.2,
-          "coca-cola": 39.7,
-          "7up": 10.1,
-          "mirinda": 8.4,
-          "mountain-dew": 4,
-          "rc-cola": 3.6
+          "brand-a": 34.2,
+          "competitor-x": 39.7,
+          "brand-b": 10.1,
+          "brand-c": 8.4,
+          "brand-d": 4,
+          "competitor-y": 3.6
         },
         "promoShare": {
-          "pepsi": 31.3,
-          "coca-cola": 25.4,
-          "7up": 11.9,
-          "mirinda": 13.4,
-          "mountain-dew": 9,
-          "rc-cola": 6
+          "brand-a": 31.3,
+          "competitor-x": 25.4,
+          "brand-b": 11.9,
+          "brand-c": 13.4,
+          "brand-d": 9,
+          "competitor-y": 6
         },
         "displayShare": {
-          "pepsi": 3,
-          "coca-cola": 7.5,
-          "7up": 3,
-          "mirinda": 1.5,
-          "mountain-dew": 1.5,
-          "rc-cola": 3
+          "brand-a": 3,
+          "competitor-x": 7.5,
+          "brand-b": 3,
+          "brand-c": 1.5,
+          "brand-d": 1.5,
+          "competitor-y": 3
         }
       },
       {
@@ -2217,28 +2217,28 @@
         "price": 90.5,
         "posm": 70,
         "brandShare": {
-          "pepsi": 33.7,
-          "coca-cola": 39.5,
-          "7up": 10.5,
-          "mirinda": 8.1,
-          "mountain-dew": 4.6,
-          "rc-cola": 3.6
+          "brand-a": 33.7,
+          "competitor-x": 39.5,
+          "brand-b": 10.5,
+          "brand-c": 8.1,
+          "brand-d": 4.6,
+          "competitor-y": 3.6
         },
         "promoShare": {
-          "pepsi": 30.2,
-          "coca-cola": 26.4,
-          "7up": 11.3,
-          "mirinda": 11.3,
-          "mountain-dew": 3.8,
-          "rc-cola": 5.7
+          "brand-a": 30.2,
+          "competitor-x": 26.4,
+          "brand-b": 11.3,
+          "brand-c": 11.3,
+          "brand-d": 3.8,
+          "competitor-y": 5.7
         },
         "displayShare": {
-          "pepsi": 5.7,
-          "coca-cola": 5.7,
-          "7up": 0,
-          "mirinda": 5.7,
-          "mountain-dew": 1.9,
-          "rc-cola": 3.8
+          "brand-a": 5.7,
+          "competitor-x": 5.7,
+          "brand-b": 0,
+          "brand-c": 5.7,
+          "brand-d": 1.9,
+          "competitor-y": 3.8
         }
       }
     ]
@@ -2255,28 +2255,28 @@
         "price": 92.3,
         "posm": 77.5,
         "brandShare": {
-          "pepsi": 36.9,
-          "coca-cola": 35.4,
-          "7up": 11,
-          "mirinda": 9.6,
-          "mountain-dew": 3.8,
-          "rc-cola": 3.3
+          "brand-a": 36.9,
+          "competitor-x": 35.4,
+          "brand-b": 11,
+          "brand-c": 9.6,
+          "brand-d": 3.8,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 36.4,
-          "coca-cola": 30.9,
-          "7up": 16.4,
-          "mirinda": 10.9,
-          "mountain-dew": 14.5,
-          "rc-cola": 5.5
+          "brand-a": 36.4,
+          "competitor-x": 30.9,
+          "brand-b": 16.4,
+          "brand-c": 10.9,
+          "brand-d": 14.5,
+          "competitor-y": 5.5
         },
         "displayShare": {
-          "pepsi": 14.5,
-          "coca-cola": 10.9,
-          "7up": 10.9,
-          "mirinda": 14.5,
-          "mountain-dew": 1.8,
-          "rc-cola": 7.3
+          "brand-a": 14.5,
+          "competitor-x": 10.9,
+          "brand-b": 10.9,
+          "brand-c": 14.5,
+          "brand-d": 1.8,
+          "competitor-y": 7.3
         }
       },
       {
@@ -2289,28 +2289,28 @@
         "price": 93.5,
         "posm": 80,
         "brandShare": {
-          "pepsi": 35.5,
-          "coca-cola": 37.5,
-          "7up": 10.1,
-          "mirinda": 10,
-          "mountain-dew": 3.6,
-          "rc-cola": 3.4
+          "brand-a": 35.5,
+          "competitor-x": 37.5,
+          "brand-b": 10.1,
+          "brand-c": 10,
+          "brand-d": 3.6,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 36.4,
-          "coca-cola": 27.3,
-          "7up": 9.1,
-          "mirinda": 20,
-          "mountain-dew": 7.3,
-          "rc-cola": 9.1
+          "brand-a": 36.4,
+          "competitor-x": 27.3,
+          "brand-b": 9.1,
+          "brand-c": 20,
+          "brand-d": 7.3,
+          "competitor-y": 9.1
         },
         "displayShare": {
-          "pepsi": 9.1,
-          "coca-cola": 10.9,
-          "7up": 7.3,
-          "mirinda": 10.9,
-          "mountain-dew": 5.5,
-          "rc-cola": 5.5
+          "brand-a": 9.1,
+          "competitor-x": 10.9,
+          "brand-b": 7.3,
+          "brand-c": 10.9,
+          "brand-d": 5.5,
+          "competitor-y": 5.5
         }
       },
       {
@@ -2323,28 +2323,28 @@
         "price": 90.8,
         "posm": 76.4,
         "brandShare": {
-          "pepsi": 35.6,
-          "coca-cola": 36.9,
-          "7up": 10.5,
-          "mirinda": 9.9,
-          "mountain-dew": 3.7,
-          "rc-cola": 3.4
+          "brand-a": 35.6,
+          "competitor-x": 36.9,
+          "brand-b": 10.5,
+          "brand-c": 9.9,
+          "brand-d": 3.7,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 43.6,
-          "coca-cola": 36.4,
-          "7up": 25.5,
-          "mirinda": 18.2,
-          "mountain-dew": 16.4,
-          "rc-cola": 16.4
+          "brand-a": 43.6,
+          "competitor-x": 36.4,
+          "brand-b": 25.5,
+          "brand-c": 18.2,
+          "brand-d": 16.4,
+          "competitor-y": 16.4
         },
         "displayShare": {
-          "pepsi": 10.9,
-          "coca-cola": 9.1,
-          "7up": 9.1,
-          "mirinda": 7.3,
-          "mountain-dew": 3.6,
-          "rc-cola": 1.8
+          "brand-a": 10.9,
+          "competitor-x": 9.1,
+          "brand-b": 9.1,
+          "brand-c": 7.3,
+          "brand-d": 3.6,
+          "competitor-y": 1.8
         }
       },
       {
@@ -2357,28 +2357,28 @@
         "price": 91.8,
         "posm": 77.5,
         "brandShare": {
-          "pepsi": 33.8,
-          "coca-cola": 39.4,
-          "7up": 10.3,
-          "mirinda": 9.6,
-          "mountain-dew": 3.5,
-          "rc-cola": 3.4
+          "brand-a": 33.8,
+          "competitor-x": 39.4,
+          "brand-b": 10.3,
+          "brand-c": 9.6,
+          "brand-d": 3.5,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 41.8,
-          "coca-cola": 41.8,
-          "7up": 9.1,
-          "mirinda": 12.7,
-          "mountain-dew": 16.4,
-          "rc-cola": 3.6
+          "brand-a": 41.8,
+          "competitor-x": 41.8,
+          "brand-b": 9.1,
+          "brand-c": 12.7,
+          "brand-d": 16.4,
+          "competitor-y": 3.6
         },
         "displayShare": {
-          "pepsi": 16.4,
-          "coca-cola": 25.5,
-          "7up": 7.3,
-          "mirinda": 3.6,
-          "mountain-dew": 1.8,
-          "rc-cola": 1.8
+          "brand-a": 16.4,
+          "competitor-x": 25.5,
+          "brand-b": 7.3,
+          "brand-c": 3.6,
+          "brand-d": 1.8,
+          "competitor-y": 1.8
         }
       },
       {
@@ -2391,28 +2391,28 @@
         "price": 91.3,
         "posm": 75.9,
         "brandShare": {
-          "pepsi": 34.2,
-          "coca-cola": 39.1,
-          "7up": 10.2,
-          "mirinda": 9.5,
-          "mountain-dew": 3.7,
-          "rc-cola": 3.3
+          "brand-a": 34.2,
+          "competitor-x": 39.1,
+          "brand-b": 10.2,
+          "brand-c": 9.5,
+          "brand-d": 3.7,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 37,
-          "coca-cola": 37,
-          "7up": 22.2,
-          "mirinda": 13,
-          "mountain-dew": 9.3,
-          "rc-cola": 13
+          "brand-a": 37,
+          "competitor-x": 37,
+          "brand-b": 22.2,
+          "brand-c": 13,
+          "brand-d": 9.3,
+          "competitor-y": 13
         },
         "displayShare": {
-          "pepsi": 14.8,
-          "coca-cola": 13,
-          "7up": 7.4,
-          "mirinda": 11.1,
-          "mountain-dew": 7.4,
-          "rc-cola": 3.7
+          "brand-a": 14.8,
+          "competitor-x": 13,
+          "brand-b": 7.4,
+          "brand-c": 11.1,
+          "brand-d": 7.4,
+          "competitor-y": 3.7
         }
       },
       {
@@ -2425,28 +2425,28 @@
         "price": 92.2,
         "posm": 71.5,
         "brandShare": {
-          "pepsi": 32.4,
-          "coca-cola": 39.9,
-          "7up": 10.9,
-          "mirinda": 9.6,
-          "mountain-dew": 3.7,
-          "rc-cola": 3.5
+          "brand-a": 32.4,
+          "competitor-x": 39.9,
+          "brand-b": 10.9,
+          "brand-c": 9.6,
+          "brand-d": 3.7,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 24.1,
-          "coca-cola": 44.4,
-          "7up": 14.8,
-          "mirinda": 7.4,
-          "mountain-dew": 11.1,
-          "rc-cola": 9.3
+          "brand-a": 24.1,
+          "competitor-x": 44.4,
+          "brand-b": 14.8,
+          "brand-c": 7.4,
+          "brand-d": 11.1,
+          "competitor-y": 9.3
         },
         "displayShare": {
-          "pepsi": 11.1,
-          "coca-cola": 29.6,
-          "7up": 5.6,
-          "mirinda": 5.6,
-          "mountain-dew": 13,
-          "rc-cola": 5.6
+          "brand-a": 11.1,
+          "competitor-x": 29.6,
+          "brand-b": 5.6,
+          "brand-c": 5.6,
+          "brand-d": 13,
+          "competitor-y": 5.6
         }
       },
       {
@@ -2459,28 +2459,28 @@
         "price": 88.6,
         "posm": 64.2,
         "brandShare": {
-          "pepsi": 34.4,
-          "coca-cola": 39.3,
-          "7up": 10,
-          "mirinda": 9.5,
-          "mountain-dew": 3.5,
-          "rc-cola": 3.3
+          "brand-a": 34.4,
+          "competitor-x": 39.3,
+          "brand-b": 10,
+          "brand-c": 9.5,
+          "brand-d": 3.5,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 28.3,
-          "coca-cola": 43.4,
-          "7up": 15.1,
-          "mirinda": 15.1,
-          "mountain-dew": 7.5,
-          "rc-cola": 15.1
+          "brand-a": 28.3,
+          "competitor-x": 43.4,
+          "brand-b": 15.1,
+          "brand-c": 15.1,
+          "brand-d": 7.5,
+          "competitor-y": 15.1
         },
         "displayShare": {
-          "pepsi": 20.8,
-          "coca-cola": 26.4,
-          "7up": 3.8,
-          "mirinda": 7.5,
-          "mountain-dew": 7.5,
-          "rc-cola": 0
+          "brand-a": 20.8,
+          "competitor-x": 26.4,
+          "brand-b": 3.8,
+          "brand-c": 7.5,
+          "brand-d": 7.5,
+          "competitor-y": 0
         }
       },
       {
@@ -2493,28 +2493,28 @@
         "price": 93.9,
         "posm": 67.3,
         "brandShare": {
-          "pepsi": 32.5,
-          "coca-cola": 39.5,
-          "7up": 11.2,
-          "mirinda": 9.5,
-          "mountain-dew": 3.9,
-          "rc-cola": 3.4
+          "brand-a": 32.5,
+          "competitor-x": 39.5,
+          "brand-b": 11.2,
+          "brand-c": 9.5,
+          "brand-d": 3.9,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 34.6,
-          "coca-cola": 48.1,
-          "7up": 13.5,
-          "mirinda": 15.4,
-          "mountain-dew": 15.4,
-          "rc-cola": 11.5
+          "brand-a": 34.6,
+          "competitor-x": 48.1,
+          "brand-b": 13.5,
+          "brand-c": 15.4,
+          "brand-d": 15.4,
+          "competitor-y": 11.5
         },
         "displayShare": {
-          "pepsi": 23.1,
-          "coca-cola": 25,
-          "7up": 3.8,
-          "mirinda": 7.7,
-          "mountain-dew": 1.9,
-          "rc-cola": 13.5
+          "brand-a": 23.1,
+          "competitor-x": 25,
+          "brand-b": 3.8,
+          "brand-c": 7.7,
+          "brand-d": 1.9,
+          "competitor-y": 13.5
         }
       }
     ],
@@ -2529,28 +2529,28 @@
         "price": 92.9,
         "posm": 77.4,
         "brandShare": {
-          "pepsi": 36.3,
-          "coca-cola": 37,
-          "7up": 11,
-          "mirinda": 8.2,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.2
+          "brand-a": 36.3,
+          "competitor-x": 37,
+          "brand-b": 11,
+          "brand-c": 8.2,
+          "brand-d": 4.3,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 25,
-          "coca-cola": 22,
-          "7up": 17,
-          "mirinda": 14,
-          "mountain-dew": 12,
-          "rc-cola": 7.5
+          "brand-a": 25,
+          "competitor-x": 22,
+          "brand-b": 17,
+          "brand-c": 14,
+          "brand-d": 12,
+          "competitor-y": 7.5
         },
         "displayShare": {
-          "pepsi": 13,
-          "coca-cola": 12,
-          "7up": 9,
-          "mirinda": 7.5,
-          "mountain-dew": 3.5,
-          "rc-cola": 5
+          "brand-a": 13,
+          "competitor-x": 12,
+          "brand-b": 9,
+          "brand-c": 7.5,
+          "brand-d": 3.5,
+          "competitor-y": 5
         }
       },
       {
@@ -2563,28 +2563,28 @@
         "price": 91.1,
         "posm": 74.9,
         "brandShare": {
-          "pepsi": 36.4,
-          "coca-cola": 37.3,
-          "7up": 10.9,
-          "mirinda": 8.3,
-          "mountain-dew": 4.1,
-          "rc-cola": 3
+          "brand-a": 36.4,
+          "competitor-x": 37.3,
+          "brand-b": 10.9,
+          "brand-c": 8.3,
+          "brand-d": 4.1,
+          "competitor-y": 3
         },
         "promoShare": {
-          "pepsi": 35.6,
-          "coca-cola": 29.4,
-          "7up": 11.9,
-          "mirinda": 11.9,
-          "mountain-dew": 9.8,
-          "rc-cola": 7.7
+          "brand-a": 35.6,
+          "competitor-x": 29.4,
+          "brand-b": 11.9,
+          "brand-c": 11.9,
+          "brand-d": 9.8,
+          "competitor-y": 7.7
         },
         "displayShare": {
-          "pepsi": 13.4,
-          "coca-cola": 11.9,
-          "7up": 7.2,
-          "mirinda": 4.1,
-          "mountain-dew": 2.1,
-          "rc-cola": 3.6
+          "brand-a": 13.4,
+          "competitor-x": 11.9,
+          "brand-b": 7.2,
+          "brand-c": 4.1,
+          "brand-d": 2.1,
+          "competitor-y": 3.6
         }
       },
       {
@@ -2597,28 +2597,28 @@
         "price": 91.1,
         "posm": 74.5,
         "brandShare": {
-          "pepsi": 36.1,
-          "coca-cola": 37.7,
-          "7up": 10.7,
-          "mirinda": 8,
-          "mountain-dew": 4.4,
-          "rc-cola": 3.1
+          "brand-a": 36.1,
+          "competitor-x": 37.7,
+          "brand-b": 10.7,
+          "brand-c": 8,
+          "brand-d": 4.4,
+          "competitor-y": 3.1
         },
         "promoShare": {
-          "pepsi": 28,
-          "coca-cola": 28,
-          "7up": 15.5,
-          "mirinda": 8.7,
-          "mountain-dew": 10.1,
-          "rc-cola": 8.7
+          "brand-a": 28,
+          "competitor-x": 28,
+          "brand-b": 15.5,
+          "brand-c": 8.7,
+          "brand-d": 10.1,
+          "competitor-y": 8.7
         },
         "displayShare": {
-          "pepsi": 16.4,
-          "coca-cola": 15.5,
-          "7up": 7.7,
-          "mirinda": 3.9,
-          "mountain-dew": 3.4,
-          "rc-cola": 1
+          "brand-a": 16.4,
+          "competitor-x": 15.5,
+          "brand-b": 7.7,
+          "brand-c": 3.9,
+          "brand-d": 3.4,
+          "competitor-y": 1
         }
       },
       {
@@ -2631,28 +2631,28 @@
         "price": 90.8,
         "posm": 72.9,
         "brandShare": {
-          "pepsi": 34.9,
-          "coca-cola": 38.9,
-          "7up": 10.9,
-          "mirinda": 7.9,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.1
+          "brand-a": 34.9,
+          "competitor-x": 38.9,
+          "brand-b": 10.9,
+          "brand-c": 7.9,
+          "brand-d": 4.3,
+          "competitor-y": 3.1
         },
         "promoShare": {
-          "pepsi": 27.1,
-          "coca-cola": 30,
-          "7up": 15.8,
-          "mirinda": 14.8,
-          "mountain-dew": 10.3,
-          "rc-cola": 6.9
+          "brand-a": 27.1,
+          "competitor-x": 30,
+          "brand-b": 15.8,
+          "brand-c": 14.8,
+          "brand-d": 10.3,
+          "competitor-y": 6.9
         },
         "displayShare": {
-          "pepsi": 14.8,
-          "coca-cola": 13.8,
-          "7up": 7.4,
-          "mirinda": 6.9,
-          "mountain-dew": 5.9,
-          "rc-cola": 3.4
+          "brand-a": 14.8,
+          "competitor-x": 13.8,
+          "brand-b": 7.4,
+          "brand-c": 6.9,
+          "brand-d": 5.9,
+          "competitor-y": 3.4
         }
       },
       {
@@ -2665,28 +2665,28 @@
         "price": 91,
         "posm": 70.2,
         "brandShare": {
-          "pepsi": 34.9,
-          "coca-cola": 38.3,
-          "7up": 10.9,
-          "mirinda": 8.2,
-          "mountain-dew": 4.5,
-          "rc-cola": 3.2
+          "brand-a": 34.9,
+          "competitor-x": 38.3,
+          "brand-b": 10.9,
+          "brand-c": 8.2,
+          "brand-d": 4.5,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 26.8,
-          "coca-cola": 34,
-          "7up": 18.2,
-          "mirinda": 12.4,
-          "mountain-dew": 11,
-          "rc-cola": 6.2
+          "brand-a": 26.8,
+          "competitor-x": 34,
+          "brand-b": 18.2,
+          "brand-c": 12.4,
+          "brand-d": 11,
+          "competitor-y": 6.2
         },
         "displayShare": {
-          "pepsi": 16.3,
-          "coca-cola": 16.7,
-          "7up": 9.6,
-          "mirinda": 7.2,
-          "mountain-dew": 3.8,
-          "rc-cola": 1.9
+          "brand-a": 16.3,
+          "competitor-x": 16.7,
+          "brand-b": 9.6,
+          "brand-c": 7.2,
+          "brand-d": 3.8,
+          "competitor-y": 1.9
         }
       },
       {
@@ -2699,28 +2699,28 @@
         "price": 91.9,
         "posm": 69,
         "brandShare": {
-          "pepsi": 35,
-          "coca-cola": 37.3,
-          "7up": 11.5,
-          "mirinda": 8.6,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.3
+          "brand-a": 35,
+          "competitor-x": 37.3,
+          "brand-b": 11.5,
+          "brand-c": 8.6,
+          "brand-d": 4.2,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 31.5,
-          "coca-cola": 32,
-          "7up": 22.7,
-          "mirinda": 11.6,
-          "mountain-dew": 9.9,
-          "rc-cola": 7.7
+          "brand-a": 31.5,
+          "competitor-x": 32,
+          "brand-b": 22.7,
+          "brand-c": 11.6,
+          "brand-d": 9.9,
+          "competitor-y": 7.7
         },
         "displayShare": {
-          "pepsi": 13.3,
-          "coca-cola": 14.9,
-          "7up": 5.5,
-          "mirinda": 5.5,
-          "mountain-dew": 3.3,
-          "rc-cola": 2.8
+          "brand-a": 13.3,
+          "competitor-x": 14.9,
+          "brand-b": 5.5,
+          "brand-c": 5.5,
+          "brand-d": 3.3,
+          "competitor-y": 2.8
         }
       },
       {
@@ -2733,28 +2733,28 @@
         "price": 92.1,
         "posm": 66.9,
         "brandShare": {
-          "pepsi": 34,
-          "coca-cola": 40,
-          "7up": 10.4,
-          "mirinda": 8.2,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.1
+          "brand-a": 34,
+          "competitor-x": 40,
+          "brand-b": 10.4,
+          "brand-c": 8.2,
+          "brand-d": 4.3,
+          "competitor-y": 3.1
         },
         "promoShare": {
-          "pepsi": 30.2,
-          "coca-cola": 39.6,
-          "7up": 14.9,
-          "mirinda": 14.4,
-          "mountain-dew": 11.4,
-          "rc-cola": 6.9
+          "brand-a": 30.2,
+          "competitor-x": 39.6,
+          "brand-b": 14.9,
+          "brand-c": 14.4,
+          "brand-d": 11.4,
+          "competitor-y": 6.9
         },
         "displayShare": {
-          "pepsi": 17.3,
-          "coca-cola": 17.8,
-          "7up": 7.4,
-          "mirinda": 4.5,
-          "mountain-dew": 5.9,
-          "rc-cola": 3
+          "brand-a": 17.3,
+          "competitor-x": 17.8,
+          "brand-b": 7.4,
+          "brand-c": 4.5,
+          "brand-d": 5.9,
+          "competitor-y": 3
         }
       },
       {
@@ -2767,28 +2767,28 @@
         "price": 92.6,
         "posm": 65.7,
         "brandShare": {
-          "pepsi": 35.2,
-          "coca-cola": 38.9,
-          "7up": 10.7,
-          "mirinda": 7.7,
-          "mountain-dew": 4.3,
-          "rc-cola": 3.2
+          "brand-a": 35.2,
+          "competitor-x": 38.9,
+          "brand-b": 10.7,
+          "brand-c": 7.7,
+          "brand-d": 4.3,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 35.4,
-          "coca-cola": 41.4,
-          "7up": 18.2,
-          "mirinda": 18.2,
-          "mountain-dew": 8.1,
-          "rc-cola": 10.1
+          "brand-a": 35.4,
+          "competitor-x": 41.4,
+          "brand-b": 18.2,
+          "brand-c": 18.2,
+          "brand-d": 8.1,
+          "competitor-y": 10.1
         },
         "displayShare": {
-          "pepsi": 7.1,
-          "coca-cola": 9.1,
-          "7up": 6.1,
-          "mirinda": 5.1,
-          "mountain-dew": 3,
-          "rc-cola": 4
+          "brand-a": 7.1,
+          "competitor-x": 9.1,
+          "brand-b": 6.1,
+          "brand-c": 5.1,
+          "brand-d": 3,
+          "competitor-y": 4
         }
       }
     ],
@@ -2803,28 +2803,28 @@
         "price": 93.6,
         "posm": 75.5,
         "brandShare": {
-          "pepsi": 36,
-          "coca-cola": 37.6,
-          "7up": 10.5,
-          "mirinda": 8.6,
-          "mountain-dew": 3.9,
-          "rc-cola": 3.4
+          "brand-a": 36,
+          "competitor-x": 37.6,
+          "brand-b": 10.5,
+          "brand-c": 8.6,
+          "brand-d": 3.9,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 26.1,
-          "coca-cola": 20.5,
-          "7up": 17.7,
-          "mirinda": 8.1,
-          "mountain-dew": 5.7,
-          "rc-cola": 6.4
+          "brand-a": 26.1,
+          "competitor-x": 20.5,
+          "brand-b": 17.7,
+          "brand-c": 8.1,
+          "brand-d": 5.7,
+          "competitor-y": 6.4
         },
         "displayShare": {
-          "pepsi": 12,
-          "coca-cola": 9.9,
-          "7up": 7.1,
-          "mirinda": 4.6,
-          "mountain-dew": 3.9,
-          "rc-cola": 4.2
+          "brand-a": 12,
+          "competitor-x": 9.9,
+          "brand-b": 7.1,
+          "brand-c": 4.6,
+          "brand-d": 3.9,
+          "competitor-y": 4.2
         }
       },
       {
@@ -2837,28 +2837,28 @@
         "price": 91.8,
         "posm": 75,
         "brandShare": {
-          "pepsi": 36.8,
-          "coca-cola": 36.6,
-          "7up": 10.7,
-          "mirinda": 8.3,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.5
+          "brand-a": 36.8,
+          "competitor-x": 36.6,
+          "brand-b": 10.7,
+          "brand-c": 8.3,
+          "brand-d": 4.1,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 21.7,
-          "coca-cola": 23.2,
-          "7up": 13.8,
-          "mirinda": 11.6,
-          "mountain-dew": 9.1,
-          "rc-cola": 4
+          "brand-a": 21.7,
+          "competitor-x": 23.2,
+          "brand-b": 13.8,
+          "brand-c": 11.6,
+          "brand-d": 9.1,
+          "competitor-y": 4
         },
         "displayShare": {
-          "pepsi": 11.6,
-          "coca-cola": 9.1,
-          "7up": 5.8,
-          "mirinda": 5.1,
-          "mountain-dew": 1.4,
-          "rc-cola": 4.7
+          "brand-a": 11.6,
+          "competitor-x": 9.1,
+          "brand-b": 5.8,
+          "brand-c": 5.1,
+          "brand-d": 1.4,
+          "competitor-y": 4.7
         }
       },
       {
@@ -2871,28 +2871,28 @@
         "price": 91.9,
         "posm": 70,
         "brandShare": {
-          "pepsi": 35.5,
-          "coca-cola": 38.4,
-          "7up": 10.4,
-          "mirinda": 8.2,
-          "mountain-dew": 4,
-          "rc-cola": 3.5
+          "brand-a": 35.5,
+          "competitor-x": 38.4,
+          "brand-b": 10.4,
+          "brand-c": 8.2,
+          "brand-d": 4,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 22.8,
-          "coca-cola": 24.3,
-          "7up": 15.8,
-          "mirinda": 9.2,
-          "mountain-dew": 8.5,
-          "rc-cola": 6.3
+          "brand-a": 22.8,
+          "competitor-x": 24.3,
+          "brand-b": 15.8,
+          "brand-c": 9.2,
+          "brand-d": 8.5,
+          "competitor-y": 6.3
         },
         "displayShare": {
-          "pepsi": 8.5,
-          "coca-cola": 10.3,
-          "7up": 5.9,
-          "mirinda": 3.7,
-          "mountain-dew": 2.2,
-          "rc-cola": 2.6
+          "brand-a": 8.5,
+          "competitor-x": 10.3,
+          "brand-b": 5.9,
+          "brand-c": 3.7,
+          "brand-d": 2.2,
+          "competitor-y": 2.6
         }
       },
       {
@@ -2905,28 +2905,28 @@
         "price": 92.3,
         "posm": 70.5,
         "brandShare": {
-          "pepsi": 34.9,
-          "coca-cola": 39,
-          "7up": 10.2,
-          "mirinda": 8.3,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.5
+          "brand-a": 34.9,
+          "competitor-x": 39,
+          "brand-b": 10.2,
+          "brand-c": 8.3,
+          "brand-d": 4.1,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 26.3,
-          "coca-cola": 26.6,
-          "7up": 12.4,
-          "mirinda": 10.9,
-          "mountain-dew": 7.7,
-          "rc-cola": 4.4
+          "brand-a": 26.3,
+          "competitor-x": 26.6,
+          "brand-b": 12.4,
+          "brand-c": 10.9,
+          "brand-d": 7.7,
+          "competitor-y": 4.4
         },
         "displayShare": {
-          "pepsi": 14.2,
-          "coca-cola": 15.7,
-          "7up": 4.4,
-          "mirinda": 4,
-          "mountain-dew": 3.6,
-          "rc-cola": 3.3
+          "brand-a": 14.2,
+          "competitor-x": 15.7,
+          "brand-b": 4.4,
+          "brand-c": 4,
+          "brand-d": 3.6,
+          "competitor-y": 3.3
         }
       },
       {
@@ -2939,28 +2939,28 @@
         "price": 91.7,
         "posm": 67.6,
         "brandShare": {
-          "pepsi": 34.9,
-          "coca-cola": 39.3,
-          "7up": 10,
-          "mirinda": 8.4,
-          "mountain-dew": 4,
-          "rc-cola": 3.4
+          "brand-a": 34.9,
+          "competitor-x": 39.3,
+          "brand-b": 10,
+          "brand-c": 8.4,
+          "brand-d": 4,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 26.8,
-          "coca-cola": 23.9,
-          "7up": 12.3,
-          "mirinda": 13,
-          "mountain-dew": 9.8,
-          "rc-cola": 8.3
+          "brand-a": 26.8,
+          "competitor-x": 23.9,
+          "brand-b": 12.3,
+          "brand-c": 13,
+          "brand-d": 9.8,
+          "competitor-y": 8.3
         },
         "displayShare": {
-          "pepsi": 11.6,
-          "coca-cola": 12,
-          "7up": 6.5,
-          "mirinda": 5.1,
-          "mountain-dew": 4.3,
-          "rc-cola": 4.3
+          "brand-a": 11.6,
+          "competitor-x": 12,
+          "brand-b": 6.5,
+          "brand-c": 5.1,
+          "brand-d": 4.3,
+          "competitor-y": 4.3
         }
       },
       {
@@ -2973,28 +2973,28 @@
         "price": 91.3,
         "posm": 64.3,
         "brandShare": {
-          "pepsi": 33.7,
-          "coca-cola": 40.1,
-          "7up": 10.4,
-          "mirinda": 8.4,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.4
+          "brand-a": 33.7,
+          "competitor-x": 40.1,
+          "brand-b": 10.4,
+          "brand-c": 8.4,
+          "brand-d": 4.1,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 22.3,
-          "coca-cola": 29.3,
-          "7up": 15.8,
-          "mirinda": 11.6,
-          "mountain-dew": 6,
-          "rc-cola": 7.4
+          "brand-a": 22.3,
+          "competitor-x": 29.3,
+          "brand-b": 15.8,
+          "brand-c": 11.6,
+          "brand-d": 6,
+          "competitor-y": 7.4
         },
         "displayShare": {
-          "pepsi": 11.6,
-          "coca-cola": 12.1,
-          "7up": 7,
-          "mirinda": 5.1,
-          "mountain-dew": 3.3,
-          "rc-cola": 1.4
+          "brand-a": 11.6,
+          "competitor-x": 12.1,
+          "brand-b": 7,
+          "brand-c": 5.1,
+          "brand-d": 3.3,
+          "competitor-y": 1.4
         }
       },
       {
@@ -3007,28 +3007,28 @@
         "price": 91.5,
         "posm": 66.5,
         "brandShare": {
-          "pepsi": 33.1,
-          "coca-cola": 40.2,
-          "7up": 10.6,
-          "mirinda": 8.5,
-          "mountain-dew": 4.2,
-          "rc-cola": 3.4
+          "brand-a": 33.1,
+          "competitor-x": 40.2,
+          "brand-b": 10.6,
+          "brand-c": 8.5,
+          "brand-d": 4.2,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 23.8,
-          "coca-cola": 36.7,
-          "7up": 14.2,
-          "mirinda": 11,
-          "mountain-dew": 12.8,
-          "rc-cola": 7.1
+          "brand-a": 23.8,
+          "competitor-x": 36.7,
+          "brand-b": 14.2,
+          "brand-c": 11,
+          "brand-d": 12.8,
+          "competitor-y": 7.1
         },
         "displayShare": {
-          "pepsi": 15.3,
-          "coca-cola": 13.9,
-          "7up": 9.3,
-          "mirinda": 5.3,
-          "mountain-dew": 1.8,
-          "rc-cola": 2.5
+          "brand-a": 15.3,
+          "competitor-x": 13.9,
+          "brand-b": 9.3,
+          "brand-c": 5.3,
+          "brand-d": 1.8,
+          "competitor-y": 2.5
         }
       },
       {
@@ -3041,28 +3041,28 @@
         "price": 92.8,
         "posm": 64.6,
         "brandShare": {
-          "pepsi": 33.1,
-          "coca-cola": 39,
-          "7up": 10.1,
-          "mirinda": 9.5,
-          "mountain-dew": 4.7,
-          "rc-cola": 3.6
+          "brand-a": 33.1,
+          "competitor-x": 39,
+          "brand-b": 10.1,
+          "brand-c": 9.5,
+          "brand-d": 4.7,
+          "competitor-y": 3.6
         },
         "promoShare": {
-          "pepsi": 17.6,
-          "coca-cola": 31.5,
-          "7up": 9.3,
-          "mirinda": 12,
-          "mountain-dew": 12,
-          "rc-cola": 4.6
+          "brand-a": 17.6,
+          "competitor-x": 31.5,
+          "brand-b": 9.3,
+          "brand-c": 12,
+          "brand-d": 12,
+          "competitor-y": 4.6
         },
         "displayShare": {
-          "pepsi": 18.5,
-          "coca-cola": 21.3,
-          "7up": 6.5,
-          "mirinda": 5.6,
-          "mountain-dew": 3.7,
-          "rc-cola": 3.7
+          "brand-a": 18.5,
+          "competitor-x": 21.3,
+          "brand-b": 6.5,
+          "brand-c": 5.6,
+          "brand-d": 3.7,
+          "competitor-y": 3.7
         }
       }
     ],
@@ -3077,28 +3077,28 @@
         "price": 92.6,
         "posm": 75.1,
         "brandShare": {
-          "pepsi": 37,
-          "coca-cola": 35.7,
-          "7up": 11.3,
-          "mirinda": 8.4,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.5
+          "brand-a": 37,
+          "competitor-x": 35.7,
+          "brand-b": 11.3,
+          "brand-c": 8.4,
+          "brand-d": 4.1,
+          "competitor-y": 3.5
         },
         "promoShare": {
-          "pepsi": 26.8,
-          "coca-cola": 20.1,
-          "7up": 13,
-          "mirinda": 14.1,
-          "mountain-dew": 6.7,
-          "rc-cola": 3.7
+          "brand-a": 26.8,
+          "competitor-x": 20.1,
+          "brand-b": 13,
+          "brand-c": 14.1,
+          "brand-d": 6.7,
+          "competitor-y": 3.7
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3111,28 +3111,28 @@
         "price": 90.8,
         "posm": 78.5,
         "brandShare": {
-          "pepsi": 36.8,
-          "coca-cola": 37.1,
-          "7up": 10.7,
-          "mirinda": 8.3,
-          "mountain-dew": 3.9,
-          "rc-cola": 3.2
+          "brand-a": 36.8,
+          "competitor-x": 37.1,
+          "brand-b": 10.7,
+          "brand-c": 8.3,
+          "brand-d": 3.9,
+          "competitor-y": 3.2
         },
         "promoShare": {
-          "pepsi": 24.5,
-          "coca-cola": 23,
-          "7up": 13.8,
-          "mirinda": 9.9,
-          "mountain-dew": 9.9,
-          "rc-cola": 5.3
+          "brand-a": 24.5,
+          "competitor-x": 23,
+          "brand-b": 13.8,
+          "brand-c": 9.9,
+          "brand-d": 9.9,
+          "competitor-y": 5.3
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3145,28 +3145,28 @@
         "price": 91.2,
         "posm": 73.1,
         "brandShare": {
-          "pepsi": 35.7,
-          "coca-cola": 37.8,
-          "7up": 11.1,
-          "mirinda": 7.9,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.4
+          "brand-a": 35.7,
+          "competitor-x": 37.8,
+          "brand-b": 11.1,
+          "brand-c": 7.9,
+          "brand-d": 4.1,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 22,
-          "coca-cola": 19.8,
-          "7up": 11.4,
-          "mirinda": 9.9,
-          "mountain-dew": 6.6,
-          "rc-cola": 5.5
+          "brand-a": 22,
+          "competitor-x": 19.8,
+          "brand-b": 11.4,
+          "brand-c": 9.9,
+          "brand-d": 6.6,
+          "competitor-y": 5.5
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3179,28 +3179,28 @@
         "price": 93.1,
         "posm": 73.6,
         "brandShare": {
-          "pepsi": 34.8,
-          "coca-cola": 38.2,
-          "7up": 11.3,
-          "mirinda": 8.2,
-          "mountain-dew": 4.1,
-          "rc-cola": 3.4
+          "brand-a": 34.8,
+          "competitor-x": 38.2,
+          "brand-b": 11.3,
+          "brand-c": 8.2,
+          "brand-d": 4.1,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 21.4,
-          "coca-cola": 20.7,
-          "7up": 9.1,
-          "mirinda": 8,
-          "mountain-dew": 6.9,
-          "rc-cola": 5.4
+          "brand-a": 21.4,
+          "competitor-x": 20.7,
+          "brand-b": 9.1,
+          "brand-c": 8,
+          "brand-d": 6.9,
+          "competitor-y": 5.4
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3213,28 +3213,28 @@
         "price": 93,
         "posm": 72,
         "brandShare": {
-          "pepsi": 34.3,
-          "coca-cola": 38.7,
-          "7up": 11.3,
-          "mirinda": 8.4,
-          "mountain-dew": 4,
-          "rc-cola": 3.3
+          "brand-a": 34.3,
+          "competitor-x": 38.7,
+          "brand-b": 11.3,
+          "brand-c": 8.4,
+          "brand-d": 4,
+          "competitor-y": 3.3
         },
         "promoShare": {
-          "pepsi": 21.1,
-          "coca-cola": 25.2,
-          "7up": 13.3,
-          "mirinda": 13.7,
-          "mountain-dew": 8.9,
-          "rc-cola": 7.4
+          "brand-a": 21.1,
+          "competitor-x": 25.2,
+          "brand-b": 13.3,
+          "brand-c": 13.7,
+          "brand-d": 8.9,
+          "competitor-y": 7.4
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3247,28 +3247,28 @@
         "price": 92.3,
         "posm": 68.1,
         "brandShare": {
-          "pepsi": 35,
-          "coca-cola": 37.6,
-          "7up": 11.3,
-          "mirinda": 8.5,
-          "mountain-dew": 4,
-          "rc-cola": 3.6
+          "brand-a": 35,
+          "competitor-x": 37.6,
+          "brand-b": 11.3,
+          "brand-c": 8.5,
+          "brand-d": 4,
+          "competitor-y": 3.6
         },
         "promoShare": {
-          "pepsi": 19.6,
-          "coca-cola": 22.8,
-          "7up": 15.2,
-          "mirinda": 8.9,
-          "mountain-dew": 5.8,
-          "rc-cola": 6.3
+          "brand-a": 19.6,
+          "competitor-x": 22.8,
+          "brand-b": 15.2,
+          "brand-c": 8.9,
+          "brand-d": 5.8,
+          "competitor-y": 6.3
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3281,28 +3281,28 @@
         "price": 91.5,
         "posm": 69.9,
         "brandShare": {
-          "pepsi": 34.8,
-          "coca-cola": 38.8,
-          "7up": 11.1,
-          "mirinda": 7.8,
-          "mountain-dew": 4,
-          "rc-cola": 3.4
+          "brand-a": 34.8,
+          "competitor-x": 38.8,
+          "brand-b": 11.1,
+          "brand-c": 7.8,
+          "brand-d": 4,
+          "competitor-y": 3.4
         },
         "promoShare": {
-          "pepsi": 24.6,
-          "coca-cola": 27.6,
-          "7up": 13.2,
-          "mirinda": 11,
-          "mountain-dew": 3.7,
-          "rc-cola": 5.1
+          "brand-a": 24.6,
+          "competitor-x": 27.6,
+          "brand-b": 13.2,
+          "brand-c": 11,
+          "brand-d": 3.7,
+          "competitor-y": 5.1
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3315,28 +3315,28 @@
         "price": 93.4,
         "posm": 70.1,
         "brandShare": {
-          "pepsi": 36.3,
-          "coca-cola": 36.8,
-          "7up": 10.9,
-          "mirinda": 8.2,
-          "mountain-dew": 4,
-          "rc-cola": 3.8
+          "brand-a": 36.3,
+          "competitor-x": 36.8,
+          "brand-b": 10.9,
+          "brand-c": 8.2,
+          "brand-d": 4,
+          "competitor-y": 3.8
         },
         "promoShare": {
-          "pepsi": 22.4,
-          "coca-cola": 30.8,
-          "7up": 17.8,
-          "mirinda": 10.3,
-          "mountain-dew": 7.5,
-          "rc-cola": 7.5
+          "brand-a": 22.4,
+          "competitor-x": 30.8,
+          "brand-b": 17.8,
+          "brand-c": 10.3,
+          "brand-d": 7.5,
+          "competitor-y": 7.5
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       }
     ],
@@ -3351,28 +3351,28 @@
         "price": 94,
         "posm": 74.7,
         "brandShare": {
-          "pepsi": 33.2,
-          "coca-cola": 37.5,
-          "7up": 12,
-          "mirinda": 8.4,
-          "mountain-dew": 4.9,
-          "rc-cola": 4
+          "brand-a": 33.2,
+          "competitor-x": 37.5,
+          "brand-b": 12,
+          "brand-c": 8.4,
+          "brand-d": 4.9,
+          "competitor-y": 4
         },
         "promoShare": {
-          "pepsi": 23.3,
-          "coca-cola": 27.4,
-          "7up": 9.6,
-          "mirinda": 11,
-          "mountain-dew": 6.8,
-          "rc-cola": 2.7
+          "brand-a": 23.3,
+          "competitor-x": 27.4,
+          "brand-b": 9.6,
+          "brand-c": 11,
+          "brand-d": 6.8,
+          "competitor-y": 2.7
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3385,28 +3385,28 @@
         "price": 95.6,
         "posm": 81.5,
         "brandShare": {
-          "pepsi": 32.5,
-          "coca-cola": 38.2,
-          "7up": 10.8,
-          "mirinda": 9.4,
-          "mountain-dew": 4.9,
-          "rc-cola": 4.3
+          "brand-a": 32.5,
+          "competitor-x": 38.2,
+          "brand-b": 10.8,
+          "brand-c": 9.4,
+          "brand-d": 4.9,
+          "competitor-y": 4.3
         },
         "promoShare": {
-          "pepsi": 27.4,
-          "coca-cola": 12.3,
-          "7up": 9.6,
-          "mirinda": 2.7,
-          "mountain-dew": 6.8,
-          "rc-cola": 2.7
+          "brand-a": 27.4,
+          "competitor-x": 12.3,
+          "brand-b": 9.6,
+          "brand-c": 2.7,
+          "brand-d": 6.8,
+          "competitor-y": 2.7
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3419,28 +3419,28 @@
         "price": 94.4,
         "posm": 74,
         "brandShare": {
-          "pepsi": 31.5,
-          "coca-cola": 39.3,
-          "7up": 11.2,
-          "mirinda": 8.8,
-          "mountain-dew": 4.7,
-          "rc-cola": 4.4
+          "brand-a": 31.5,
+          "competitor-x": 39.3,
+          "brand-b": 11.2,
+          "brand-c": 8.8,
+          "brand-d": 4.7,
+          "competitor-y": 4.4
         },
         "promoShare": {
-          "pepsi": 20.5,
-          "coca-cola": 26,
-          "7up": 5.5,
-          "mirinda": 16.4,
-          "mountain-dew": 6.8,
-          "rc-cola": 5.5
+          "brand-a": 20.5,
+          "competitor-x": 26,
+          "brand-b": 5.5,
+          "brand-c": 16.4,
+          "brand-d": 6.8,
+          "competitor-y": 5.5
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3453,28 +3453,28 @@
         "price": 93.4,
         "posm": 72.2,
         "brandShare": {
-          "pepsi": 30.4,
-          "coca-cola": 41.1,
-          "7up": 10.4,
-          "mirinda": 8.7,
-          "mountain-dew": 4.8,
-          "rc-cola": 4.6
+          "brand-a": 30.4,
+          "competitor-x": 41.1,
+          "brand-b": 10.4,
+          "brand-c": 8.7,
+          "brand-d": 4.8,
+          "competitor-y": 4.6
         },
         "promoShare": {
-          "pepsi": 26.4,
-          "coca-cola": 27.8,
-          "7up": 9.7,
-          "mirinda": 5.6,
-          "mountain-dew": 5.6,
-          "rc-cola": 6.9
+          "brand-a": 26.4,
+          "competitor-x": 27.8,
+          "brand-b": 9.7,
+          "brand-c": 5.6,
+          "brand-d": 5.6,
+          "competitor-y": 6.9
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3487,28 +3487,28 @@
         "price": 92.2,
         "posm": 76.1,
         "brandShare": {
-          "pepsi": 31.8,
-          "coca-cola": 40.1,
-          "7up": 10.2,
-          "mirinda": 8.3,
-          "mountain-dew": 5.2,
-          "rc-cola": 4.5
+          "brand-a": 31.8,
+          "competitor-x": 40.1,
+          "brand-b": 10.2,
+          "brand-c": 8.3,
+          "brand-d": 5.2,
+          "competitor-y": 4.5
         },
         "promoShare": {
-          "pepsi": 18.3,
-          "coca-cola": 22.5,
-          "7up": 12.7,
-          "mirinda": 7,
-          "mountain-dew": 5.6,
-          "rc-cola": 5.6
+          "brand-a": 18.3,
+          "competitor-x": 22.5,
+          "brand-b": 12.7,
+          "brand-c": 7,
+          "brand-d": 5.6,
+          "competitor-y": 5.6
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3521,28 +3521,28 @@
         "price": 94.9,
         "posm": 74.3,
         "brandShare": {
-          "pepsi": 33.4,
-          "coca-cola": 37.4,
-          "7up": 10.4,
-          "mirinda": 9.4,
-          "mountain-dew": 5.1,
-          "rc-cola": 4.4
+          "brand-a": 33.4,
+          "competitor-x": 37.4,
+          "brand-b": 10.4,
+          "brand-c": 9.4,
+          "brand-d": 5.1,
+          "competitor-y": 4.4
         },
         "promoShare": {
-          "pepsi": 19.1,
-          "coca-cola": 19.1,
-          "7up": 11.8,
-          "mirinda": 4.4,
-          "mountain-dew": 11.8,
-          "rc-cola": 2.9
+          "brand-a": 19.1,
+          "competitor-x": 19.1,
+          "brand-b": 11.8,
+          "brand-c": 4.4,
+          "brand-d": 11.8,
+          "competitor-y": 2.9
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3555,28 +3555,28 @@
         "price": 91.9,
         "posm": 65.3,
         "brandShare": {
-          "pepsi": 30.3,
-          "coca-cola": 40.1,
-          "7up": 11.2,
-          "mirinda": 9.4,
-          "mountain-dew": 4.5,
-          "rc-cola": 4.5
+          "brand-a": 30.3,
+          "competitor-x": 40.1,
+          "brand-b": 11.2,
+          "brand-c": 9.4,
+          "brand-d": 4.5,
+          "competitor-y": 4.5
         },
         "promoShare": {
-          "pepsi": 19.4,
-          "coca-cola": 29.2,
-          "7up": 12.5,
-          "mirinda": 9.7,
-          "mountain-dew": 4.2,
-          "rc-cola": 4.2
+          "brand-a": 19.4,
+          "competitor-x": 29.2,
+          "brand-b": 12.5,
+          "brand-c": 9.7,
+          "brand-d": 4.2,
+          "competitor-y": 4.2
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       },
       {
@@ -3589,28 +3589,28 @@
         "price": 92.4,
         "posm": 67.2,
         "brandShare": {
-          "pepsi": 31.1,
-          "coca-cola": 39.4,
-          "7up": 10.8,
-          "mirinda": 9.4,
-          "mountain-dew": 4.8,
-          "rc-cola": 4.5
+          "brand-a": 31.1,
+          "competitor-x": 39.4,
+          "brand-b": 10.8,
+          "brand-c": 9.4,
+          "brand-d": 4.8,
+          "competitor-y": 4.5
         },
         "promoShare": {
-          "pepsi": 21.9,
-          "coca-cola": 31.3,
-          "7up": 3.1,
-          "mirinda": 10.9,
-          "mountain-dew": 4.7,
-          "rc-cola": 4.7
+          "brand-a": 21.9,
+          "competitor-x": 31.3,
+          "brand-b": 3.1,
+          "brand-c": 10.9,
+          "brand-d": 4.7,
+          "competitor-y": 4.7
         },
         "displayShare": {
-          "pepsi": 0,
-          "coca-cola": 0,
-          "7up": 0,
-          "mirinda": 0,
-          "mountain-dew": 0,
-          "rc-cola": 0
+          "brand-a": 0,
+          "competitor-x": 0,
+          "brand-b": 0,
+          "brand-c": 0,
+          "brand-d": 0,
+          "competitor-y": 0
         }
       }
     ]

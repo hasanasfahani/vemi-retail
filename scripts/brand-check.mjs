@@ -26,6 +26,14 @@ const rules = [
   { id: 'prev-visit', level: 'warn', re: /(previous|last) visit/gi, msg: 'Compare to a trailing window ("vs trailing 7 days"), not a previous visit.' },
 ];
 
+/* Real brands are not clients (owner, 2 Dec 2026): anything a prospect
+   can see — the website, the public demo portal, /kit and their data —
+   uses the sample names (docs/BRAND-V2-PLAN.md D5). Scanned everywhere,
+   data and scripts included. */
+const REAL_BRAND = /\b(?:pepsi|coca[- ]?cola|7up|mirinda|mountain[- ]dew|baghdad soft|rc[- ]cola|carrefour)/i;
+const REAL_BRAND_ROOTS = ['lib/data', 'scripts', 'public'];
+const REAL_BRAND_EXT = /\.(json|mjs|js|svg|txt)$/;
+
 function walk(dir, out) {
   let entries; try { entries = readdirSync(dir); } catch { return; }
   for (const e of entries) {
@@ -65,6 +73,29 @@ for (const f of files) {
     }
   });
   if (alerts > 1) { warns++; console.log(`warn   ${rel}  [one-signal] ${alerts} AlertChips in one file. Max one Signal element per view.`); }
+}
+
+/* real-brand: the code above plus data, scripts and public text files. */
+const brandFiles = [...files];
+const walkAll = (dir) => {
+  let entries; try { entries = readdirSync(dir); } catch { return; }
+  for (const e of entries) {
+    if (e === 'node_modules' || e === '.next') continue;
+    const p = join(dir, e);
+    if (statSync(p).isDirectory()) walkAll(p); else if (REAL_BRAND_EXT.test(e)) brandFiles.push(p);
+  }
+};
+REAL_BRAND_ROOTS.forEach(walkAll);
+for (const f of brandFiles) {
+  const rel = relative(process.cwd(), f);
+  if (rel === `scripts${sep}brand-check.mjs`) continue;
+  readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+    const m = line.match(REAL_BRAND);
+    if (m) {
+      errors++;
+      console.log(`ERROR  ${rel}:${i + 1}  [real-brand] "${m[0]}" is a real brand, not a client. Use the sample names (Sample Beverages, Brand A–D, Competitor X).`);
+    }
+  });
 }
 console.log(`\nVemi brand check: ${files.length} files, ${errors} errors, ${warns} warnings.`);
 process.exit(errors ? 1 : 0);

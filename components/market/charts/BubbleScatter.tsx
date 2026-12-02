@@ -10,8 +10,8 @@
 
    The axes run on round numbers (720, 740 … IQD; 0, 10 … %) and each
    label goes on the side of its bubble away from the nearest neighbour,
-   so two brands that sit close together (Pepsi and Coca-Cola, 7UP and
-   Mirinda) never print on top of each other (docs/PORTAL-UX-PLAN.md V5).
+   so two brands that sit close together (Brand A and Competitor X, Brand B and
+   Brand C) never print on top of each other (docs/PORTAL-UX-PLAN.md V5).
    The ticks used to be the padded data range (739, 769, 799 …) and every
    label sat above its bubble. */
 
@@ -116,7 +116,7 @@ export default function BubbleScatter({
                   : { x: cx, y: cy + r + 15, anchor: "middle" as const };
                 return (
                   /* `xml:space` preserved, or SVG collapses the space in
-                     "Mountain Dew" and the chart reads "MountainDew". */
+                     "Brand D" and the chart reads "BrandD". */
                   <text
                     x={pos.x}
                     y={pos.y}

@@ -15,7 +15,7 @@ const posIds = view.outlets.slice(0, 30).map((o) => o.id);
 const request: FollowUpRequest = {
   id: "req-1",
   kpi: "availability",
-  brandId: "pepsi",
+  brandId: "brand-a",
   originMonth: "2026-08",
   cycle: "2026-09",
   createdAt: "2026-08-20",

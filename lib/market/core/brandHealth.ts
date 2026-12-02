@@ -1,7 +1,7 @@
 /* ============================================================
    PORTFOLIO BRAND HEALTH.
 
-   Baghdad Soft Drinks owns four brands in this category, and the
+   Sample Beverages owns four brands in this category, and the
    Execution Score the rest of the portal quotes describes only one of
    them. This computes the same composite — availability 30, shelf 25,
    assortment 20, price 15, POSM 10 — for every brand in the
@@ -10,7 +10,7 @@
 
    THE ONE COMPONENT THAT COULD NOT BE COPIED STRAIGHT ACROSS is shelf
    share. The client's score measures its share against a 40% par, and
-   that par is Pepsi's. Scoring Mountain Dew's 4% against it would rate
+   that par is Brand A's. Scoring Brand D's 4% against it would rate
    a small brand as catastrophic for being small, which is not health —
    it is size, and the portfolio already knows its brands are different
    sizes.

@@ -40,7 +40,7 @@ export function count(n: number, one: string, many = `${one}s`): string {
   return `${fmt(n)} ${n === 1 ? one : many}`;
 }
 
-/** "Pepsi" → "Pepsi's"; "Baghdad Soft Drinks" → "Baghdad Soft Drinks'". */
+/** "Brand A" → "Brand A's"; "Sample Beverages" → "Sample Beverages'". */
 export function possessive(name: string): string {
   return /s$/i.test(name.trim()) ? `${name}'` : `${name}'s`;
 }

@@ -17,7 +17,7 @@ describe("kpiReadings", () => {
   });
 
   it("has no client availability, price or shelf reading when only a rival brand is selected", () => {
-    const r = kpiReadings(applyFilters({ ...EMPTY_FILTERS, brands: ["coca-cola"] }, current));
+    const r = kpiReadings(applyFilters({ ...EMPTY_FILTERS, brands: ["competitor-x"] }, current));
     expect(r.availability).toBeNull();
     expect(r.price).toBeNull();
     expect(r.shelfShare).toBeNull();

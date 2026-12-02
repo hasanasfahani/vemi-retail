@@ -49,8 +49,8 @@ export function createContext(data: MarketData, options: ContextOptions = {}) {
   const historicMonths = months.filter((m) => !m.planned);
 
   const clientBrand = brands.find((b) => b.client) as Brand;
-  /* The company, not the lead brand. Baghdad Soft Drinks owns Pepsi,
-     7UP, Mirinda and Mountain Dew; share ceded from one of them to
+  /* The company, not the lead brand. Sample Beverages owns Brand A,
+     Brand B, Brand C and Brand D; share ceded from one of them to
      another is not a loss, and only an owner-level view can say so. */
   const clientOwner = clientBrand.owner;
   const portfolioBrands = brands.filter((b) => b.owner === clientOwner);

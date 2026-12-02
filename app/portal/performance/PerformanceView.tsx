@@ -74,7 +74,7 @@ function Performance({ view }: { view: MarketView }) {
   }[active as "availability" | "shelf" | "pricing" | "assortment" | "posm"];
   const gap = Math.round((measure.target - measure.value) * 10) / 10;
   /* Lower-case the measure mid-sentence, but never an acronym: it was
-     printing "Pepsi posm compliance". */
+     printing "Brand A posm compliance". */
   const named = measure.label.replace(/^[A-Z][a-z]/, (w) => w.toLowerCase());
   const title =
     gap > 0

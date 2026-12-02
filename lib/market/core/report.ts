@@ -92,7 +92,7 @@ export function buildReport(view: MarketView): Report {
      Risks are ranked as the Insights page ranks them: single outlets
      folded into the market finding that covers them, then priority,
      one card per rule first. Taking the critical findings in detection
-     order put "3 Pepsi lines empty at Karrada Supermarket 073" (2,160
+     order put "3 Brand A lines empty at Karrada Supermarket 073" (2,160
      facing-days) beside a 547,860 facing-day market finding, so the
      report and the portal disagreed on what matters most
      (docs/PORTAL-UX-PLAN.md J4). */
