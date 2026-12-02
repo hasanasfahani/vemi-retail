@@ -88,7 +88,7 @@ export default function GapBars({
                   aria-hidden
                 />
                 <span
-                  className="absolute top-1/2 h-2.5 -translate-y-1/2 rounded-[3px]"
+                  className="absolute top-1/2 h-2.5 -translate-y-1/2 rounded-full"
                   style={{
                     left: behind ? `${50 - width}%` : "50%",
                     width: `${width}%`,

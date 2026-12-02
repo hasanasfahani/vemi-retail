@@ -176,7 +176,7 @@ export default function ShelfScene({
                       {overlays && (
                         <text
                           x={left + 2} y={packTop - 3}
-                          fontSize={8.5} fontWeight={600} fill="var(--vm-text)" fontFamily="var(--vm-font-mono)"
+                          fontSize={8.5} fontWeight={600} fill="var(--vm-text)" fontFamily="var(--vm-font-sans)"
                         >
                           OUT OF STOCK · {slot.name}
                         </text>
@@ -237,14 +237,14 @@ export default function ShelfScene({
                   stay readable wherever a tall pack reaches up to them. */}
               <text
                 x={8} y={top + 13} fontSize={9.5} fill="var(--vm-text-muted)" letterSpacing={0.4}
-                fontFamily="var(--vm-font-mono)" stroke="var(--vm-bg)" strokeWidth={3} paintOrder="stroke"
+                fontFamily="var(--vm-font-sans)" stroke="var(--vm-bg)" strokeWidth={3} paintOrder="stroke"
               >
                 {shelf.label.toUpperCase()}
               </text>
               {dropped > 0 && (
                 <text
                   x={312} y={top + 13} textAnchor="end" fontSize={9} fill="var(--vm-text-muted)"
-                  fontFamily="var(--vm-font-mono)" stroke="var(--vm-bg)" strokeWidth={3} paintOrder="stroke"
+                  fontFamily="var(--vm-font-sans)" stroke="var(--vm-bg)" strokeWidth={3} paintOrder="stroke"
                 >
                   +{dropped} more
                 </text>

@@ -106,7 +106,7 @@ export default function Heatmap({
                   const v = value(row.id, col.id);
                   if (v === null)
                     return (
-                      <td key={col.id} className="rounded-sm bg-bg py-3 text-center text-text-muted" title="Not audited">
+                      <td key={col.id} className="rounded-[8px] bg-bg py-3 text-center text-text-muted" title="Not audited">
                         —
                       </td>
                     );
@@ -121,7 +121,7 @@ export default function Heatmap({
                   return (
                     <td
                       key={col.id}
-                      className="rounded-sm"
+                      className="rounded-[8px]"
                       style={{
                         background: fill(v),
                         color: ink(v),

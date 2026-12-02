@@ -73,12 +73,12 @@ export default function StackedBars({
             </>
           ) : (
             <>
-              <XAxis dataKey={xKey} {...AXIS} axisLine={{ stroke: "var(--vm-chart-grid)" }} />
+              <XAxis dataKey={xKey} {...AXIS} axisLine={false} tickMargin={8} />
               <YAxis width={48} domain={[0, top]} ticks={ticks} allowDataOverflow {...AXIS} tickFormatter={tick} />
             </>
           )}
           <Tooltip
-            cursor={{ fill: "var(--vm-primary-tint)", opacity: 0.6 }}
+            cursor={{ fill: "var(--vm-track)", opacity: 0.7 }}
             content={<ChartTooltip format={format ?? ((v) => `${v}${unit}`)} />}
           />
           {series.map((s, i) => (
@@ -90,12 +90,14 @@ export default function StackedBars({
               fill={s.color}
               stroke={s.outline ?? "var(--vm-surface)"}
               strokeWidth={s.outline ? 1.5 : stacked ? 2 : 0}
+              /* v2.0 (BRAND.md §7): round-topped columns; in a stack only the
+                 outer end of the last segment is rounded. */
               radius={
                 stacked
                   ? i === series.length - 1
-                    ? flat ? [0, 3, 3, 0] : [3, 3, 0, 0]
+                    ? flat ? [0, 8, 8, 0] : [8, 8, 0, 0]
                     : 0
-                  : flat ? [0, 3, 3, 0] : [3, 3, 0, 0]
+                  : flat ? [0, 8, 8, 0] : [8, 8, 0, 0]
               }
               isAnimationActive={false}
             />

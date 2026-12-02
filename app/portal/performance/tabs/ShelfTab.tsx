@@ -232,7 +232,7 @@ export default function ShelfTab({ view }: { view: MarketView }) {
               meta: `${p.total.toLocaleString(LOCALE)} facings measured at this height`,
               trailing:
                 eye && p.id !== "eye" ? (
-                  <span className="shrink-0 font-mono text-xs text-text-muted">
+                  <span className="shrink-0 text-xs text-text-muted">
                     {p.clientShare > eye.clientShare ? "+" : ""}
                     {Math.round((p.clientShare - eye.clientShare) * 10) / 10}pt vs eye
                   </span>
@@ -246,14 +246,14 @@ export default function ShelfTab({ view }: { view: MarketView }) {
       </div>
 
       <section>
-        <SectionHead title="Best executing shelves" lead="Drawn from each outlet's own audit rows, so the picture and the numbers cannot disagree." />
+        <SectionHead icon="photo" title="Best executing shelves" lead="Drawn from each outlet's own audit rows, so the picture and the numbers cannot disagree." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {s.best.map((row) => cardFor(row, "Best in class"))}
         </div>
       </section>
 
       <section>
-        <SectionHead title="Weakest executing shelves" lead="The shelves to visit first, with what is missing marked on them." />
+        <SectionHead icon="alert-triangle" title="Weakest executing shelves" lead="The shelves to visit first, with what is missing marked on them." />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {s.worst.map((row) => cardFor(row, "Needs attention"))}
         </div>

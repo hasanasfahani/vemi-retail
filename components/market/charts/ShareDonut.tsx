@@ -56,15 +56,16 @@ export default function ShareDonut({
           {centerLabel && <span className="vm-label">{centerLabel}</span>}
         </div>
       )}
+      {/* v2.0 (BRAND.md §7): one segmented pill bar with 4px gaps. */}
       <div
-        className="flex h-6 w-full overflow-hidden rounded-sm"
+        className="flex h-3 w-full gap-1"
         role="img"
         aria-label={slices.map((s) => `${s.name} ${pct(s.value).toFixed(1)}%`).join(", ")}
       >
         {slices.map((slice, i) => (
           <span
             key={slice.id}
-            className="h-full border-r-2 border-white last:border-r-0"
+            className="h-full min-w-[4px] rounded-full"
             style={{
               width: `${pct(slice.value)}%`,
               background: colorOf(slice.id, i),
@@ -78,7 +79,7 @@ export default function ShareDonut({
         {slices.map((slice, i) => (
           <li key={slice.id} className="flex items-center gap-2 border-b border-line py-1.5 text-sm">
             <span
-              className="h-2.5 w-2.5 shrink-0 rounded-[3px]"
+              className="h-2.5 w-2.5 shrink-0 rounded-full"
               style={{
                 background: colorOf(slice.id, i),
                 boxShadow: outlineOf(slice.id) ? `inset 0 0 0 1.5px ${outlineOf(slice.id)}` : undefined,

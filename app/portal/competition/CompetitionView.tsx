@@ -153,7 +153,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
         description="Where your brands win and lose the shelf against every rival, on price, presence and position."
       />
       {narrowed && (
-        <p className="rounded-md bg-primary-tint px-4 py-3 text-sm text-text">
+        <p className="rounded-[14px] bg-panel px-4 py-3 text-sm text-text">
           The brand and SKU filters do not apply on this page — a comparison needs every brand in
           it. City, channel and retailer filters are applied as normal.
         </p>
@@ -163,6 +163,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
       {/* ---------- A · scoreboard ---------- */}
       <section>
         <SectionHead
+          icon="competition"
           title="Competitive scoreboard"
           lead="Every brand measured the same way, on the same outlets and facings."
           info={
@@ -174,7 +175,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
             </InfoTip>
           }
           actions={
-            <span className="font-mono text-xs text-text-muted">
+            <span className="text-xs text-text-muted">
               {all.posCount.toLocaleString(LOCALE)} audited outlets · {all.totalFacings.toLocaleString(LOCALE)} facings
             </span>
           }
@@ -351,7 +352,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
                 <span key={b.id} className="flex flex-col items-center gap-0.5">
                   <span className="inline-flex items-center gap-1.5 text-xs text-text-muted">
                     <span
-                      className="h-2 w-2 shrink-0 rounded-[2px]"
+                      className="h-2 w-2 shrink-0 rounded-full"
                       style={brandSwatch(b.id)}
                       aria-hidden
                     />
@@ -467,6 +468,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
       {/* ---------- E · competitive findings ---------- */}
       <section>
         <SectionHead
+          icon="flag"
           title="Competitive findings"
           lead="Everything the audit measured against a rival rather than a target."
         />
@@ -522,21 +524,21 @@ function ScoreCard({ row, leader, month }: { row: BrandRow; leader: BrandRow; mo
 
   return (
     <article
-      className={`flex min-w-0 flex-col rounded-lg border bg-surface p-6 ${
-        row.isClient ? "border-chart-1" : "border-line"
+      className={`flex min-w-0 flex-col rounded-[24px] bg-surface p-6 ${
+        row.isClient ? "ring-2 ring-chart-1" : ""
       }`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
             <span
-              className="h-2.5 w-2.5 shrink-0 rounded-[3px]"
+              className="h-2.5 w-2.5 shrink-0 rounded-full"
               style={brandSwatch(row.id)}
               aria-hidden
             />
             {/* Words never split: "Competitor X" broke at its hyphen beside
                 the "Category leader" pill. */}
-            <h3 className="text-lg font-semibold text-text">
+            <h3 className="text-lg font-bold tracking-[-0.015em] text-text">
               {row.name.split(" ").map((word, i) => (
                 <Fragment key={i}>
                   {i > 0 && " "}
@@ -547,13 +549,13 @@ function ScoreCard({ row, leader, month }: { row: BrandRow; leader: BrandRow; mo
           </div>
           <p className="mt-0.5 truncate text-sm text-text-muted">{row.owner}</p>
         </div>
-        {/* Roles, not health: neutral mono tags rather than band chips. */}
+        {/* Roles, not health: neutral pills rather than band chips. */}
         {row.isClient ? (
-          <span className="shrink-0 rounded-full bg-primary-tint px-2.5 py-1 text-[12.5px] font-medium text-text">
+          <span className="inline-flex h-[26px] shrink-0 items-center rounded-full bg-primary-tint px-[11px] text-[12.5px] font-medium text-text">
             Your brand
           </span>
         ) : row.id === leader.id ? (
-          <span className="shrink-0 rounded-full border border-text px-2.5 py-1 text-[12.5px] font-medium text-text">
+          <span className="inline-flex h-[26px] shrink-0 items-center rounded-full bg-track px-[11px] text-[12.5px] font-medium text-text">
             Category leader
           </span>
         ) : null}
@@ -589,7 +591,7 @@ function ScoreCard({ row, leader, month }: { row: BrandRow; leader: BrandRow; mo
         ))}
       </dl>
 
-      <p className="mt-4 border-t border-line pt-3 font-mono text-xs text-text-muted">
+      <p className="mt-4 border-t border-line pt-3 text-xs text-text-muted">
         {row.outlets.toLocaleString(LOCALE)} outlets stocking · {row.facings.toLocaleString(LOCALE)} facings ·
         price index {row.priceIndex}
       </p>

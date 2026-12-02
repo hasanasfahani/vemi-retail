@@ -61,7 +61,7 @@ export default function KpiGapBar({
     /* The tab's hero figure (brand KPI hero: mono label, 56px value),
        drawn against its target, then the two counts that scope the
        problem, then the tab's actions. */
-    <section className="rounded-lg border border-line bg-surface p-6">
+    <section className="rounded-[24px] bg-surface p-6">
       <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-6">
         {/* the figure */}
         <div className="min-w-[240px] flex-1">
@@ -124,7 +124,7 @@ export default function KpiGapBar({
             <span className="tnum text-[28px] leading-8">{affectedPos.toLocaleString(LOCALE)}</span>
             <span className="ml-2 text-sm text-text-muted">outlets affected</span>
           </p>
-          <p className="mt-1 font-mono text-sm text-text">
+          <p className="mt-1 text-sm text-text">
             {issues.toLocaleString(LOCALE)}
             <span className="ml-1.5 font-sans text-text-muted">{issueNoun}</span>
           </p>

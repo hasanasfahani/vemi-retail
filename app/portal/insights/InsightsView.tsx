@@ -122,7 +122,7 @@ function Insights({ view }: { view: MarketView }) {
       <section>
         {/* No subtitle: the page description already says how findings are
             ranked (docs/PORTAL-UX-PLAN.md C8). */}
-        <SectionHead title="What the audit found" />
+        <SectionHead icon="insights" title="What the audit found" />
 
         <div className="mb-6">
           <Tabs tabs={tabs} active={outcome} onChange={(id) => setOutcome(id as Outcome | "all")} />

@@ -65,7 +65,7 @@ export default function BubbleScatter({
             tickFormatter={(v: number) => `${Math.round(v).toLocaleString(LOCALE)}${xUnit}`}
             label={{
               value: xLabel, position: "insideBottom", offset: -12,
-              fill: "var(--vm-text-muted)", fontSize: 12, fontFamily: "var(--vm-font-mono)",
+              fill: "var(--vm-text-muted)", fontSize: 12, fontFamily: "var(--vm-font-sans)",
             }}
           />
           <YAxis

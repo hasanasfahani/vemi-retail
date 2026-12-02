@@ -49,12 +49,12 @@ export default function SplitBars({
     <div className="flex flex-col">
       <p className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-text-muted">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2 w-3 rounded-[2px] bg-chart-1" aria-hidden />
+          <span className="inline-block h-2.5 w-2.5 rounded-full bg-chart-1" aria-hidden />
           {presentLabel}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span
-            className="inline-block h-2 w-3 rounded-[2px] border border-line-strong bg-bg"
+            className="inline-block h-2.5 w-2.5 rounded-full bg-track ring-1 ring-inset ring-line-strong"
             aria-hidden
           />
           {missingLabel}
@@ -84,7 +84,7 @@ export default function SplitBars({
                 </span>
               </div>
               <div
-                className="mt-1.5 h-2.5 overflow-hidden rounded-[3px] border border-line-strong bg-bg"
+                className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-track"
                 style={{ width: `${Math.max(4, width)}%` }}
                 role="img"
                 aria-label={`${row.label}: ${row.present.toLocaleString(LOCALE)} of ${row.total.toLocaleString(LOCALE)} present, ${missing.toLocaleString(LOCALE)} missing`}
