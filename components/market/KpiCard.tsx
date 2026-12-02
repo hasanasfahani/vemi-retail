@@ -102,7 +102,7 @@ export default function KpiCard({
        link is an overlay underneath the content and the controls sit
        above it. */
     <article
-      className={`vm-kpi ${size === "compact" ? "vm-kpi--compact" : ""} group relative transition-colors hover:z-20 hover:border-line-strong focus-within:z-20 focus-within:border-primary`}
+      className={`vm-kpi ${size === "compact" ? "vm-kpi--compact" : ""} group relative transition-shadow hover:z-20 hover:shadow-pill focus-within:z-20 focus-within:shadow-pill`}
     >
       <Link
         href={href}
@@ -114,7 +114,7 @@ export default function KpiCard({
           movement figure, where it has room (it clipped every tile at
           1280px when it shared this row). */}
       <div className="vm-kpi__top relative z-10">
-        <span className="vm-label min-w-0 truncate">{label}</span>
+        <span className="min-w-0 truncate text-[15px] font-semibold text-text">{label}</span>
         <span className="relative z-10 flex shrink-0 items-center gap-1">
           {explain && <InfoTip label={`How ${label} is measured`}>{explain}</InfoTip>}
           {watch && (
@@ -141,7 +141,7 @@ export default function KpiCard({
             <span className="text-text-muted">—</span>
           )}
         </span>
-        <TargetSpark points={trend} target={target} width={size === "hero" ? 140 : 112} height={size === "hero" ? 52 : 40} />
+        <TargetSpark points={trend} target={target} width={size === "hero" ? 168 : 128} height={size === "hero" ? 56 : 44} />
       </div>
 
       {/* value against target, drawn: the track runs past the target so
@@ -198,7 +198,7 @@ export default function KpiCard({
         )}
         <span className="pointer-events-none">
           {delta === null ? (
-            <span className="mono text-xs text-text-muted">
+            <span className="text-[13px] text-text-muted">
               No comparison {deltaLabel ?? "vs the prior cycle"}
             </span>
           ) : (

@@ -1,19 +1,22 @@
 "use client";
 
-/* Audit coverage, demoted.
+/* Audit coverage (v2.0, the approved dashboard mockup): one white card
+   with the share audited as a ring, the count and what is left beside
+   it, the cycle as four quarter segments, and the daily rates at the
+   end.
 
-   The figure still matters — it is what the contract is judged on —
+   The figure still matters, since it is what the contract is judged on,
    but it is not what a commercial director opens the portal to find
-   out. So it keeps every number the ring carried and gives up the
-   space: one strip, one bar, the quarter marks still on the track.
+   out, so it stays one compact card under the page title.
 
    "On track" stays arithmetic: outlets remaining ÷ days remaining,
    against the rate achieved so far. */
 
 import { BAND_GAUGE } from "./ui/health";
 import { BandChip } from "@/components/vemi/BandChip";
+import { Ring } from "@/components/vemi/Ring";
 import { count, fmt } from "@/lib/format";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export default function CoverageStrip({
   audited,
@@ -34,60 +37,52 @@ export default function CoverageStrip({
   perDaySoFar: number;
   perDayRequired: number;
   onTrack: boolean;
-  /* The "how is coverage measured" control, at the end of the header
-     row. It used to be placed absolutely over the strip, which needed
-     56px of right padding and stopped the bar short of the edge. */
+  /* The "how is coverage measured" control, at the end of the card. */
   info?: ReactNode;
 }) {
-  /* Progress carries the verdict with the chip: Violet on the Vemi
-     surface, green on track or orange behind plan in the client portal. */
+  /* Progress carries the verdict with the chip: green on track, orange
+     behind plan. */
   const color = onTrack ? BAND_GAUGE.strong : BAND_GAUGE.attention;
+  const clamped = Math.max(0, Math.min(100, pct));
 
   return (
-    <section className="rounded-lg border border-line bg-surface px-6 py-5">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 font-mono text-sm text-text-muted">
-          <span className="vm-label mr-1">Audit coverage</span>
-          <span className="font-medium text-text">
-            {fmt(audited)} / {fmt(contracted)} audited
-          </span>
-          <span aria-hidden>·</span>
-          <span className="font-medium text-text">{pct}%</span>
-          <span aria-hidden>·</span>
-          <span>{fmt(remaining)} remaining</span>
-          <span aria-hidden>·</span>
-          <span>{count(daysRemaining, "day")} left</span>
-        </p>
+    <section className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-[24px] bg-surface px-6 py-5">
+      <Ring value={clamped} size={78} stroke={9} color={color} label={`${pct}% of the contracted outlets audited`}>
+        <span className="text-[17px] font-bold tabular-nums tracking-[-0.02em] text-text">{Math.round(pct)}%</span>
+      </Ring>
 
-        <BandChip band={onTrack ? "strong" : "attention"} label={onTrack ? "On track" : "Behind plan"} size="sm" />
-
-        <span className="ml-auto flex shrink-0 items-center gap-3">
-          <span className="font-mono text-xs text-text-muted">
-            {perDaySoFar}/day so far · {perDayRequired}/day needed
+      <div className="min-w-[240px] flex-1">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <p className="text-[17px] font-bold tracking-[-0.015em] text-text">
+            {fmt(audited)} of {fmt(contracted)} outlets audited
+          </p>
+          <span className="text-sm text-text-muted">
+            {fmt(remaining)} remaining · {count(daysRemaining, "day")} left
           </span>
-          {info}
-        </span>
+          <BandChip band={onTrack ? "strong" : "attention"} label={onTrack ? "On track" : "Behind plan"} size="sm" />
+        </div>
+
+        {/* The cycle in quarters, kept from the ring: they are what turn
+            a bar into a plan rather than a decoration. */}
+        <div className="mt-3.5 grid grid-cols-4 gap-1.5" role="img" aria-label={`${pct}% of the contracted outlets audited`}>
+          {[0, 1, 2, 3].map((q) => {
+            const part = Math.max(0, Math.min(1, (clamped - q * 25) / 25));
+            return (
+              <span key={q} className="h-2.5 overflow-hidden rounded-full bg-track">
+                <span className="block h-full rounded-full" style={{ width: `${part * 100}%`, background: color }} />
+              </span>
+            );
+          })}
+        </div>
       </div>
 
-      <div
-        className="vm-gauge mt-4 overflow-hidden"
-        role="img"
-        aria-label={`${pct}% of the contracted outlets audited`}
-      >
-        <div
-          className="vm-gauge__fill"
-          style={{ "--pct": `${Math.max(0, Math.min(100, pct))}%`, background: color } as CSSProperties}
-        />
-        {/* Quarter marks, kept from the ring — they are what turn a bar
-            into a plan rather than a decoration. */}
-        {[25, 50, 75].map((mark) => (
-          <span
-            key={mark}
-            className="absolute top-0 h-full w-[2px] bg-surface"
-            style={{ left: `${mark}%` }}
-            aria-hidden
-          />
-        ))}
+      <div className="flex shrink-0 items-center gap-3">
+        <p className="text-right text-[13px] leading-5 text-text-muted">
+          <b className="font-bold tabular-nums text-text">{perDaySoFar}</b>/day so far
+          <br />
+          <b className="font-bold tabular-nums text-text">{perDayRequired}</b>/day needed
+        </p>
+        {info}
       </div>
     </section>
   );

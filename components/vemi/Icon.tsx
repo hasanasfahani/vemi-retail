@@ -230,6 +230,7 @@ const GLYPHS = {
   ),
   /* v2.0 website */
   tick: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  flag: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
   calendar: (
     <>
       <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />

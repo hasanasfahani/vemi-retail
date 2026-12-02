@@ -39,9 +39,9 @@ export default function GovernorateHealthCard({
     : 0;
 
   return (
-    <article className="flex min-w-0 flex-col rounded-lg border border-line bg-surface p-6 ">
+    <article className="flex min-w-0 flex-col rounded-[24px] bg-surface p-6">
       <div className="flex items-baseline justify-between gap-2">
-        <h3 className="min-w-0 truncate text-lg font-semibold text-text">
+        <h3 className="min-w-0 truncate text-lg font-bold tracking-[-0.015em] text-text">
           {health.name}
           {/* Five governorates share a name with their capital; Nineveh
               does not, and a reader who knows the audit works Mosul
@@ -53,7 +53,7 @@ export default function GovernorateHealthCard({
           )}
         </h3>
         <span className="flex shrink-0 items-center gap-1">
-          <span className="mono text-xs text-text-muted">
+          <span className="text-xs text-text-muted">
             {fmt(health.outlets)} audited
           </span>
           {watch}
@@ -62,8 +62,8 @@ export default function GovernorateHealthCard({
 
       {/* Was a ring; the brand avoids donut forms. */}
       <div className="mt-4 flex items-baseline gap-1">
-        <span className="tnum text-[44px] leading-[48px]">{health.score}</span>
-        <span className="font-mono text-xs text-text-muted">/ 100</span>
+        <span className="tnum text-[44px] font-bold leading-[48px] tracking-[-0.035em] text-text">{health.score}</span>
+        <span className="text-xs font-medium text-text-muted">/ 100</span>
       </div>
       <Gauge className="mt-3" value={health.score} max={100} band={health.band} label={`${health.name} score ${health.score} of 100`} />
 
@@ -76,9 +76,9 @@ export default function GovernorateHealthCard({
           detail={componentDetail(health.score, health.components)}
         />
         {deltaLabel === null ? (
-          <span className="font-mono text-xs text-text-muted">no earlier cycle</span>
+          <span className="text-xs text-text-muted">no earlier cycle</span>
         ) : health.delta === null ? (
-          <span className="font-mono text-xs text-text-muted">loading last cycle…</span>
+          <span className="text-xs text-text-muted">loading last cycle…</span>
         ) : (
           <Delta value={health.delta} unit="" floor={1} better="up" label={deltaLabel} />
         )}
@@ -88,7 +88,7 @@ export default function GovernorateHealthCard({
         <MainGap part={health.weakest} />
       </div>
 
-      <p className="mono mt-1.5 flex items-center justify-between gap-2 text-xs text-text-muted">
+      <p className="mt-1.5 flex items-center justify-between gap-2 text-xs text-text-muted">
         <span>{covered}% of the city covered</span>
         <Link
           href={`/portal/pos?governorate=${health.governorateId}`}

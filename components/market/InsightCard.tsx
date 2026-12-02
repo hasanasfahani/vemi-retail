@@ -38,10 +38,12 @@ const PRIORITY_WORD: Record<DecisionInsight["priorityBand"], string> = {
   medium: "Medium",
   low: "Low",
 };
+/* v2.0: priority is a pill (BRAND.md §6), urgency in the status tint
+   with its word and glyph; low priority is a neutral Track pill. */
 const PRIORITY_TONE: Record<DecisionInsight["priorityBand"], string> = {
-  high: "text-status-critical-text",
-  medium: "text-status-attention-text",
-  low: "text-text-muted",
+  high: "bg-status-critical-tint text-status-critical-text",
+  medium: "bg-status-attention-tint text-status-attention-text",
+  low: "bg-track text-text-body",
 };
 
 /* Stated on any finding that claims a change, and only on those. A
@@ -95,7 +97,7 @@ export default function InsightCard({
        it is hidden from the keyboard and from screen readers because
        the "Open analysis" button below does the same thing and is the
        one that should be announced and tabbed to. */
-    <article className="group relative flex min-w-0 flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-line-strong">
+    <article className="group relative flex min-w-0 flex-col rounded-[24px] bg-surface p-6 transition-shadow hover:shadow-pill">
       {onOpen ? (
         <button
           type="button"
@@ -112,21 +114,19 @@ export default function InsightCard({
           priority is said in words with its urgency glyph. One line:
           the outlet count moved to the badge row, where it no longer
           pushed this onto a second line on every card. */}
-      <div className="pointer-events-none relative z-10 flex min-w-0">
-        <span
-          title={kicker}
-          className="min-w-0 truncate whitespace-nowrap text-[13px] font-medium text-text-muted"
-        >
-          <span className={PRIORITY_TONE[insight.priorityBand]}>
-            {insight.priorityBand !== "low" && (
-              <Icon
-                name={insight.priorityBand === "high" ? "alert-octagon" : "alert-triangle"}
-                className="-mt-0.5 mr-1 inline h-3.5 w-3.5 align-middle"
-              />
-            )}
-            {PRIORITY_WORD[insight.priorityBand]}
-          </span>{" "}
-          · {OUTCOME_LABEL[insight.outcome]}
+      <div className="pointer-events-none relative z-10 flex min-w-0 items-center gap-2.5" title={kicker}>
+        <span className={`inline-flex h-[26px] shrink-0 items-center gap-1.5 rounded-full px-[11px] text-[12.5px] font-medium ${PRIORITY_TONE[insight.priorityBand]}`}>
+          {insight.priorityBand !== "low" && (
+            <Icon
+              name={insight.priorityBand === "high" ? "alert-octagon" : "alert-triangle"}
+              size={16}
+              className="h-[13px] w-[13px]"
+            />
+          )}
+          {PRIORITY_WORD[insight.priorityBand]}
+        </span>
+        <span className="min-w-0 truncate whitespace-nowrap text-[13px] font-medium text-text-muted">
+          {OUTCOME_LABEL[insight.outcome]}
         </span>
       </div>
 
@@ -136,7 +136,7 @@ export default function InsightCard({
           information when nearly every finding is one, so the exception
           gets the glyph (green, with its word for screen readers)
           (docs/PORTAL-UX-PLAN.md C3). */}
-      <h3 className="pointer-events-none relative z-10 mt-3 flex min-h-[56px] gap-2 text-lg font-semibold leading-7 text-text">
+      <h3 className="pointer-events-none relative z-10 mt-4 flex min-h-[52px] gap-2 text-[18px] font-bold leading-[1.4] tracking-[-0.015em] text-text">
         {insight.direction === "win" && (
           <Icon name="trend" className="mt-1.5 h-4 w-4 text-status-strong-text" label="Win" />
         )}
@@ -147,12 +147,12 @@ export default function InsightCard({
           has in the finding. */}
       {money !== null ? (
         <p className="pointer-events-none relative z-10 mt-3">
-          <span className="tnum block text-[28px] leading-9">≈{formatIqd(money)} IQD</span>
+          <span className="tnum block text-[34px] font-bold leading-[1.15] tracking-[-0.03em] text-text">≈{formatIqd(money)} IQD</span>
           <span className="block text-sm text-text-muted">at stake · {insight.impact.label}</span>
         </p>
       ) : impact ? (
         <p className="pointer-events-none relative z-10 mt-3">
-          <span className="tnum block text-[28px] leading-9">{impact.figure}</span>
+          <span className="tnum block text-[34px] font-bold leading-[1.15] tracking-[-0.03em] text-text">{impact.figure}</span>
           <span className="block text-sm text-text-muted">{impact.unit}</span>
         </p>
       ) : (
@@ -164,7 +164,7 @@ export default function InsightCard({
       <div className="pointer-events-none relative z-10 mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm text-text-muted">
         {/* The count, not the rule's own scope wording, so every card
             prints the same field in the same place. */}
-        <span className="font-mono text-xs">{count(insight.scope.outlets, "outlet")}</span>
+        <span className="text-[13px]">{count(insight.scope.outlets, "outlet")}</span>
         {/* Only the exceptions are badged (PD3): an estimated finding,
             and a money figure, which is modelled from a measured count. */}
         {insight.confidence !== "measured" && (
@@ -182,12 +182,14 @@ export default function InsightCard({
 
       <div className="relative z-10 mt-auto pt-5">
         {onOpen ? (
-          <Button variant="secondary" size="sm" onClick={() => onOpen(insight)}>
+          <Button variant="soft" size="sm" onClick={() => onOpen(insight)}>
             Open analysis
+            <Icon name="arrow-right" size={16} className="h-3.5 w-3.5" />
           </Button>
         ) : (
-          <a href={insight.cta.href} className={buttonClass("secondary", { size: "sm" })}>
+          <a href={insight.cta.href} className={buttonClass("soft", { size: "sm" })}>
             {insight.cta.label}
+            <Icon name="arrow-right" size={16} className="h-3.5 w-3.5" />
           </a>
         )}
       </div>

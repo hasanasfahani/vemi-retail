@@ -51,8 +51,12 @@ export default function WatchEye({
   const { add, remove, has, ready } = useWatchlist();
   const watching = has(kpi, scope);
   const what = `${WATCH_KPI_LABEL[kpi]} · ${scopeLabel(scope)}`;
-  const box = size === "sm" ? "h-5 w-5" : "h-6 w-6";
-  const glyph = size === "sm" ? "h-[13px] w-[13px]" : "h-[15px] w-[15px]";
+  /* v2.0: in a tile header (sm) the eye is a 28px Track circle beside the
+     info button (BRAND.md §6, KPI tile); in a list it stays a bare glyph
+     so a column of eyes does not dominate the rows. */
+  const box = size === "sm" ? "h-7 w-7" : "h-6 w-6";
+  const glyph = size === "sm" ? "h-[14px] w-[14px]" : "h-[15px] w-[15px]";
+  const tile = size === "sm";
 
   return (
     <button
@@ -76,10 +80,12 @@ export default function WatchEye({
          row, but the hit area reaches past it (a 36–40px target) through
          an invisible ::after. Watching is Violet; not watching is the
          Line-strong outline. */
-      className={`relative inline-flex shrink-0 items-center justify-center rounded-sm transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 after:absolute after:-inset-2 after:content-[''] disabled:opacity-30 ${box} ${
+      className={`relative inline-flex shrink-0 items-center justify-center rounded-full transition-[color,background-color,border-color,scale] duration-150 ease-[var(--vm-ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 after:absolute after:-inset-2 after:content-[''] disabled:opacity-30 ${box} ${
         watching
-          ? "text-primary hover:bg-primary-tint"
-          : "text-line-strong hover:bg-bg hover:text-text"
+          ? `text-primary ${tile ? "bg-primary-tint" : "hover:bg-primary-tint"}`
+          : tile
+            ? "bg-track text-text-muted hover:bg-primary-tint hover:text-text"
+            : "text-line-strong hover:bg-track hover:text-text"
       } ${className}`}
     >
       <span className="sr-only">

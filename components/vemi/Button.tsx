@@ -1,8 +1,10 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cx } from "./cx";
 
-export type ButtonVariant = "primary" | "secondary" | "text";
-export type ButtonSize = "md" | "sm";
+/* v2.0 (BRAND.md §6): primary violet, secondary a white pill with the
+   soft shadow, soft a Violet 100 pill, text a plain label. */
+export type ButtonVariant = "primary" | "secondary" | "soft" | "text";
+export type ButtonSize = "md" | "sm" | "lg";
 
 /* The same look for a link that navigates (<a>, next/link): spread the
    class onto it rather than nesting a button inside a link. */
@@ -10,13 +12,13 @@ export function buttonClass(
   variant: ButtonVariant = "primary",
   { size = "md", block = false }: { size?: ButtonSize; block?: boolean } = {}
 ) {
-  return cx("vm-btn", `vm-btn--${variant}`, size === "sm" && "vm-btn--sm", block && "vm-btn--block");
+  return cx("vm-btn", `vm-btn--${variant}`, size === "sm" && "vm-btn--sm", size === "lg" && "vm-btn--lg", block && "vm-btn--block");
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** One `primary` per view. `secondary` for alternatives, `text` for low emphasis. */
+  /** One `primary` per view. `secondary` and `soft` for alternatives, `text` for low emphasis. */
   variant?: ButtonVariant;
-  /** `md` is the 44px control. `sm` (36px) only inside dense rows and cards. */
+  /** `md` is the 42px pill, `sm` (34px) inside dense rows and cards, `lg` (60px) for a hero action. */
   size?: ButtonSize;
   block?: boolean;
   /** A 16-20px line icon shown before the label. */

@@ -51,18 +51,18 @@ export default function BrandHealthCard({
         <span className="min-w-0">
           <span className="flex min-w-0 items-start gap-2">
             <span
-              className="mt-[9px] h-2.5 w-2.5 shrink-0 rounded-[3px]"
+              className="mt-[9px] h-2.5 w-2.5 shrink-0 rounded-full"
               style={brandSwatch(health.brandId)}
               aria-hidden
             />
             <span
               title={health.name}
-              className="line-clamp-2 text-lg font-semibold leading-7 text-text [overflow-wrap:anywhere]"
+              className="line-clamp-2 text-lg font-bold leading-7 tracking-[-0.015em] text-text [overflow-wrap:anywhere]"
             >
               {health.name}
             </span>
           </span>
-          <span className="vm-label mt-0.5 block">{health.isClient ? "Lead brand" : "Portfolio brand"}</span>
+          <span className="mt-0.5 block text-[13px] font-medium text-text-muted">{health.isClient ? "Lead brand" : "Portfolio brand"}</span>
         </span>
         <span className="flex shrink-0 items-center gap-1">{watch}</span>
       </div>
@@ -70,8 +70,8 @@ export default function BrandHealthCard({
       {/* Was a ring; the brand avoids donut forms. The figure, then a
           linear 0-100 gauge, then the band in words. */}
       <div className="mt-4 flex items-baseline gap-1">
-        <span className="tnum text-[44px] leading-[48px]">{health.score}</span>
-        <span className="font-mono text-xs text-text-muted">/ 100</span>
+        <span className="tnum text-[44px] font-bold leading-[48px] tracking-[-0.035em] text-text">{health.score}</span>
+        <span className="text-xs font-medium text-text-muted">/ 100</span>
       </div>
       <Gauge className="mt-3" value={health.score} max={100} band={health.band} label={`${health.name} score ${health.score} of 100`} />
 
@@ -84,9 +84,9 @@ export default function BrandHealthCard({
           detail={componentDetail(health.score, health.components)}
         />
         {deltaLabel === null ? (
-          <span className="font-mono text-xs text-text-muted">no earlier cycle</span>
+          <span className="text-xs text-text-muted">no earlier cycle</span>
         ) : health.delta === null ? (
-          <span className="font-mono text-xs text-text-muted">loading last cycle…</span>
+          <span className="text-xs text-text-muted">loading last cycle…</span>
         ) : (
           <Delta value={health.delta} unit="" floor={1} better="up" label={deltaLabel} />
         )}
@@ -97,9 +97,9 @@ export default function BrandHealthCard({
             colour: the share composition the score sits on. */}
         <p className="flex items-baseline justify-between gap-2 text-sm">
           <span className="text-text-muted">Shelf share</span>
-          <span className="font-mono font-medium text-text">{health.share}%</span>
+          <span className="font-semibold tabular-nums text-text">{health.share}%</span>
         </p>
-        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-line">
+        <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-track">
           <div className="h-full rounded-full" style={{ ...brandSwatch(health.brandId), width: `${Math.min(100, health.share)}%` }} />
         </div>
         <div className="mt-3">
@@ -109,8 +109,10 @@ export default function BrandHealthCard({
     </>
   );
 
-  const shell = `flex min-w-0 flex-col rounded-lg border bg-surface p-6  transition-colors ${
-    focused ? "border-primary ring-1 ring-primary-tint" : "border-line"
+  /* v2.0: a borderless white card; the brand in focus gets a violet
+     ring ("where you are"), a clickable card lifts on hover. */
+  const shell = `flex min-w-0 flex-col rounded-[24px] bg-surface p-6 transition-shadow ${
+    focused ? "ring-2 ring-primary" : ""
   }`;
 
   return onSelect ? (
@@ -118,7 +120,7 @@ export default function BrandHealthCard({
       type="button"
       onClick={() => onSelect(health.brandId)}
       aria-pressed={focused}
-      className={`${shell} text-left hover:border-text-muted`}
+      className={`${shell} text-left hover:shadow-pill`}
     >
       {body}
     </button>

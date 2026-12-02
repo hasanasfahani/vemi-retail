@@ -34,6 +34,7 @@ import MarketMap, { type MapPoint } from "@/components/market/map/MarketMap";
 import MapLegend from "@/components/market/map/legend";
 import { InfoTip } from "@/components/market/ui";
 import SectionHead from "@/components/market/SectionHead";
+import Icon from "@/components/vemi/Icon";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { AlertChip } from "@/components/vemi/AlertChip";
 import { ChartCard } from "@/components/vemi/ChartCard";
@@ -550,6 +551,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       {/* ---------- B · market health ---------- */}
       <section>
         <SectionHead
+          icon="dashboard"
           title="Market health"
           lead="Which execution dimension is weak, across everything audited."
           info={
@@ -562,12 +564,12 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         />
         {/* Hero row: the three measures the business is judged on, at the
             brand's 56px. The rest sit in a compact row beneath. */}
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-[18px] lg:grid-cols-3">
           <KpiCard size="hero" limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.availability} label={KPI_NAME.availability} value={readings.availability} target={targets.availability} trend={series.availability} spread={spread.availability} watch={{ kpi: "availability", month: view.month }} delta={movement.availability} deltaFloor={1.73} href="/portal/performance?tab=availability" />
           <KpiCard size="hero" limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.shelfShare} label={KPI_NAME.shelfShare} value={readings.shelfShare} target={targets.shelfShare} trend={series.shelfShare} spread={spread.shelfShare} watch={{ kpi: "shelfShare", month: view.month }} delta={movement.shelfShare} deltaFloor={1.81} href="/portal/performance?tab=shelf" />
           <KpiCard size="hero" limited={limited} basis={basis} deltaLabel={deltaLabel} isScore explain={EXPLAIN.score} label={KPI_NAME.score} value={readings.score} unit="" target={targets.score} trend={series.score} watch={{ kpi: "score", month: view.month }} delta={movement.score} deltaFloor={1.8} band={readings.score === null ? undefined : scoreBand(readings.score)} href="/portal/performance" />
         </div>
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-[18px] grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
           <KpiCard limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.assortment} label={KPI_NAME.assortment} value={readings.assortment} target={targets.assortment} trend={series.assortment} spread={spread.assortment} watch={{ kpi: "assortment", month: view.month }} delta={movement.assortment} deltaFloor={1.8} href="/portal/performance?tab=assortment" />
           <KpiCard limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.price} label={KPI_NAME.price} value={readings.price} target={targets.price} trend={series.price} spread={spread.price} watch={{ kpi: "price", month: view.month }} delta={movement.price} deltaFloor={1.8} href="/portal/performance?tab=pricing" />
           <KpiCard limited={limited} basis={basis} deltaLabel={deltaLabel} explain={EXPLAIN.posm} label={KPI_NAME.posm} value={readings.posm} target={targets.posm} trend={series.posm} spread={spread.posm} watch={{ kpi: "posm", month: view.month }} delta={movement.posm} deltaFloor={1.8} href="/portal/performance?tab=posm" />
@@ -577,6 +579,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       {/* ---------- C · what needs attention ---------- */}
       <section>
         <SectionHead
+          icon="flag"
           title="What needs attention"
           lead="The findings to act on first, each from a named rule with a stated threshold."
           info={
@@ -590,12 +593,13 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
             </InfoTip>
           }
           actions={
-            <Link href="/portal/insights" className={buttonClass("text")}>
+            <Link href="/portal/insights" className={buttonClass("secondary")}>
               All {count(report.cards.length, "finding")}
+              <Icon name="arrow-right" size={16} />
             </Link>
           }
         />
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-[18px] md:grid-cols-2 xl:grid-cols-3">
           {topCards(report, 3).map((insight) => (
             <InsightCard
               key={insight.id}
@@ -610,6 +614,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       {/* ---------- portfolio brand health ---------- */}
       <section>
         <SectionHead
+          icon="bars"
           title="Portfolio brand health"
           lead={`${possessive(contract.clientShort)} own brands on the portal's composite score.`}
           info={
@@ -626,17 +631,17 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
           }
           actions={
             <>
-              <p className="flex items-baseline gap-2">
-                <span className="vm-label">Portfolio</span>
-                <span className="tnum text-[28px] leading-8">{companyScore}</span>
-                <span className="font-mono text-xs text-text-muted">/ 100</span>
+              <p className="flex items-baseline gap-2 rounded-full bg-surface px-4 py-1.5 shadow-pill">
+                <span className="text-[13px] font-medium text-text-muted">Portfolio</span>
+                <span className="text-[24px] font-bold leading-8 tabular-nums tracking-[-0.02em] text-text">{companyScore}</span>
+                <span className="text-xs text-text-muted">/ 100</span>
               </p>
             </>
           }
         />
 
         {rivalSelected && (
-          <p className="mb-6 rounded-md bg-primary-tint px-4 py-3 text-sm text-text">
+          <p className="mb-6 rounded-[14px] bg-panel px-4 py-3 text-sm text-text">
             This section covers {possessive(contract.clientShort)} own brands, so the brand filter is not
             applied to it — a competitor&apos;s price compliance would be judged against a list
             price this company does not set. Every other section still follows the filter.
@@ -644,7 +649,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
         )}
 
         <div
-          className={`grid gap-6 ${
+          className={`grid gap-[18px] ${
             focusBrand ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2 xl:grid-cols-4"
           }`}
         >
@@ -705,6 +710,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
 
       {/* ---------- D · where it is happening ---------- */}
       <ChartCard
+        icon="pin"
         title="Where it is happening"
         soWhat={mapSoWhat}
         howToRead="Each point is one audited outlet, placed inside its district rather than surveyed to the street. Colour is the outlet's band on the chosen measure: green strong, yellow average, orange needs attention, red critical. A cluster takes how its outlets typically score and is ringed in red when any of them is critical; hover it for the count. Outlets with nothing to measure on the chosen metric are left off rather than shown at zero. Measured: counted by an auditor on the visit, not estimated."
@@ -730,6 +736,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
 
       {/* ---------- E · market comparison ---------- */}
       <ChartCard
+        icon="competition"
         title="Market comparison"
         soWhat={compareSoWhat}
         howToRead={`Each governorate's ${compareDef.label.toLowerCase()} on the same definition as its card below and the KPI tiles, so the three always agree; the dark tick on each bar marks the ${compareDef.target}${compareDef.unit} target. Coverage differs by governorate, so one with fewer audited outlets carries a wider margin of error than its bar suggests. Measured: counted by an auditor on the visit, not estimated.`}
@@ -769,6 +776,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
       {/* ---------- E · its detail, governorate by governorate ---------- */}
       <section>
         <SectionHead
+          icon="pin"
           title="Market health by governorate"
           lead="The detail behind the comparison: each governorate's composite, its main gap and how much of it was audited."
           info={
@@ -781,7 +789,7 @@ function Dashboard({ view, data }: { view: MarketView; data: MonthData }) {
             </InfoTip>
           }
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
           {governorateHealthRows.map((row) => (
             <GovernorateHealthCard
               key={row.governorateId}
