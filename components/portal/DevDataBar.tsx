@@ -32,7 +32,7 @@ export default function DevDataBar() {
     <div
       role="group"
       aria-label="Development data"
-      className="fixed bottom-4 left-1/2 z-[200] flex -translate-x-1/2 items-center gap-1 rounded-full border border-line-strong bg-bg p-1 font-mono text-xs print:hidden"
+      className="fixed bottom-4 left-1/2 z-[200] flex -translate-x-1/2 items-center gap-1 rounded-full border border-line-strong bg-bg p-1 text-xs print:hidden"
     >
       <span className="px-2 text-text-muted">Data</span>
       {DATA_MODES.map((mode) => (

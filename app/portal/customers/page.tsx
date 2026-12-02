@@ -13,12 +13,12 @@ export const metadata = { title: "Consumers" };
 export default function Page() {
   return (
     <>
-    <header className="sticky top-0 z-30 border-b border-line bg-surface">
-      <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 bg-bg">
+      <div className="flex h-16 items-center gap-3 px-4 sm:h-[76px] sm:px-6">
         <Suspense fallback={null}>
           <MobileNav />
         </Suspense>
-        <p className="truncate text-lg font-semibold leading-7 text-text">Consumers</p>
+        <p className="truncate text-lg font-bold leading-7 tracking-[-0.015em] text-text">Consumers</p>
         <span className="hidden truncate text-[13px] font-medium text-text-muted md:inline">
           {contract.clientShort} · {contract.brand} · {contract.country}
         </span>

@@ -10,6 +10,7 @@
    letting a target silence a finding would mean a problem could be
    made to disappear by shifting a goalpost. */
 
+import SectionHead from "@/components/market/SectionHead";
 import { LOCALE } from "@/lib/format";
 import { PageHeader } from "@/components/vemi/PageHeader";
 import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
@@ -50,7 +51,7 @@ function Setup({ view }: { view: MarketView }) {
       render: (s) => (
         <span className="flex items-center gap-2">
           <span
-            className="h-2.5 w-2.5 shrink-0 rounded-[3px]"
+            className="h-2.5 w-2.5 shrink-0 rounded-full"
             style={brandSwatch(s.brandId)}
             aria-hidden
           />
@@ -174,9 +175,9 @@ function Setup({ view }: { view: MarketView }) {
                       max={100}
                       value={value}
                       onChange={(e) => change(meta.id, Number(e.target.value))}
-                      className="vm-input !w-[84px] text-right font-mono !text-base"
+                      className="vm-input !w-[84px] text-right !text-base"
                     />
-                    <span className="font-mono text-sm text-text-muted">
+                    <span className="text-sm text-text-muted">
                       {meta.id === "score" ? "/100" : "%"}
                     </span>
                   </label>
@@ -193,25 +194,23 @@ function Setup({ view }: { view: MarketView }) {
 
       {/* ---------- monitored brands ---------- */}
       <section>
-        <h2 className="vm-h2 mb-4 text-text">
-          Monitored brands
-        </h2>
+        <SectionHead icon="tag" title="Monitored brands" />
         {/* Three columns at most: at six, every brand and owner name was cut
             ("Competit…", "Baghdad Sof…") (docs/PORTAL-UX-PLAN.md C7). */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
           {brands.map((brand) => {
             const own = skus.filter((s) => s.brandId === brand.id);
             const row = view.byBrand.find((b) => b.brandId === brand.id);
             return (
               <div
                 key={brand.id}
-                className={`flex min-w-0 flex-col rounded-lg border bg-surface p-6 ${
-                  brand.id === clientBrand.id ? "border-chart-1" : "border-line"
+                className={`flex min-w-0 flex-col rounded-[24px] bg-surface p-6 ${
+                  brand.id === clientBrand.id ? "ring-2 ring-chart-1" : ""
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-[3px]"
+                    className="h-2.5 w-2.5 shrink-0 rounded-full"
                     style={brandSwatch(brand.id)}
                     aria-hidden
                   />
@@ -264,9 +263,7 @@ function Setup({ view }: { view: MarketView }) {
 
       {/* ---------- coverage scope ---------- */}
       <section>
-        <h2 className="vm-h2 mb-4 text-text">
-          Coverage scope
-        </h2>
+        <SectionHead icon="pin" title="Coverage scope" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label="Governorates" value={governorates.length} footnote={governorates.map((c) => c.name).join(", ")} />
           <StatCard label="Channels" value={channels.length} footnote={channels.map((c) => c.name).join(", ")} />
@@ -316,7 +313,7 @@ function Setup({ view }: { view: MarketView }) {
       >
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
           {channels.map((channel) => (
-            <li key={channel.id} className="rounded-md border border-line px-3 py-2.5">
+            <li key={channel.id} className="rounded-[14px] bg-bg px-3.5 py-3">
               <p className="text-xs font-semibold text-text">{channel.name}</p>
               <p className="mono mt-0.5 text-base font-semibold text-text">
                 {requiredSkus[channel.id] ?? "—"}
@@ -334,7 +331,7 @@ function Setup({ view }: { view: MarketView }) {
       >
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {auditors.map((auditor) => (
-            <li key={auditor.id} className="rounded-md border border-line px-3 py-2.5">
+            <li key={auditor.id} className="rounded-[14px] bg-bg px-3.5 py-3">
               <p className="text-sm font-semibold text-text">{auditor.name}</p>
               <p className="mt-0.5 text-xs text-text-muted">
                 {auditor.governorates.map((c) => governorates.find((x) => x.id === c)?.name ?? c).join(" · ")}

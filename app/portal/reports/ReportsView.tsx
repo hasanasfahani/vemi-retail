@@ -397,7 +397,7 @@ function Section({
   return (
     <section>
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="vm-h2 flex items-baseline gap-3 text-text">
+        <h2 className="flex items-baseline gap-3 text-[26px] font-bold leading-[1.25] tracking-[-0.02em] text-text max-sm:text-[22px]">
           <span className="text-base font-medium text-text-muted">{String(n).padStart(2, "0")}</span>
           {title}
         </h2>

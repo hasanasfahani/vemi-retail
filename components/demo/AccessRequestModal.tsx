@@ -284,18 +284,21 @@ export default function AccessRequestModal() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="access-title"
-        className="vm-dialog max-w-[560px]"
+        className="vm-dialog vm-access max-w-[560px]"
       >
         {phase === "form" && (
           <form onSubmit={onSubmit} noValidate>
             <div className="flex items-start justify-between gap-4 px-6 pt-6">
               <div>
                 <Mark size={24} title="" />
-                <span className="vm-label mt-5 block text-primary-text">Platform access</span>
-                <h2 id="access-title" className="vm-dialog__title mt-2">
-                  Explore the dashboard
+                {/* v2.0 sign-in treatment (BRAND.md §4): eyebrow, then a
+                    two-line title whose last line is violet. */}
+                <span className="vm-eyebrow mt-6">Platform access</span>
+                <h2 id="access-title" className="mt-3 text-[32px] font-bold leading-[1.12] tracking-[-0.03em] text-text">
+                  Explore the
+                  <span className="vm-acc block">dashboard</span>
                 </h2>
-                <p className="mt-2 text-[15px] leading-[22px] text-text-muted">
+                <p className="mt-3 text-[15px] leading-[22px] text-text-body">
                   Add your details to open the Vemi dashboard and see how
                   availability, shelf share and competitor activity are
                   tracked.
@@ -415,7 +418,7 @@ export default function AccessRequestModal() {
             {phase === "provisioning" ? (
               <>
                 <p className="vm-dialog__title mt-5">Opening the dashboard</p>
-                <ol className="mt-6 space-y-3 font-mono text-sm">
+                <ol className="mt-6 space-y-3 text-sm">
                   {STEPS.map((label, i) => {
                     const state = i < step ? "done" : i === step ? "now" : "next";
                     return (
@@ -443,7 +446,7 @@ export default function AccessRequestModal() {
                 <p className="vm-dialog__title mt-5">
                   {firstName ? `You're in, ${firstName}` : "You're in"}
                 </p>
-                <p className="mt-2 font-mono text-sm text-text-muted">Opening the dashboard…</p>
+                <p className="mt-2 text-sm text-text-muted">Opening the dashboard…</p>
               </>
             )}
           </div>

@@ -117,10 +117,14 @@ export default function Header({
         </div>
 
         <div className="flex shrink-0 items-center gap-2.5">
-          {/* How fresh the figures are, once, for every page. */}
-          <span className="hidden xl:inline-flex">
-            <ConfidenceBadge level="measured">{`Measured · ${asOf()}`}</ConfidenceBadge>
-          </span>
+          {/* How fresh the figures are, once, for every page; left out
+              before the cycle's first audit day, when there is nothing
+              measured to date. */}
+          {contract.daysElapsed > 0 && (
+            <span className="hidden xl:inline-flex">
+              <ConfidenceBadge level="measured">{`Measured · ${asOf()}`}</ConfidenceBadge>
+            </span>
+          )}
           {onSearch && (
             <label className="relative hidden md:block">
               <span className="sr-only">{searchPlaceholder}</span>

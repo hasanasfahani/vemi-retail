@@ -139,7 +139,7 @@ export default function FullDemoModal({
       <div className="p-7 sm:p-8">
         {status === "done" ? (
           <div className="py-8 text-center">
-            <h2 id="full-demo-title" className="vm-h3">
+            <h2 id="full-demo-title" className="text-[24px] font-bold leading-[1.2] tracking-[-0.02em] text-text">
               Request received.
             </h2>
             <p className="mx-auto mt-2 max-w-sm text-sm text-text-muted">

@@ -1,5 +1,6 @@
 "use client";
 
+import SectionHead from "@/components/market/SectionHead";
 import { LOCALE } from "@/lib/format";
 import { asOf } from "@/lib/market/asOf";
 import { useMemo } from "react";
@@ -239,18 +240,14 @@ export default function PosmTab({ view }: { view: MarketView }) {
       </div>
 
       <section>
-        <h2 className="vm-h2 mb-4 text-text">
-          Best supported outlets
-        </h2>
+        <SectionHead icon="photo" title="Best supported outlets" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {p.best.map((row) => cardFor(row, "Fully supported"))}
         </div>
       </section>
 
       <section>
-        <h2 className="vm-h2 mb-4 text-text">
-          Least supported outlets
-        </h2>
+        <SectionHead icon="alert-triangle" title="Least supported outlets" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {p.worst.map((row) => cardFor(row, "No material"))}
         </div>

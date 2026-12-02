@@ -40,6 +40,9 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-field__hint { font-size: 13px; line-height: 18px; color: var(--vm-text-muted); }
 .vm-field__error { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--vm-danger); }
 
+/* Sign-in and access forms (BRAND.md §6): 52px fields, radius 16. */
+.vm-access .vm-input { block-size: 52px; border-radius: 16px; padding-inline: 16px; }
+
 /* ---- ConfidenceBadge: fill style carries confidence, not hue --------- */
 .vm-badge { display: inline-flex; align-items: center; gap: 6px; block-size: 26px; box-sizing: border-box; padding-inline: 11px; border: 1px solid transparent; border-radius: var(--vm-radius-pill); font: 500 12.5px/1 var(--vm-font-sans); white-space: nowrap; }
 .vm-badge__dot { inline-size: 7px; block-size: 7px; border-radius: 50%; box-sizing: border-box; flex: none; }
