@@ -103,7 +103,7 @@ export default function BlockPicker({
 
         {groups.map(({ label, blocks }) => (
           <section key={label}>
-            <h3 className="mb-1.5 uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <h3 className="mb-1.5 text-[13px] font-medium text-text-muted">
               {label}
             </h3>
             <ul className="flex flex-col gap-1">

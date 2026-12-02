@@ -157,7 +157,7 @@ export default function RequestFollowUp({
               },
             ].map((row) => (
               <div key={row.k}>
-                <dt className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+                <dt className="text-[13px] font-medium text-text-muted">
                   {row.k}
                 </dt>
                 <dd className="mt-0.5 text-sm text-text">{row.v}</dd>
@@ -179,7 +179,7 @@ export default function RequestFollowUp({
 
           {/* which outlets */}
           <section>
-            <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <h3 className="text-[13px] font-medium text-text-muted">
               Which outlets
             </h3>
             <div className="mt-2 flex flex-col gap-1.5">
@@ -281,7 +281,7 @@ export default function RequestFollowUp({
 
           {/* when */}
           <section>
-            <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <h3 className="text-[13px] font-medium text-text-muted">
               Follow-up cycle
             </h3>
             <div className="mt-2 flex flex-wrap gap-1.5">

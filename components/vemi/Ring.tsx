@@ -7,6 +7,7 @@ export function Ring({
   size = 74,
   stroke = 9,
   color = "var(--vm-chart-1)",
+  edge,
   label,
   children,
 }: {
@@ -15,6 +16,9 @@ export function Ring({
   size?: number;
   stroke?: number;
   color?: string;
+  /** An outline under the arc, for a fill too light to hold 3:1 on its
+   *  own (the yellow status mark carries its edge, BRAND.md §3). */
+  edge?: string;
   /** Accessible name, e.g. "Execution score 82 of 100". */
   label: string;
   /** Centre content (the figure). */
@@ -27,6 +31,18 @@ export function Ring({
     <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--vm-track)" strokeWidth={stroke} />
+        {edge && pct > 0 && (
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="none"
+            stroke={edge}
+            strokeWidth={stroke + 2}
+            strokeLinecap="round"
+            strokeDasharray={`${(pct / 100) * c} ${c}`}
+          />
+        )}
         <circle
           cx={size / 2}
           cy={size / 2}

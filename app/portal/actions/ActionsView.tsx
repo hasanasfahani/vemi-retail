@@ -195,7 +195,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
               <thead>
                 <tr className="border-b border-line">
                   {["", "KPI / case", "Scope", "Baseline", "Target", "Follow-up", "Status", "Revisit result", ""].map((h, i) => (
-                    <th key={i} scope="col" className="whitespace-nowrap px-3 py-2.5 text-left font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-muted">
+                    <th key={i} scope="col" className="whitespace-nowrap px-3 py-2.5 text-left text-[13px] font-medium text-text-muted">
                       {h}
                     </th>
                   ))}
@@ -321,7 +321,7 @@ function RequestRows({
               tags with a stage icon (docs/PORTAL-NEUTRAL-PLAN.md §3),
               filled only once the cycle is complete. No status colour. */}
           <span
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[12.5px] font-medium ${
               row.status === "completed"
                 ? "bg-primary-tint text-text"
                 : row.status === "cancelled"

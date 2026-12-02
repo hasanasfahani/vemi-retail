@@ -209,7 +209,7 @@ export default function InsightDrawer({
 
         {/* ---------- the arithmetic ---------- */}
         <section>
-          <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+          <h3 className="text-[13px] font-medium text-text-muted">
             How this was calculated
           </h3>
           <p className="mono mt-1.5 max-w-[76ch] text-xs leading-relaxed text-text-muted">
@@ -255,7 +255,7 @@ export default function InsightDrawer({
             need an empty heading explaining that it stands alone. */}
         {childrenFindings.length > 0 && (
           <section>
-            <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <h3 className="text-[13px] font-medium text-text-muted">
               The {childrenFindings.length} findings behind it
             </h3>
             <p className="mt-1 max-w-[68ch] text-xs leading-snug text-text-muted">
@@ -276,7 +276,7 @@ export default function InsightDrawer({
         {/* ---------- the doors ---------- */}
         {outlets.length > 0 && (
           <section>
-            <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <h3 className="text-[13px] font-medium text-text-muted">
               Outlets this touches
             </h3>
             <div className="mt-2">

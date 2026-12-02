@@ -549,11 +549,11 @@ function ScoreCard({ row, leader, month }: { row: BrandRow; leader: BrandRow; mo
         </div>
         {/* Roles, not health: neutral mono tags rather than band chips. */}
         {row.isClient ? (
-          <span className="shrink-0 rounded-full bg-primary-tint px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-text">
+          <span className="shrink-0 rounded-full bg-primary-tint px-2.5 py-1 text-[12.5px] font-medium text-text">
             Your brand
           </span>
         ) : row.id === leader.id ? (
-          <span className="shrink-0 rounded-full border border-text px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-text">
+          <span className="shrink-0 rounded-full border border-text px-2.5 py-1 text-[12.5px] font-medium text-text">
             Category leader
           </span>
         ) : null}

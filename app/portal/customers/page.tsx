@@ -19,7 +19,7 @@ export default function Page() {
           <MobileNav />
         </Suspense>
         <p className="truncate text-lg font-semibold leading-7 text-text">Consumers</p>
-        <span className="hidden truncate font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-muted md:inline">
+        <span className="hidden truncate text-[13px] font-medium text-text-muted md:inline">
           {contract.clientShort} · {contract.brand} · {contract.country}
         </span>
       </div>

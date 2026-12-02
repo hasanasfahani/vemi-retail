@@ -206,7 +206,7 @@ function Users({ view }: { view: MarketView }) {
 function Tag({ filled, children }: { filled?: boolean; children: React.ReactNode }) {
   return (
     <span
-      className={`inline-flex rounded-full px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] ${
+      className={`inline-flex rounded-full px-2.5 py-1 text-[12.5px] font-medium ${
         filled ? "bg-primary-tint text-primary-text" : "border border-line-strong text-text"
       }`}
     >

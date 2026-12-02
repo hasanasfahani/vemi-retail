@@ -90,7 +90,7 @@ export default function Heatmap({
             <tr>
               <th className="sticky left-0 z-10 w-[140px] bg-surface" />
               {columns.map((col) => (
-                <th key={col.id} scope="col" className="px-1 pb-1 uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+                <th key={col.id} scope="col" className="px-1 pb-1 text-[13px] font-medium text-text-muted">
                   {col.label}
                 </th>
               ))}

@@ -107,12 +107,12 @@ export function brandSeries(split: boolean) {
     : SERIES3.map((s) => ({ ...s, outline: undefined as string | undefined }));
 }
 
-/* ---- Axes and grid (brand charts.md) -----------------------------
-   Horizontal gridlines only, in chart-grid. Axis labels mono 12 Slate.
-   No axis line on the value axis. */
+/* ---- Axes and grid (BRAND.md §7) ---------------------------------
+   Horizontal gridlines only, in chart-grid. Axis labels Inter 11.5
+   Slate (v2.0; they were mono). No axis line on the value axis. */
 export const AXIS = {
   stroke: "var(--vm-chart-grid)",
-  tick: { fill: "var(--vm-text-muted)", fontSize: 12, fontFamily: "var(--vm-font-mono)" },
+  tick: { fill: "var(--vm-text-muted)", fontSize: 11.5, fontWeight: 500, fontFamily: "var(--vm-font-sans)" },
   tickLine: false,
   axisLine: false,
 } as const;

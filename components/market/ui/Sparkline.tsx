@@ -1,7 +1,13 @@
-/* Six points of trailing context beside a KPI. Hand-drawn SVG: a chart
-   library for eleven pixels of line would cost more than it carries.
-   Violet 2px line on a flat Violet 100 area; the last point is marked,
-   because the figure the tile states is the endpoint of this line. */
+"use client";
+
+/* Six points of trailing context beside a KPI (BRAND.md §7, v2.0): a
+   monotone curve in the series colour over a soft fade, the last point
+   filled with a halo, because the figure the tile states is the
+   endpoint of this line. Hand-drawn SVG: a chart library for a few
+   pixels of line would cost more than it carries. */
+
+import { useId } from "react";
+import { monotonePath, type Pt } from "@/lib/chart/monotone";
 
 export default function Sparkline({
   points,
@@ -14,21 +20,31 @@ export default function Sparkline({
   height?: number;
   color?: string;
 }) {
+  const id = useId().replace(/:/g, "");
   if (points.length < 2) return null;
   const min = Math.min(...points);
   const max = Math.max(...points);
   const span = max - min || 1;
-  const pad = 3;
+  const pad = 4;
   const x = (i: number) => (i / (points.length - 1)) * (width - pad * 2) + pad;
   const y = (v: number) => height - pad - ((v - min) / span) * (height - pad * 2);
-  const d = points.map((v, i) => `${i === 0 ? "M" : "L"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");
-  const area = `${d} L${x(points.length - 1).toFixed(1)} ${height} L${x(0).toFixed(1)} ${height} Z`;
+  const pts: Pt[] = points.map((v, i) => [x(i), y(v)]);
+  const d = monotonePath(pts);
+  const [lx, ly] = pts[pts.length - 1];
+  const area = `${d} L${lx} ${height} L${pts[0][0]} ${height} Z`;
 
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden className="overflow-visible">
-      <path d={area} fill="var(--vm-chart-base)" opacity={0.8} />
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={color} stopOpacity={0.22} />
+          <stop offset="100%" stopColor={color} stopOpacity={0.02} />
+        </linearGradient>
+      </defs>
+      <path d={area} fill={`url(#${id})`} />
       <path d={d} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={x(points.length - 1)} cy={y(points[points.length - 1])} r={3} fill={color} stroke="var(--vm-surface)" strokeWidth={1.5} />
+      <circle cx={lx} cy={ly} r={6} fill={color} fillOpacity={0.18} />
+      <circle cx={lx} cy={ly} r={3} fill={color} stroke="var(--vm-surface)" strokeWidth={1.5} />
     </svg>
   );
 }

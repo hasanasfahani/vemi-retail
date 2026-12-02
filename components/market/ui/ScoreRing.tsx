@@ -1,11 +1,12 @@
-/* The execution score. It used to be a ring; the brand avoids pie and
-   donut forms, so it is now the figure, a linear gauge on the 0–100
-   scale and the band word underneath — the gauge is the glance, the word
-   is the fact. The name and props are unchanged for its callers. */
+/* The execution score as a ring (BRAND.md §7, v2.0: a ring for a single
+   share or a score out of 100). The arc takes the score's band, the
+   figure sits in the centre, and the band word sits under it: the ring
+   is the glance, the word is the fact. The name and props are unchanged
+   for its callers. */
 
 import { BandChip } from "@/components/vemi/BandChip";
-import { Gauge } from "@/components/vemi/Gauge";
-import { scoreBand } from "./health";
+import { Ring } from "@/components/vemi/Ring";
+import { BAND_GAUGE, GAUGE_EDGE, scoreBand } from "./health";
 
 export default function ScoreRing({
   score,
@@ -17,18 +18,25 @@ export default function ScoreRing({
   caption?: string;
 }) {
   const band = scoreBand(score);
-  const figure = size >= 120 ? 56 : size >= 90 ? 44 : 36;
+  const value = Math.round(score);
+  const figure = size >= 120 ? 34 : size >= 90 ? 28 : 22;
   return (
-    <div className="flex w-full min-w-[120px] flex-col items-start" style={{ maxWidth: Math.max(160, size * 1.6) }}>
-      <span className="tnum leading-none" style={{ fontSize: figure }}>
-        {Math.round(score)}
-        <span className="ml-1 font-mono text-xs font-medium tracking-normal text-text-muted">/ 100</span>
-      </span>
-      <Gauge value={score} max={100} band={band} className="mt-3 w-full" label={`Score ${Math.round(score)} of 100`} />
-      <span className="mt-2">
-        <BandChip band={band} size="sm" />
-      </span>
-      {caption && <span className="mt-1 text-xs text-text-muted">{caption}</span>}
+    <div className="flex flex-col items-start gap-3">
+      <Ring
+        value={value}
+        size={size}
+        stroke={Math.round(size / 9)}
+        color={BAND_GAUGE[band]}
+        edge={band === "average" ? GAUGE_EDGE[band] : undefined}
+        label={`Score ${value} of 100`}
+      >
+        <span className="flex flex-col items-center leading-none">
+          <b className="font-bold tabular-nums tracking-[-0.03em] text-text" style={{ fontSize: figure }}>{value}</b>
+          <span className="mt-1 text-[11px] font-medium text-text-muted">/ 100</span>
+        </span>
+      </Ring>
+      <BandChip band={band} size="sm" />
+      {caption && <span className="-mt-1 text-xs text-text-muted">{caption}</span>}
     </div>
   );
 }

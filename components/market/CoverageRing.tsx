@@ -12,7 +12,8 @@
 
 import { LOCALE } from "@/lib/format";
 import { BandChip } from "@/components/vemi/BandChip";
-import { Gauge } from "@/components/vemi/Gauge";
+import { Ring } from "@/components/vemi/Ring";
+import { BAND_GAUGE } from "./ui/health";
 
 export default function CoverageRing({
   audited,
@@ -37,23 +38,20 @@ export default function CoverageRing({
 
   return (
     <div className="flex flex-wrap items-center gap-6">
-      {/* Was a ring; the brand avoids donut forms, so coverage is the
-          figure over a linear gauge with the quarter marks on it. */}
-      <div className="flex w-full max-w-[220px] shrink-0 flex-col">
-        <span className="tnum text-[56px] leading-[60px]">
+      {/* v2.0: coverage is one share of a whole, so it is a ring
+          (BRAND.md §7), in the colour of whether the month will land. */}
+      <Ring
+        value={pct}
+        size={112}
+        stroke={13}
+        color={BAND_GAUGE[onTrack ? "strong" : "attention"]}
+        label={`${pct}% of contracted outlets audited`}
+      >
+        <span className="text-[26px] font-bold tabular-nums tracking-[-0.03em] text-text">
           {pct}
-          <span className="text-[28px] text-text-muted">%</span>
+          <span className="text-[15px] font-semibold text-text-muted">%</span>
         </span>
-        <div className="relative mt-3">
-          <Gauge value={pct} max={100} band={onTrack ? "strong" : "attention"} label={`${pct}% of contracted outlets audited`} />
-          {[25, 50, 75].map((mark) => (
-            <span key={mark} aria-hidden className="absolute top-0 h-1.5 w-[2px] bg-surface" style={{ left: `${mark}%` }} />
-          ))}
-        </div>
-        <span className="mono mt-2 text-xs text-text-muted">
-          {audited.toLocaleString(LOCALE)} / {contracted.toLocaleString(LOCALE)}
-        </span>
-      </div>
+      </Ring>
 
       <div className="min-w-[220px] flex-1">
         <p className="font-sans text-lg font-semibold tracking-tight text-text">
@@ -71,10 +69,10 @@ export default function CoverageRing({
             { k: "Rate needed", v: perDayRequired, s: "outlets / day" },
           ].map((row) => (
             <div key={row.k}>
-              <dt className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+              <dt className="text-[13px] font-medium text-text-muted">
                 {row.k}
               </dt>
-              <dd className="mono mt-0.5 text-[15px] font-semibold text-text">{row.v}</dd>
+              <dd className="mt-0.5 text-[15px] font-semibold tabular-nums text-text">{row.v}</dd>
               <dd className="text-xs text-text-muted">{row.s}</dd>
             </div>
           ))}

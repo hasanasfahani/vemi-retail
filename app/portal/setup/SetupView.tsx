@@ -76,7 +76,7 @@ function Setup({ view }: { view: MarketView }) {
       id: "monitored",
       header: "Monitored",
       render: () => (
-        <span className="rounded-full bg-primary-tint px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-text">
+        <span className="rounded-full bg-primary-tint px-2.5 py-1 text-[12.5px] font-medium text-text">
           Active
         </span>
       ),
@@ -230,7 +230,7 @@ function Setup({ view }: { view: MarketView }) {
                 )}
                 {brand.id === clientBrand.id && (
                   <span className="mt-3">
-                    <span className="rounded-full bg-primary-tint px-2.5 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-text">
+                    <span className="rounded-full bg-primary-tint px-2.5 py-1 text-[12.5px] font-medium text-text">
                       Your brand
                     </span>
                   </span>

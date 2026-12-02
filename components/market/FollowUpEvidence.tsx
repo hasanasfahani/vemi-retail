@@ -126,7 +126,7 @@ export default function FollowUpEvidence({
       <div className="grid gap-6 sm:grid-cols-2">
         <figure className="min-w-0">
           <figcaption className="mb-1.5 flex items-baseline justify-between gap-2">
-            <span className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <span className="text-[13px] font-medium text-text-muted">
               Before · {monthLabel(originMonth)}
             </span>
             <span className="mono text-xs text-text-muted">
@@ -138,7 +138,7 @@ export default function FollowUpEvidence({
 
         <figure className="min-w-0">
           <figcaption className="mb-1.5 flex items-baseline justify-between gap-2">
-            <span className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+            <span className="text-[13px] font-medium text-text-muted">
               After · {monthLabel(cycle)}
             </span>
             <span className="mono text-xs text-text-muted">

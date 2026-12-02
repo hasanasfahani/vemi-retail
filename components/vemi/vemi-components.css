@@ -48,7 +48,7 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-badge--measured .vm-badge__dot { background: var(--vm-status-strong-fill); }
 .vm-badge--estimated { background: transparent; color: var(--vm-text-muted); border: 1px dashed var(--vm-line-strong); }
 .vm-badge--estimated .vm-badge__dot { border: 1.5px solid var(--vm-text-muted); }
-.vm-badge--stale { background: var(--vm-bg); color: var(--vm-text-muted); border-color: var(--vm-line); }
+.vm-badge--stale { background: var(--vm-track); color: var(--vm-text-body); border-color: transparent; }
 .vm-badge--stale .vm-badge__dot { background: var(--vm-line-strong); }
 .vm-badge--sm { block-size: 22px; padding-inline: 8px; }
 
@@ -64,7 +64,7 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-band--average { background: var(--vm-status-average-tint); color: var(--vm-status-average-text); }
 .vm-band--attention { background: var(--vm-status-attention-tint); color: var(--vm-status-attention-text); }
 .vm-band--critical { background: var(--vm-status-critical-tint); color: var(--vm-status-critical-text); }
-.vm-band--neutral { background: var(--vm-bg); border-color: var(--vm-line); color: var(--vm-text-muted); }
+.vm-band--neutral { background: var(--vm-track); border-color: transparent; color: var(--vm-text-body); }
 
 [data-surface="portal"] .vm-band--strong { background: var(--vm-status-strong-tint); border-color: transparent; color: var(--vm-status-strong-text); }
 [data-surface="portal"] .vm-band--average { background: var(--vm-status-average-tint); border-color: transparent; color: var(--vm-status-average-text); }
@@ -75,8 +75,9 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
    Vemi surface: Signal amber. Client portal: amber would read as
    "Average", so a banded alert takes its band's status colours. */
 .vm-alert { display: inline-flex; align-items: center; gap: var(--vm-space-2); min-block-size: 32px; box-sizing: border-box; padding: 6px 14px; border: 1px solid transparent; border-radius: var(--vm-radius-pill); background: var(--vm-signal); color: var(--vm-on-signal); font: 600 14px/20px var(--vm-font-sans); }
-[data-surface="portal"] .vm-alert--critical { background: var(--vm-status-critical-tint); border-color: var(--vm-status-critical-fill); color: var(--vm-status-critical-text); }
-[data-surface="portal"] .vm-alert--attention { background: var(--vm-status-attention-tint); border-color: var(--vm-status-attention-fill); color: var(--vm-status-attention-text); }
+/* v2.0: the Critical pill (BRAND.md §6), tint and text, no outline. */
+[data-surface="portal"] .vm-alert--critical { background: var(--vm-status-critical-tint); border-color: transparent; color: var(--vm-status-critical-text); }
+[data-surface="portal"] .vm-alert--attention { background: var(--vm-status-attention-tint); border-color: transparent; color: var(--vm-status-attention-text); }
 
 /* ---- Card ------------------------------------------------------------ */
 /* v2.0: borderless white card, radius 24; the foot divider stays Line. */
@@ -92,7 +93,8 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-card--flush > .vm-card__foot { margin: 0; }
 
 /* ---- Gauge: value against a target ---------------------------------- */
-.vm-gauge { position: relative; block-size: 6px; border-radius: var(--vm-radius-pill); background: var(--vm-track); overflow: visible; }
+/* v2.0 (BRAND.md §6, §7): a 10px rounded bar on Track, 2px Ink target tick. */
+.vm-gauge { position: relative; block-size: 10px; border-radius: var(--vm-radius-pill); background: var(--vm-track); overflow: visible; }
 /* The fill spans the track and is revealed to --pct by clip-path, so a
    filter change glides to the new value without layout work; scaleX
    would squash the rounded end. No transition on first paint. */
@@ -102,12 +104,12 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-gauge--average .vm-gauge__fill { background: var(--vm-gauge-average); box-shadow: inset 0 0 0 1px var(--vm-gauge-average-edge); }
 .vm-gauge--attention .vm-gauge__fill { background: var(--vm-gauge-attention); }
 .vm-gauge--critical .vm-gauge__fill { background: var(--vm-gauge-critical); }
-.vm-gauge__target { position: absolute; inset-block: -3px; inline-size: 2px; margin-inline-start: -1px; background: var(--vm-text); border-radius: 1px; }
+.vm-gauge__target { position: absolute; inset-block: -4px; inline-size: 2px; margin-inline-start: -1px; background: var(--vm-text); border-radius: 2px; }
 
 /* ---- KpiCard --------------------------------------------------------- */
 .vm-kpi { display: flex; flex-direction: column; gap: var(--vm-space-2); box-sizing: border-box; min-inline-size: 0; padding: var(--vm-space-6); background: var(--vm-surface); border: 0; border-radius: var(--vm-radius-lg); color: var(--vm-text); font-family: var(--vm-font-sans); }
 .vm-kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--vm-space-2); min-block-size: 24px; }
-.vm-kpi__value { font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.vm-kpi__value { font-size: 50px; line-height: 1; font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 .vm-kpi--compact .vm-kpi__value { font-size: 36px; line-height: 44px; }
 .vm-kpi__unit { margin-inline-start: 2px; font-size: 0.5em; font-weight: 600; color: var(--vm-text-muted); letter-spacing: 0; }
 .vm-kpi__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
@@ -116,7 +118,7 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-kpi__delta--flat { color: var(--vm-text-muted); }
 .vm-kpi__delta--better, .vm-kpi__delta--better > span:first-child { color: var(--vm-delta-better); }
 .vm-kpi__delta--worse, .vm-kpi__delta--worse > span:first-child { color: var(--vm-delta-worse); }
-.vm-kpi__foot { margin-block-start: auto; padding-block-start: var(--vm-space-3); border-block-start: 1px solid var(--vm-line); font: 400 12px/16px var(--vm-font-mono); color: var(--vm-text-muted); }
+.vm-kpi__foot { margin-block-start: auto; padding-block-start: var(--vm-space-3); border-block-start: 1px solid var(--vm-line); font: 400 12.5px/16px var(--vm-font-sans); color: var(--vm-text-muted); }
 .vm-kpi > .vm-band, .vm-kpi > .vm-badge { align-self: flex-start; }
 /* Stat tiles on a phone: two to a row and compact, so a page's real
    content (a table, a chart) reaches the first screen and a half rather
@@ -133,8 +135,8 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-chartcard { display: flex; flex-direction: column; gap: var(--vm-space-3); }
 .vm-chartcard__head { display: flex; align-items: center; justify-content: space-between; gap: var(--vm-space-4); flex-wrap: wrap; }
 .vm-chartcard__titles { display: flex; align-items: center; gap: var(--vm-space-3); flex-wrap: wrap; }
-.vm-chartcard__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; }
-.vm-chartcard__sowhat { margin: 0; font-size: 18px; line-height: 28px; font-weight: 500; color: var(--vm-text); max-inline-size: 72ch; }
+.vm-chartcard__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.015em; }
+.vm-chartcard__sowhat { margin: 0; font-size: 17px; line-height: 1.5; font-weight: 500; color: var(--vm-text); max-inline-size: 72ch; }
 .vm-chartcard__body { min-inline-size: 0; }
 .vm-chartcard__foot { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--vm-space-4); flex-wrap: wrap; padding-block-start: var(--vm-space-3); border-block-start: 1px solid var(--vm-line); }
 .vm-chartcard__how { font-size: 14px; line-height: 20px; color: var(--vm-text-muted); max-inline-size: 72ch; }
@@ -145,21 +147,26 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
    disclosure toggles are neutral. */
 [data-surface="portal"] .vm-chartcard__how summary { color: var(--vm-text); }
 [data-surface="portal"] .vm-btn--text { color: var(--vm-text); }
-.vm-chartcard__asof { font: 400 12px/20px var(--vm-font-mono); color: var(--vm-text-muted); }
+.vm-chartcard__asof { font: 400 12.5px/20px var(--vm-font-sans); color: var(--vm-text-muted); }
 
 /* ---- SegmentedControl ------------------------------------------------ */
-.vm-seg { display: inline-flex; gap: 2px; box-sizing: border-box; block-size: var(--vm-control-height); padding: 3px; background: var(--vm-bg); border: 1px solid var(--vm-line); border-radius: var(--vm-radius-md); }
-.vm-seg--sm { block-size: 36px; }
-.vm-seg__opt { border: 1px solid transparent; background: transparent; color: var(--vm-text-muted); font: 600 15px/20px var(--vm-font-sans); padding-inline: 14px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
-.vm-seg--sm .vm-seg__opt { font-size: 14px; padding-inline: 10px; border-radius: 6px; }
-.vm-seg__opt[aria-pressed="true"] { background: var(--vm-surface); color: var(--vm-text); border-color: var(--vm-line); box-shadow: var(--vm-shadow-raised); }
+/* v2.0 (BRAND.md §6): a Track well, 4px inset; the active option is a
+   white pill with the soft shadow. */
+.vm-seg { display: inline-flex; gap: 4px; box-sizing: border-box; block-size: 42px; padding: 4px; background: var(--vm-track); border: 0; border-radius: var(--vm-radius-pill); }
+.vm-seg--sm { block-size: 36px; padding: 3px; gap: 2px; }
+.vm-seg__opt { border: 0; background: transparent; color: var(--vm-text-body); font: 500 13.5px/20px var(--vm-font-sans); padding-inline: 16px; border-radius: var(--vm-radius-pill); cursor: pointer; white-space: nowrap; transition: background-color 150ms ease, box-shadow 150ms ease, color 150ms ease; }
+.vm-seg--sm .vm-seg__opt { font-size: 13px; padding-inline: 12px; }
+.vm-seg__opt[aria-pressed="true"] { background: var(--vm-surface); color: var(--vm-text); font-weight: 600; box-shadow: var(--vm-shadow-pill); }
 
 /* ---- Tabs ------------------------------------------------------------ */
-.vm-tabs { display: flex; gap: var(--vm-space-1); border-block-end: 1px solid var(--vm-line); overflow-x: auto; scrollbar-width: none; }
+/* v2.0 (BRAND.md §6): tabs are a pill segmented control. A Track well
+   sized to its options, 4px inset, the active tab a white pill with the
+   soft shadow. Arrow keys and the overflow fade are unchanged. */
+.vm-tabs { display: inline-flex; max-inline-size: 100%; box-sizing: border-box; gap: 4px; padding: 4px; background: var(--vm-track); border-radius: var(--vm-radius-pill); overflow-x: auto; scrollbar-width: none; vertical-align: top; }
 .vm-tabs::-webkit-scrollbar { display: none; }
-.vm-tab { flex: none; min-block-size: 44px; margin-block-end: -1px; padding-inline: var(--vm-space-3); background: none; border: 0; border-block-end: 2px solid transparent; color: var(--vm-text-muted); font: 600 15px/20px var(--vm-font-sans); cursor: pointer; white-space: nowrap; }
-.vm-tab[aria-selected="true"] { color: var(--vm-text); border-block-end-color: var(--vm-primary); }
-.vm-tab:focus-visible { outline-offset: -2px; border-radius: 6px 6px 0 0; }
+.vm-tab { flex: none; min-block-size: 36px; padding-inline: 16px; background: transparent; border: 0; border-radius: var(--vm-radius-pill); color: var(--vm-text-body); font: 500 14px/20px var(--vm-font-sans); cursor: pointer; white-space: nowrap; transition: background-color 150ms ease, box-shadow 150ms ease, color 150ms ease; }
+.vm-tab[aria-selected="true"] { background: var(--vm-surface); color: var(--vm-text); font-weight: 600; box-shadow: var(--vm-shadow-pill); }
+.vm-tab:focus-visible { outline-offset: -2px; }
 /* A strip wider than its column fades at the edge that hides tabs, with a
    chevron there that pages it along (docs/PORTAL-UX-PLAN.md K4). The mask
    only reads alpha, so currentColor stands for "opaque". */
@@ -167,11 +174,10 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-tabs-wrap[data-more-end] .vm-tabs { mask-image: linear-gradient(to right, currentColor calc(100% - 72px), transparent); } /* brand-check-ignore: alpha mask, paints no colour */
 .vm-tabs-wrap[data-more-start] .vm-tabs { mask-image: linear-gradient(to right, transparent, currentColor 72px); } /* brand-check-ignore: alpha mask, paints no colour */
 .vm-tabs-wrap[data-more-start][data-more-end] .vm-tabs { mask-image: linear-gradient(to right, transparent, currentColor 72px, currentColor calc(100% - 72px), transparent); } /* brand-check-ignore: alpha mask, paints no colour */
-.vm-tabs__more { position: absolute; inset-block-start: 8px; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border: 1px solid var(--vm-line); border-radius: var(--vm-radius-pill); background: var(--vm-surface); color: var(--vm-text); cursor: pointer; transition: border-color 150ms ease; }
-.vm-tabs__more:hover { border-color: var(--vm-line-strong); }
+.vm-tabs__more { position: absolute; inset-block-start: 8px; display: grid; place-items: center; inline-size: 28px; block-size: 28px; border: 0; border-radius: var(--vm-radius-pill); background: var(--vm-surface); color: var(--vm-text); box-shadow: var(--vm-shadow-pill); cursor: pointer; }
 .vm-tabs__more--start { inset-inline-start: 0; }
 .vm-tabs__more--end { inset-inline-end: 0; }
-.vm-tab__count { margin-inline-start: 6px; font: 500 12px/1 var(--vm-font-mono); color: var(--vm-text-muted); }
+.vm-tab__count { margin-inline-start: 6px; font: 500 12px/1 var(--vm-font-sans); color: var(--vm-text-muted); }
 
 /* ---- PageHeader ------------------------------------------------------ */
 .vm-pagehead { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--vm-space-6); flex-wrap: wrap; }
@@ -189,7 +195,8 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 
 /* ---- Table: <table class="vm-table"> --------------------------------- */
 .vm-table { inline-size: 100%; border-collapse: collapse; font: 400 14px/20px var(--vm-font-sans); color: var(--vm-text); }
-.vm-table th { text-align: start; padding: 10px 12px; border-block-end: 1px solid var(--vm-line); font: 500 12px/16px var(--vm-font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--vm-text-muted); white-space: nowrap; }
+/* v2.0: headers in sentence case (BRAND.md §6), not mono capitals. */
+.vm-table th { text-align: start; padding: 10px 12px; border-block-end: 1px solid var(--vm-line); font: 500 13px/18px var(--vm-font-sans); color: var(--vm-text-muted); white-space: nowrap; }
 .vm-table td { block-size: 44px; padding: 0 12px; border-block-end: 1px solid var(--vm-line); }
 .vm-table td.num, .vm-table th.num { text-align: end; font-variant-numeric: tabular-nums; }
 .vm-table tbody tr[aria-selected="true"] { background: var(--vm-primary-tint); }
@@ -207,22 +214,22 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-dialog[data-starting-style], .vm-dialog[data-ending-style] { opacity: 0; transform: scale(0.97); }
 .vm-dialog[data-ending-style] { transition-duration: 150ms; }
 .vm-dialog__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--vm-space-4); padding: var(--vm-space-6) var(--vm-space-6) 0; }
-.vm-dialog__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; }
+.vm-dialog__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.015em; }
 .vm-dialog__desc { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--vm-text-muted); }
 .vm-dialog__body { padding: var(--vm-space-6); }
 .vm-dialog__foot { display: flex; justify-content: flex-end; gap: var(--vm-space-3); padding: var(--vm-space-4) var(--vm-space-6); border-block-start: 1px solid var(--vm-line); }
-.vm-drawer { position: fixed; z-index: 61; inset-block: 0; inset-inline-end: 0; display: flex; flex-direction: column; max-inline-size: 100vw; background: var(--vm-surface); border-inline-start: 1px solid var(--vm-line); box-shadow: var(--vm-shadow-overlay); color: var(--vm-text); outline: none; transition: transform 260ms var(--vm-ease-drawer); }
+.vm-drawer { position: fixed; z-index: 61; inset-block: 0; inset-inline-end: 0; display: flex; flex-direction: column; max-inline-size: 100vw; overflow: hidden; background: var(--vm-surface); border: 0; border-start-start-radius: var(--vm-radius-lg); border-end-start-radius: var(--vm-radius-lg); box-shadow: var(--vm-shadow-overlay); color: var(--vm-text); outline: none; transition: transform 260ms var(--vm-ease-drawer); }
 .vm-drawer[data-starting-style], .vm-drawer[data-ending-style] { transform: translateX(100%); }
 [dir="rtl"] .vm-drawer[data-starting-style], [dir="rtl"] .vm-drawer[data-ending-style] { transform: translateX(-100%); }
 .vm-drawer[data-ending-style] { transition: transform 160ms var(--vm-ease-out); }
 .vm-drawer__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--vm-space-3); padding: var(--vm-space-4) var(--vm-space-4) var(--vm-space-4) var(--vm-space-6); border-block-end: 1px solid var(--vm-line); background: var(--vm-bg); }
-.vm-drawer__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; }
+.vm-drawer__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.015em; }
 .vm-drawer__sub { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--vm-text-muted); }
 .vm-drawer__body { flex: 1; min-block-size: 0; overflow-y: auto; padding: var(--vm-space-6); }
 .vm-drawer__foot { padding: var(--vm-space-4) var(--vm-space-6); border-block-start: 1px solid var(--vm-line); }
 
 /* ---- Toast ----------------------------------------------------------- */
-.vm-toast { display: flex; align-items: flex-start; gap: var(--vm-space-3); box-sizing: border-box; inline-size: 100%; padding: var(--vm-space-3) var(--vm-space-2) var(--vm-space-3) var(--vm-space-4); background: var(--vm-surface); border: 1px solid var(--vm-line); border-radius: var(--vm-radius-md); box-shadow: var(--vm-shadow-overlay); }
+.vm-toast { display: flex; align-items: flex-start; gap: var(--vm-space-3); box-sizing: border-box; inline-size: 100%; padding: var(--vm-space-3) var(--vm-space-2) var(--vm-space-3) var(--vm-space-4); background: var(--vm-surface); border: 0; border-radius: 16px; box-shadow: var(--vm-shadow-overlay); }
 .vm-toast__dot { flex: none; inline-size: 8px; block-size: 8px; margin-block-start: 6px; border-radius: 50%; background: var(--vm-primary); }
 .vm-toast__dot--info { background: var(--vm-text-muted); }
 .vm-toast__text { flex: 1; min-inline-size: 0; margin: 0; font-size: 14px; line-height: 20px; color: var(--vm-text); }
@@ -234,7 +241,7 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
    a dialog has to draw over the dialog. A popup open on the page closes
    when a dialog takes focus, so nothing is left floating over one. */
 .vm-positioner { z-index: 70; outline: none; }
-.vm-pop { display: block; box-sizing: border-box; inline-size: min(340px, 80vw); padding: var(--vm-space-3) var(--vm-space-4); background: var(--vm-surface); border: 1px solid var(--vm-line); border-radius: var(--vm-radius-md); box-shadow: var(--vm-shadow-overlay); color: var(--vm-text); font: 400 14px/20px var(--vm-font-sans); text-align: start; outline: none; }
+.vm-pop { display: block; box-sizing: border-box; inline-size: min(340px, 80vw); padding: var(--vm-space-3) var(--vm-space-4); background: var(--vm-surface); border: 0; border-radius: 16px; box-shadow: var(--vm-shadow-overlay); color: var(--vm-text); font: 400 14px/20px var(--vm-font-sans); text-align: start; outline: none; }
 .vm-pop--narrow { inline-size: min(300px, 80vw); }
 /* Every anchored popup (.vm-pop, and .vm-float on the menu-shaped ones:
    notifications, block menu, filter list) grows from the side of its
@@ -248,8 +255,10 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-pop__label { display: block; margin-block-end: 4px; font: 500 13px/18px var(--vm-font-sans); color: var(--vm-text-muted); }
 /* A status chip that opens its reasoning: a button that looks like the chip. */
 .vm-chipbtn { display: inline-flex; padding: 0; border: 0; border-radius: var(--vm-radius-pill); background: transparent; font: inherit; color: inherit; cursor: help; transition: transform 160ms var(--vm-ease-out); }
-.vm-infobtn { display: inline-flex; align-items: center; justify-content: center; inline-size: 24px; block-size: 24px; margin: -4px; border: 0; border-radius: var(--vm-radius-pill); background: transparent; color: var(--vm-text-muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--vm-ease-out); }
-.vm-infobtn[data-popup-open] { color: var(--vm-primary-text); background: var(--vm-primary-tint); }
+/* v2.0 (BRAND.md §6, KPI tile): info and watch controls are small Track
+   circles, so they read as buttons on a borderless card. */
+.vm-infobtn { display: inline-flex; align-items: center; justify-content: center; inline-size: 28px; block-size: 28px; margin: -2px; border: 0; border-radius: var(--vm-radius-pill); background: var(--vm-track); color: var(--vm-text-muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--vm-ease-out); }
+.vm-infobtn[data-popup-open] { color: var(--vm-text); background: var(--vm-primary-tint); }
 
 /* ---- Hover ------------------------------------------------------------
    Only on devices that hover. On touch a tap sets :hover and it sticks
@@ -263,25 +272,26 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
   .vm-input:hover { border-color: var(--vm-text-muted); }
   .vm-seg__opt:hover { color: var(--vm-text); }
   .vm-tab:hover { color: var(--vm-text); }
+  .vm-tab:not([aria-selected="true"]):hover { background: color-mix(in srgb, var(--vm-surface) 55%, transparent); }
   .vm-table tbody tr:hover { background: var(--vm-bg); }
-  .vm-infobtn:hover { color: var(--vm-primary-text); background: var(--vm-primary-tint); }
+  .vm-infobtn:hover { color: var(--vm-text); background: var(--vm-primary-tint); }
 }
 
 /* ---- EmptyState ------------------------------------------------------ */
 .vm-empty { display: flex; flex-direction: column; align-items: flex-start; gap: var(--vm-space-2); padding: var(--vm-space-8) var(--vm-space-6); }
 .vm-empty--center { align-items: center; text-align: center; }
-.vm-empty__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--vm-text); }
+.vm-empty__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.015em; color: var(--vm-text); }
 .vm-empty__lead { margin: 0; max-inline-size: 52ch; font-size: 16px; line-height: 24px; color: var(--vm-text-muted); }
 .vm-empty__action { margin-block-start: var(--vm-space-2); }
 
 /* ---- Skeleton -------------------------------------------------------- */
-.vm-skel { display: block; background: var(--vm-primary-tint); border-radius: var(--vm-radius-sm); animation: vmPulse 1.2s ease-in-out infinite; }
+.vm-skel { display: block; background: var(--vm-track); border-radius: var(--vm-radius-sm); animation: vmPulse 1.2s ease-in-out infinite; }
 @keyframes vmPulse { 50% { opacity: 0.55; } }
 
 /* ---- LockedRegion ---------------------------------------------------- */
-.vm-locked { display: flex; flex-direction: column; align-items: flex-start; gap: var(--vm-space-3); padding: var(--vm-space-8); background: var(--vm-bg); border: 1px solid var(--vm-line); border-radius: var(--vm-radius-lg); }
-.vm-locked__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--vm-text); }
-.vm-locked__lead { margin: 0; max-inline-size: 56ch; font-size: 16px; line-height: 24px; color: var(--vm-text-muted); }
+.vm-locked { display: flex; flex-direction: column; align-items: flex-start; gap: var(--vm-space-3); padding: var(--vm-space-8); background: var(--vm-panel); border: 0; border-radius: var(--vm-radius-lg); }
+.vm-locked__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.015em; color: var(--vm-text); }
+.vm-locked__lead { margin: 0; max-inline-size: 56ch; font-size: 16px; line-height: 24px; color: var(--vm-text-body); }
 
 @media (prefers-reduced-motion: reduce) {
   /* Fades and colour changes stay; movement goes. */

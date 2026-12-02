@@ -115,7 +115,7 @@ export default function InsightCard({
       <div className="pointer-events-none relative z-10 flex min-w-0">
         <span
           title={kicker}
-          className="min-w-0 truncate whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.06em] text-text-muted"
+          className="min-w-0 truncate whitespace-nowrap text-[13px] font-medium text-text-muted"
         >
           <span className={PRIORITY_TONE[insight.priorityBand]}>
             {insight.priorityBand !== "low" && (

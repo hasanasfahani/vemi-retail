@@ -15,7 +15,7 @@ export default function Bar({
   par,
   band,
   color,
-  height = 6,
+  height = 10,
   label,
 }: {
   value: number;
@@ -34,7 +34,7 @@ export default function Bar({
   return (
     <div className="flex min-w-0 flex-1 items-center gap-2">
       <div
-        className="relative min-w-0 flex-1 rounded-full bg-line"
+        className="relative min-w-0 flex-1 rounded-full bg-track"
         style={{ height }}
         role="img"
         aria-label={label ?? `${value} of ${max}`}
@@ -49,8 +49,8 @@ export default function Bar({
         />
         {parPct !== null && (
           <span
-            className="absolute -top-[3px] w-[2px] -translate-x-1/2 rounded-[1px] bg-text"
-            style={{ left: `${parPct}%`, height: height + 6 }}
+            className="absolute -top-[4px] w-[2px] -translate-x-1/2 rounded-[2px] bg-text"
+            style={{ left: `${parPct}%`, height: height + 8 }}
             aria-hidden
           />
         )}

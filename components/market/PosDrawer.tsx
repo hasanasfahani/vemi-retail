@@ -126,7 +126,7 @@ export default function PosDrawer({
                 { k: "Category", v: contract.category },
               ].map((item) => (
                 <div key={item.k}>
-                  <dt className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+                  <dt className="text-[13px] font-medium text-text-muted">
                     {item.k}
                   </dt>
                   <dd className="mt-0.5 text-sm text-text">{item.v}</dd>
@@ -212,7 +212,7 @@ export default function PosDrawer({
 
             {/* ---------- issues ---------- */}
             <section>
-              <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+              <h3 className="text-[13px] font-medium text-text-muted">
                 Detected issues
               </h3>
               {row.issues.length === 0 ? (
@@ -240,7 +240,7 @@ export default function PosDrawer({
             {/* ---------- the shelf ---------- */}
             <section>
               <div className="mb-2 flex items-center justify-between gap-2">
-                <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+                <h3 className="text-[13px] font-medium text-text-muted">
                   Shelf as audited
                 </h3>
                 <button
@@ -260,7 +260,7 @@ export default function PosDrawer({
 
             {/* ---------- what to do ---------- */}
             <section>
-              <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+              <h3 className="text-[13px] font-medium text-text-muted">
                 Recommended actions
               </h3>
               <ul className="mt-2 flex flex-col gap-1.5">
@@ -281,7 +281,7 @@ export default function PosDrawer({
 
             {/* ---------- lines ---------- */}
             <section>
-              <h3 className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+              <h3 className="text-[13px] font-medium text-text-muted">
                 Every line checked
               </h3>
               <ul className="mt-2 flex flex-col">

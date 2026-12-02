@@ -188,7 +188,7 @@ export default function DataTable<T>({
 
           {(facets ?? []).map((facet) => (
             <span key={facet.id} className="flex items-center gap-1.5">
-              <span className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted" aria-hidden>
+              <span className="text-[13px] font-medium text-text-muted" aria-hidden>
                 {facet.label}
               </span>
               {/* The portal's own dropdown (docs/PORTAL-UX-PLAN.md K2). "All"
@@ -262,7 +262,7 @@ export default function DataTable<T>({
                       key={col.id}
                       scope="col"
                       style={col.width ? { width: col.width } : undefined}
-                      className={`px-3 ${dense ? "py-1.5" : "py-2.5"} whitespace-nowrap font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-muted ${
+                      className={`px-3 ${dense ? "py-1.5" : "py-2.5"} whitespace-nowrap text-[13px] font-medium text-text-muted ${
                         col.align === "right" ? "text-right" : "text-left"
                       }`}
                       aria-sort={on ? (sort!.dir === "asc" ? "ascending" : "descending") : undefined}

@@ -148,7 +148,7 @@ export default function BlockMenu({
           {pane === "scope" && (
             <div className="flex flex-col gap-2 p-1.5">
               <div className="flex items-baseline justify-between gap-2">
-                <span className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+                <span className="text-[13px] font-medium text-text-muted">
                   This block only
                 </span>
                 <button
@@ -217,7 +217,7 @@ export default function BlockMenu({
 
           {pane === "rename" && (
             <div className="flex flex-col gap-2 p-1.5">
-              <span className=" uppercase font-mono text-xs font-medium tracking-[0.1em] text-text-muted">
+              <span className="text-[13px] font-medium text-text-muted">
                 What this block is here to say
               </span>
               <input

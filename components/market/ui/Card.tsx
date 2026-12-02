@@ -1,5 +1,6 @@
-/* The one panel, now the brand card: white, 1px Line, radius 16, 24px
-   padding, 22px title. Every block of content on every page sits in one
+/* The one panel, now the brand card (v2.0): white, borderless, radius
+   24, 24px padding, 22px title at 700, and an optional Violet 100 icon
+   chip before the title. Every block of content on every page sits in one
    of these, so the portal has a single edge and a single rhythm.
 
    Given a `soWhat`, the card becomes the brand's ChartCard: the finding
@@ -25,6 +26,7 @@ const MEASURED_NOTE = "Measured: counted by an auditor on the visit, not estimat
 
 import type { ReactNode } from "react";
 import { cx } from "@/components/vemi/cx";
+import Icon, { type IconName } from "@/components/vemi/Icon";
 import { ConfidenceBadge, type Confidence } from "@/components/vemi/ConfidenceBadge";
 
 export default function Card({
@@ -40,6 +42,7 @@ export default function Card({
   padded = true,
   className = "",
   id,
+  icon,
   children,
 }: {
   title?: ReactNode;
@@ -60,6 +63,8 @@ export default function Card({
   padded?: boolean;
   className?: string;
   id?: string;
+  /* The chip before the title (BRAND.md §6, "Icon chips"). */
+  icon?: IconName;
   children?: ReactNode;
 }) {
   const chart = Boolean(soWhat);
@@ -72,7 +77,7 @@ export default function Card({
   const pad = "px-5 sm:px-6";
 
   return (
-    <section id={id} className={cx("min-w-0 rounded-lg border border-line bg-surface", className)}>
+    <section id={id} className={cx("min-w-0 rounded-[24px] bg-surface", className)}>
       {/* The header wraps rather than competes: a wide legend in the
           action slot drops to its own row instead of squeezing the title. */}
       {head && (
@@ -80,7 +85,12 @@ export default function Card({
           <div className="min-w-[200px] flex-1">
             {title && (
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-[22px] font-semibold leading-7 text-text">{title}</h2>
+                {icon && (
+                  <span aria-hidden className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-primary-tint text-text">
+                    <Icon name={icon} size={16} className="h-[17px] w-[17px]" />
+                  </span>
+                )}
+                <h2 className="text-[22px] font-bold leading-7 tracking-[-0.015em] text-text">{title}</h2>
                 {flagged && <ConfidenceBadge level={flagged} size="sm" />}
               </div>
             )}
