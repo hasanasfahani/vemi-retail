@@ -285,7 +285,7 @@ function Watchlist({ view }: { view: MarketView }) {
         description="The figures you pinned, with the reading they had on the day and what has happened since."
       />
       {suggested > 0 && (
-        <p className="rounded-md bg-primary-tint px-4 py-3 text-sm text-text">
+        <p className="rounded-[14px] bg-panel px-4 py-3 text-sm text-text">
           {`${suggested === 1 ? "The figure marked Suggested was" : `The ${suggested} figures marked Suggested were`} below target when you first opened this page, so ${suggested === 1 ? "it is" : "they are"} here to show what changes. Remove any you don't need with Stop watching, or pin more with the eye on any figure.`}
         </p>
       )}

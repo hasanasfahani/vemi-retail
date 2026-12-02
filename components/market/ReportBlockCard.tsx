@@ -102,7 +102,7 @@ export default function ReportBlockCard({
             <span
               key={chip}
               data-scope-chip
-              className="rounded-full border border-primary-tint bg-primary-tint px-2 py-[2px] text-xs font-semibold text-primary-text"
+              className="rounded-full bg-primary-tint px-2.5 py-[3px] text-xs font-semibold text-text"
             >
               {chip}
             </span>

@@ -350,7 +350,7 @@ function Report({ view, data }: { view: MarketView; data: MonthData }) {
       {/* Vemi's signature on the client's report (docs/PORTAL-NEUTRAL-
           PLAN.md §5, exports and print), as on the monthly report. */}
       {report.blocks.length > 0 && (
-        <p className="flex items-center gap-2 border-t border-line pt-4 font-mono text-xs text-text-muted">
+        <p className="flex items-center gap-2 border-t border-line pt-4 text-xs text-text-muted">
           Prepared by
           <Logo height={16} title="Vemi" />
         </p>

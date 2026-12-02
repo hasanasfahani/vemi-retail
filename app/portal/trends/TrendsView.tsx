@@ -17,6 +17,7 @@
    says which is which on every chart. */
 
 import { PageHeader } from "@/components/vemi/PageHeader";
+import Icon from "@/components/vemi/Icon";
 import { asOf, monthShort } from "@/lib/market/asOf";
 import { useMemo, useState } from "react";
 import PageShell from "@/components/market/PageShell";
@@ -64,6 +65,10 @@ const PRIOR = "2026-08";
    says "fell 2" beside a tile that says "flat". */
 const MARKET_FLOOR = 1.81;
 const CORE_FLOOR = 2.66;
+
+/* The core panel is the one comparison series violet may draw, dashed
+   (BRAND.md §7), so it never reads as a second market line. */
+const CORE = "var(--vm-primary)";
 
 export default function TrendsView() {
   return <PageShell>{(view) => <Trends view={view} />}</PageShell>;
@@ -242,14 +247,20 @@ function Trends({ view }: { view: MarketView }) {
         title={headline}
         description={`${months.length} cycles of the same measures, with the core panel beside the whole market so a moving sample is never mistaken for a moving market.`}
       />
-      <p className="rounded-md bg-bg px-4 py-3 text-sm text-text">
-        Vemi audits a rotating panel, so a month-to-month movement can be the market changing or
-        the sample changing. Every chart below draws both: the whole audited market for the level,
-        and the {contract.corePanel}-outlet core panel — the same outlets every month — for movement.
-        Where the two diverge, the sample is doing some of the talking.
-      </p>
+      {/* v2.0: the method note is a Haze panel (the approved trends mockup). */}
+      <div className="flex items-start gap-4 rounded-[24px] bg-panel px-6 py-5">
+        <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-surface text-text">
+          <Icon name="info" size={20} className="h-[18px] w-[18px]" />
+        </span>
+        <p className="text-[15px] leading-[1.6] text-text-body">
+          Vemi audits a rotating panel, so a month-to-month movement can be the market changing or
+          the sample changing. Every chart below draws both: the whole audited market for the level,
+          and the {contract.corePanel}-outlet core panel — the same outlets every month — for movement.
+          Where the two diverge, the sample is doing some of the talking.
+        </p>
+      </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-[18px] sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
           label={`${active.label}, all audited`}
           value={last?.[measure] ?? 0}
@@ -276,6 +287,7 @@ function Trends({ view }: { view: MarketView }) {
       </div>
 
       <Card
+        icon="trend"
         title={active.label}
         lead={`${months.length} cycles, both populations.`}
         soWhat={
@@ -289,12 +301,12 @@ function Trends({ view }: { view: MarketView }) {
         action={
           <ChartLegend
             items={[
-              { id: "market", name: "All audited (breadth)", color: MEASURE },
-              { id: "core", name: `Core panel, same ${contract.corePanel} outlets`, color: MEASURE, dashed: true },
+              { id: "market", name: "All audited (breadth)", color: MEASURE, line: true },
+              { id: "core", name: `Core panel, same ${contract.corePanel} outlets`, color: CORE, dashed: true },
             ]}
           />
         }
-        footnote="The solid line states the level. The dashed line is the only one where a movement means the market moved rather than the sample. The dark dashed line is the target; a black dot marks the single month whose core-panel move clears the detection floor."
+        footnote="The solid blue line states the level. The dashed violet line is the only one where a movement means the market moved rather than the sample. The grey dashed rule with its pill label is the target; a flag marks the single month whose core-panel move clears the detection floor."
       >
         <div className="mb-3">
           <Tabs
@@ -307,7 +319,7 @@ function Trends({ view }: { view: MarketView }) {
           data={series}
           series={[
             { key: "market", name: "All audited" },
-            { key: "core", name: "Core panel", dashed: true },
+            { key: "core", name: "Core panel", color: CORE, dashed: true },
           ]}
           unit={active.unit}
           height={280}
@@ -318,6 +330,7 @@ function Trends({ view }: { view: MarketView }) {
       </Card>
 
       <Card
+        icon="competition"
         title="Brand share across the half"
         lead={`${clientBrand.name} against the rest of the category, all audited outlets.`}
         soWhat={shareSoWhat}
@@ -325,7 +338,7 @@ function Trends({ view }: { view: MarketView }) {
         base="all audited outlets"
         confidence="measured"
         action={
-          <ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color }))} />
+          <ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color, line: true }))} />
         }
         footnote="Market-level shares only. Comparing an individual store month to month is the section below, and nothing else on this page does it."
       >
@@ -340,10 +353,13 @@ function Trends({ view }: { view: MarketView }) {
       {/* ---------- repeated outlets ---------- */}
       <section>
         <div className="mb-2.5 flex flex-wrap items-baseline justify-between gap-3">
-          <h2 className="vm-h2 mb-4 text-text">
+          <h2 className="mb-4 flex items-center gap-3 text-[26px] font-bold tracking-[-0.02em] text-text max-sm:text-[22px]">
+            <span aria-hidden className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-primary-tint text-text">
+              <Icon name="swap" size={16} className="h-[17px] w-[17px]" />
+            </span>
             Repeated outlets
           </h2>
-          <span className="mono text-xs text-text-muted">
+          <span className="text-[13px] text-text-muted">
             {improved} improved · {worsened} declined · {repeatedRows.length - improved - worsened} unchanged
           </span>
         </div>

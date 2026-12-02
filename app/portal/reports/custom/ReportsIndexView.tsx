@@ -95,10 +95,10 @@ function Index() {
             <li key={report.id}>
               <Link
                 href={`/portal/reports/custom/${report.id}`}
-                className="flex h-full flex-col rounded-lg border border-line bg-surface p-6 transition-colors hover:border-primary"
+                className="flex h-full flex-col rounded-[24px] bg-surface p-6 transition-colors hover:border-primary"
               >
                 <span className="truncate text-lg font-semibold text-text">{report.name}</span>
-                <span className="mt-1 font-mono text-xs text-text-muted">
+                <span className="mt-1 text-xs text-text-muted">
                   {report.blocks.length === 1 ? "1 block" : `${report.blocks.length} blocks`}
                   {" · "}
                   edited {monthLabel(report.updatedAt.slice(0, 7))}

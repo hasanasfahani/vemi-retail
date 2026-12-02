@@ -73,7 +73,7 @@ export default function BlockMenu({
   };
 
   const item =
-    "flex w-full items-center justify-between gap-3 rounded-sm px-2 py-[6px] text-left text-sm text-text transition-colors hover:bg-bg disabled:opacity-40 disabled:hover:bg-transparent";
+    "flex w-full items-center justify-between gap-3 rounded-[12px] px-2.5 py-[7px] text-left text-sm text-text transition-colors hover:bg-track disabled:opacity-40 disabled:hover:bg-transparent";
 
   return (
     <Popover.Root
@@ -86,7 +86,7 @@ export default function BlockMenu({
       <Popover.Trigger
         aria-label={`Settings for ${block.title ?? def.label}`}
         title="Block settings"
-        className="flex h-6 w-6 items-center justify-center rounded-sm text-text-muted transition-colors hover:bg-bg hover:text-text"
+        className="flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition-colors hover:bg-track hover:text-text"
       >
         <svg viewBox="0 0 16 16" className="h-4 w-4" fill="currentColor" aria-hidden>
           <circle cx="8" cy="3.5" r="1.3" />
@@ -97,7 +97,7 @@ export default function BlockMenu({
 
       <Popover.Portal container={container}>
         <Popover.Positioner className="vm-positioner" side="bottom" align="end" sideOffset={4} collisionPadding={8}>
-        <Popover.Popup className="vm-float w-[248px] rounded-md border border-line bg-surface p-1 text-left shadow-[var(--vm-shadow-overlay)] outline-none">
+        <Popover.Popup className="vm-float w-[248px] rounded-2xl bg-surface p-1.5 text-left shadow-[var(--vm-shadow-overlay)] outline-none">
           {pane === "menu" && (
             <>
               <button type="button" className={item} onClick={() => setPane("scope")}>

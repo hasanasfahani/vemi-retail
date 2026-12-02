@@ -99,7 +99,7 @@ function Reports({ view }: { view: MarketView }) {
           (Export PDF, violet), and Vemi's signature at the foot —
           "Prepared by" and the logo. It prints as it reads on screen:
           nothing here depends on a background colour. */}
-      <header className="rounded-xl border border-line bg-surface p-8 sm:p-10 print:rounded-none print:border-0 print:p-0">
+      <header className="rounded-[24px] bg-surface p-8 sm:p-10 print:rounded-none print:border-0 print:p-0">
         <div className="flex flex-wrap items-start justify-between gap-6">
           <span className="flex items-center gap-3">
             <ClientMark name={contract.clientShort} size={40} />
@@ -132,11 +132,11 @@ function Reports({ view }: { view: MarketView }) {
         <h1 className="mt-3 max-w-[18ch] text-[44px] font-semibold leading-[52px] tracking-[-0.02em] text-text">
           {contract.country} {contract.category.toLowerCase()} market monitor
         </h1>
-        <p className="mt-3 font-mono text-sm text-text-muted">
+        <p className="mt-3 text-sm text-text-muted">
           {contract.client} · {report.monthLabel}
         </p>
         <p className="mt-6 max-w-[64ch] text-lg text-text">{headline(report)}</p>
-        <p className="mt-10 flex items-center gap-2 border-t border-line pt-4 font-mono text-xs text-text-muted">
+        <p className="mt-10 flex items-center gap-2 border-t border-line pt-4 text-xs text-text-muted">
           Prepared by
           <Logo height={16} title="Vemi" />
         </p>
@@ -269,7 +269,7 @@ function Reports({ view }: { view: MarketView }) {
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="flex items-center gap-2 text-sm font-medium text-text">
                       <span
-                        className="h-2.5 w-2.5 rounded-[3px]"
+                        className="h-2.5 w-2.5 rounded-full"
                         style={brandSwatch(brand.id)}
                         aria-hidden
                       />
@@ -398,10 +398,10 @@ function Section({
     <section>
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="vm-h2 flex items-baseline gap-3 text-text">
-          <span className="font-mono text-base font-medium text-text-muted">{String(n).padStart(2, "0")}</span>
+          <span className="text-base font-medium text-text-muted">{String(n).padStart(2, "0")}</span>
           {title}
         </h2>
-        {aside && <span className="font-mono text-xs text-text-muted">{aside}</span>}
+        {aside && <span className="text-xs text-text-muted">{aside}</span>}
       </div>
       {children}
     </section>
