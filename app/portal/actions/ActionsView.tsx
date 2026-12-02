@@ -113,7 +113,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
   const cycles = [...new Set(rows.map((r) => r.request.cycle))].sort();
 
   if (queue.loading || !ready) {
-    return <div className="h-64 animate-pulse rounded-lg border border-line bg-surface" />;
+    return <div className="h-64 animate-pulse rounded-[24px] bg-surface" />;
   }
 
   const toggle = (set: Set<string>, id: string, apply: (next: Set<string>) => void) => {
@@ -166,7 +166,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
           <Select label="Result" value={resultFilter} onChange={(v) => setResultFilter(v as RevisitResult | "")}
             options={RESULTS.map((r) => ({ value: r, label: RESULT_LABEL[r] }))} />
           <span className="ml-auto flex items-center gap-2">
-            <span className="font-mono text-xs text-text-muted">
+            <span className="text-xs text-text-muted">
               {shown.length} of {rows.length} requests
             </span>
             <InfoTip label="How these figures are measured">
@@ -284,7 +284,7 @@ function RequestRows({
             onClick={onToggle}
             aria-expanded={expanded}
             aria-label={expanded ? "Collapse" : "Expand"}
-            className="rounded-sm p-1 text-text-muted transition-colors hover:bg-bg hover:text-text"
+            className="rounded-full p-2 text-text-muted transition-colors hover:bg-track hover:text-text"
           >
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden
               style={{ transform: expanded ? "rotate(90deg)" : "none" }}>
@@ -325,8 +325,8 @@ function RequestRows({
               row.status === "completed"
                 ? "bg-primary-tint text-text"
                 : row.status === "cancelled"
-                  ? "bg-bg text-text-muted"
-                  : "border border-line-strong text-text"
+                  ? "bg-track text-text-muted"
+                  : "bg-track text-text"
             }`}
           >
             <Icon name={STAGE_ICON[row.status]} className="h-3.5 w-3.5" />
@@ -352,7 +352,7 @@ function RequestRows({
               {CANCEL_REASONS.map((reason) => (
                 <button key={reason} type="button"
                   onClick={() => { onCancel(reason); setAsking(false); }}
-                  className="min-h-8 rounded-sm border border-line px-2 py-1 text-left text-sm text-text transition-colors hover:bg-bg">
+                  className="min-h-8 rounded-full bg-panel px-3 py-1 text-left text-sm text-text transition-colors hover:bg-panel-2">
                   {reason}
                 </button>
               ))}

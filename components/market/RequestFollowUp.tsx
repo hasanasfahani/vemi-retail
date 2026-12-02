@@ -146,7 +146,7 @@ export default function RequestFollowUp({
       >
         <div className="flex flex-col gap-5">
           {/* what the page found */}
-          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md border border-line bg-bg px-3 py-2.5">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-[14px] bg-bg px-3.5 py-3">
             {[
               { k: "KPI", v: KPI_LABEL[kpi] },
               { k: "Brand", v: clientBrand.name },
@@ -166,7 +166,7 @@ export default function RequestFollowUp({
           </dl>
 
           {existing && (
-            <p className="rounded-md border border-primary-tint bg-primary-tint px-3 py-2.5 text-xs leading-snug text-text">
+            <p className="rounded-[14px] bg-panel px-3.5 py-3 text-xs leading-snug text-text">
               {/* Reworded to sidestep the article: "A availability
                   request" is what a template gets you when the noun
                   varies. */}
@@ -204,7 +204,7 @@ export default function RequestFollowUp({
                   key={option.id}
                   className={`flex cursor-pointer gap-2.5 rounded-md border px-3 py-2.5 transition-colors ${
                     mode === option.id
-                      ? "border-primary bg-primary-tint"
+                      ? "border-primary bg-primary-softer"
                       : "border-line hover:border-text-muted"
                   }`}
                 >
@@ -290,10 +290,10 @@ export default function RequestFollowUp({
                   key={id}
                   type="button"
                   onClick={() => setCycle(id)}
-                  className={`rounded-md border px-2.5 py-1.5 text-sm font-semibold transition-colors ${
+                  className={`h-[34px] rounded-full px-4 text-sm font-semibold transition-colors ${
                     cycle === id
-                      ? "border-primary bg-primary-tint text-primary-text"
-                      : "border-line-strong bg-surface text-text hover:border-text-muted"
+                      ? "bg-primary-tint text-text ring-1 ring-inset ring-primary"
+                      : "bg-panel text-text hover:bg-panel-2"
                   }`}
                 >
                   {cycleLabel(id)}

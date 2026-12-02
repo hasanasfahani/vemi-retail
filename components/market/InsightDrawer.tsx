@@ -201,7 +201,7 @@ export default function InsightDrawer({
             {insight.detail}
           </p>
           {basis && (
-            <p className="mt-2 rounded-md border border-line bg-bg px-3 py-2 text-xs leading-snug text-text-muted">
+            <p className="mt-2 rounded-[14px] bg-bg px-3.5 py-2.5 text-xs leading-snug text-text-muted">
               {basis}
             </p>
           )}

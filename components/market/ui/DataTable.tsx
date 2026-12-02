@@ -177,7 +177,7 @@ export default function DataTable<T>({
                   setPage(0);
                 }}
                 placeholder={searchPlaceholder}
-                className="h-9 w-full rounded-md border border-line-strong bg-surface pl-8 pr-3 text-sm text-text outline-none transition-colors placeholder:text-text-muted focus:border-primary"
+                className="h-9 w-full rounded-full border border-line bg-bg pl-9 pr-3 text-sm text-text outline-none transition-colors placeholder:text-text-muted focus:border-primary focus:bg-surface"
               />
               <svg viewBox="0 0 16 16" className="pointer-events-none absolute left-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
                 <circle cx="7" cy="7" r="4.5" />
@@ -302,7 +302,7 @@ export default function DataTable<T>({
                       : undefined
                   }
                   className={`border-b border-line last:border-0 ${
-                    onRowClick ? "cursor-pointer transition-colors hover:bg-bg focus-visible:bg-primary-tint" : ""
+                    onRowClick ? "cursor-pointer transition-colors hover:bg-bg focus-visible:bg-primary-softer" : ""
                   }`}
                 >
                   {cols.map((col) => (

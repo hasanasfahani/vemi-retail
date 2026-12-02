@@ -52,7 +52,7 @@ export default function FollowUpEvidence({
   const afterBy = cyclePair ? auditorName(cyclePair.view.auditedBy.get(c.posId) ?? "") : "";
 
   return (
-    <div className="flex flex-col gap-6 rounded-lg border border-line bg-bg p-6">
+    <div className="flex flex-col gap-6 rounded-[24px] bg-bg p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="vm-label">Follow-up audit · {KPI_LABEL[c.kpi]}</h3>
@@ -148,7 +148,7 @@ export default function FollowUpEvidence({
           {afterCells.length > 0 ? (
             <ShelfScene cells={afterCells} height={150} />
           ) : (
-            <div className="flex h-[150px] items-center justify-center rounded-md border border-dashed border-line-strong text-xs text-text-muted">
+            <div className="flex h-[150px] items-center justify-center rounded-[14px] border border-dashed border-line-strong text-xs text-text-muted">
               Awaiting the {monthLabel(cycle)} visit
             </div>
           )}

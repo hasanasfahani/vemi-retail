@@ -79,7 +79,7 @@ export default function StatCard({
           the info / watch controls clipped labels at 1280px twice; the
           controls sit at the row's end and the chip moves below. */}
       <div className="vm-kpi__top">
-        <span className="vm-label min-w-0 flex-1">{label}</span>
+        <span className="min-w-0 flex-1 text-[15px] font-semibold text-text">{label}</span>
         <span className="flex shrink-0 items-center gap-1">
           {explain && <InfoTip label={`How ${label} is measured`}>{explain}</InfoTip>}
           {watch}
@@ -107,7 +107,7 @@ export default function StatCard({
             <Delta value={delta} unit={deltaUnit} floor={deltaFloor} better={goodUp ? "up" : "down"} label={deltaLabel} />
           )}
           {target !== undefined && (
-            <span className="font-mono text-xs text-text-muted">target {target}{unit}</span>
+            <span className="text-xs text-text-muted">target {target}{unit}</span>
           )}
           {action}
         </div>

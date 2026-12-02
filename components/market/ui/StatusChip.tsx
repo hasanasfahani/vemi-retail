@@ -151,7 +151,7 @@ export default function StatusChip({
                   )}
                   <span className="min-w-0 flex-1 truncate">{row.label}</span>
                   <span className="mono shrink-0">{row.value}</span>
-                  {row.here && <span className="shrink-0 font-mono text-xs text-primary-text">here</span>}
+                  {row.here && <span className="shrink-0 text-xs text-primary-text">here</span>}
                 </li>
               ))}
             </ul>

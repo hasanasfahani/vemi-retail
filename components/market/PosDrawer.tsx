@@ -118,7 +118,7 @@ export default function PosDrawer({
         {row && (
           <div className="flex flex-col gap-5">
             {/* ---------- who and when ---------- */}
-            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md border border-line bg-bg px-3 py-2.5">
+            <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-[14px] bg-bg px-3.5 py-3">
               {[
                 { k: "Audited on", v: row.auditedAt || "—" },
                 { k: "Collector", v: row.collector },
@@ -152,7 +152,7 @@ export default function PosDrawer({
             {/* ---------- score and KPIs ---------- */}
             <div className="flex flex-wrap items-center gap-5">
               <span className="flex flex-col items-center gap-1.5">
-                <ScoreRing score={row.score} size={104} />
+                <ScoreRing score={row.score} size={104} showBand={false} />
                 <StatusChip
                   band={scoreBand(row.score)}
                   size="sm"
@@ -331,7 +331,7 @@ export default function PosDrawer({
             role="dialog"
             aria-modal="true"
             aria-label={`Shelf view, ${row.pos.name}`}
-            className="relative w-full max-w-[880px] rounded-lg border border-line bg-surface p-6 shadow-[var(--vm-shadow-overlay)]"
+            className="relative w-full max-w-[880px] rounded-[24px] bg-surface p-6 shadow-[var(--vm-shadow-overlay)]"
           >
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
@@ -348,10 +348,10 @@ export default function PosDrawer({
                   type="button"
                   onClick={() => setOverlays((v) => !v)}
                   aria-pressed={overlays}
-                  className={`rounded-md border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+className={`h-[34px] rounded-full px-4 text-[13px] font-semibold transition-colors ${
                     overlays
-                      ? "border-primary-tint bg-primary-tint text-primary-text"
-                      : "border-line-strong bg-surface text-text hover:border-text-muted"
+                      ? "bg-primary-tint text-text"
+                      : "bg-panel text-text hover:bg-panel-2"
                   }`}
                 >
                   Detections
@@ -360,7 +360,7 @@ export default function PosDrawer({
                   type="button"
                   onClick={() => setZoom(false)}
                   aria-label="Close"
-                  className="rounded-sm p-1 text-text-muted transition-colors hover:bg-bg hover:text-text"
+                  className="rounded-full p-2 text-text-muted transition-colors hover:bg-track hover:text-text"
                 >
                   <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
                     <path d="m4 4 8 8M12 4l-8 8" />

@@ -12,10 +12,13 @@ export default function ScoreRing({
   score,
   size = 104,
   caption,
+  showBand = true,
 }: {
   score: number;
   size?: number;
   caption?: string;
+  /* Off where the caller shows its own, interactive band chip. */
+  showBand?: boolean;
 }) {
   const band = scoreBand(score);
   const value = Math.round(score);
@@ -35,7 +38,7 @@ export default function ScoreRing({
           <span className="mt-1 text-[11px] font-medium text-text-muted">/ 100</span>
         </span>
       </Ring>
-      <BandChip band={band} size="sm" />
+      {showBand && <BandChip band={band} size="sm" />}
       {caption && <span className="-mt-1 text-xs text-text-muted">{caption}</span>}
     </div>
   );

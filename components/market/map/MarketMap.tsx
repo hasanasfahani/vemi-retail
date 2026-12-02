@@ -325,7 +325,7 @@ export default function MarketMap({
   }, [points, ready, onSelect, unit, cluster, bandOf]);
 
   return (
-    <div className="relative overflow-hidden rounded-md border border-line">
+    <div className="relative overflow-hidden rounded-[18px] bg-bg">
       <div ref={host} style={{ height }} className="z-0 w-full bg-bg" />
       {!ready && (
         <div className="absolute inset-0 flex items-center justify-center text-sm text-text-muted">
