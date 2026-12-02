@@ -190,7 +190,7 @@ function FollowUpCenter({ view }: { view: MarketView }) {
             lead="Clear a filter, or raise a request from a Performance tab."
           />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[980px] border-collapse text-sm">
               <thead>
                 <tr className="border-b border-line">

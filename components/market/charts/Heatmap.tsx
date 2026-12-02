@@ -84,7 +84,7 @@ export default function Heatmap({
 
   return (
     <div className="min-w-0">
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[520px] border-separate border-spacing-[2px] text-xs">
           <thead>
             <tr>

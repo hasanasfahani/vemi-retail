@@ -97,7 +97,7 @@ export default function Card({
             {lead && !chart && <p className="mt-1 max-w-[72ch] text-sm text-text-muted">{lead}</p>}
             {soWhat && <p className="vm-chartcard__sowhat mt-3">{soWhat}</p>}
           </div>
-          {action && <div className="flex shrink-0 flex-wrap items-center gap-2 empty:hidden">{action}</div>}
+          {action && <div className="flex max-w-full shrink-0 flex-wrap items-center gap-2 empty:hidden">{action}</div>}
         </header>
       )}
       <div className={padded ? cx(pad, "pb-5 sm:pb-6", head ? "pt-4" : "pt-5 sm:pt-6") : head ? "pt-4" : ""}>

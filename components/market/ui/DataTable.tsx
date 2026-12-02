@@ -251,7 +251,10 @@ export default function DataTable<T>({
           }
         />
       ) : (
-        <div className="overflow-x-auto">
+        /* relative: the cells' screen-reader labels are absolutely
+           positioned, and without a positioned scroller they escape it
+           and widen the whole page on a phone. */
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[560px] border-collapse text-sm">
             <thead>
               <tr className="border-b border-line">
