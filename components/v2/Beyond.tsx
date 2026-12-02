@@ -2,8 +2,9 @@ import { beyond, ids } from "@/lib/v2Content";
 import Reveal from "@/components/ui/Reveal";
 import BeyondExplorer from "@/components/v2/BeyondExplorer";
 import { SignalField } from "@/components/vemi/SignalField";
+import SectionHead from "@/components/v2/SectionHead";
 
-/* The page's one Ink band. `data-theme="dark"` switches every token to
+/* The page's one Ink band (kept in v2.0, with v2 type and pills). `data-theme="dark"` switches every token to
    its Ink value (brand/tokens.css), so type, lines and violet all move
    to their on-Ink forms together. The signal field sits at the far edge,
    never behind text. */
@@ -12,7 +13,7 @@ export default function Beyond() {
     <section
       id={ids.market}
       data-theme="dark"
-      className="section section-v2 relative isolate overflow-hidden bg-surface text-text"
+      className="section-v2 relative isolate mt-[45px] overflow-hidden bg-surface text-text"
     >
       <SignalField
         colorway="ink"
@@ -23,11 +24,7 @@ export default function Beyond() {
       />
       <div className="container-vemi">
         <Reveal>
-          <div className="max-w-2xl">
-            <span className="vm-label">{beyond.eyebrow}</span>
-            <h2 className="vm-h1 mt-4">{beyond.headline}</h2>
-            <p className="vm-body-lg mt-5">{beyond.subhead}</p>
-          </div>
+          <SectionHead eyebrow={beyond.eyebrow} lead={beyond.headlineLead} accent={beyond.headlineAccent} sub={beyond.subhead} onInk />
         </Reveal>
 
         <Reveal delay={0.05}>

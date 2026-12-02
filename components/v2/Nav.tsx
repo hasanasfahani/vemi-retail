@@ -5,11 +5,11 @@ import { nav, ids } from "@/lib/v2Content";
 import { Logo, LogoDescriptor } from "@/components/vemi/Logo";
 import Icon from "@/components/vemi/Icon";
 
-/* The site bar (brand refresh, phase 7): full width, sticky, 72px.
-   On Paper at the top so it reads as part of the hero; white with a
-   Line hairline once the page moves. No glass, blur or shadow. The
-   current section is a Violet 100 pill (scroll-spy), and there is one
-   primary action. */
+/* The site bar (brand v2.0): full width, sticky, 76px. On Mist at the
+   top so it reads as part of the hero; white with a soft pill shadow
+   once the page moves. No glass or blur. Links are pills, the current
+   section a Violet 100 pill (scroll-spy), and there is one primary
+   action. */
 
 const TRACKED = nav.links.map((l) => l.href.slice(1));
 const OFFSET = 120;
@@ -47,11 +47,11 @@ export default function Nav() {
   return (
     <header
       className={`sticky top-0 z-50 transition-colors duration-200 ${
-        solid ? "border-b border-line bg-surface" : "border-b border-transparent bg-bg"
+        solid ? "bg-surface shadow-pill" : "bg-bg"
       }`}
     >
-      <nav className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-6 px-4 sm:px-6" aria-label="Main">
-        <a href={`#${ids.top}`} className="flex items-center rounded-sm" aria-label={`${nav.brand}, back to top`}>
+      <nav className="mx-auto flex h-[76px] max-w-[1300px] items-center justify-between gap-6 px-4 sm:px-6" aria-label="Main">
+        <a href={`#${ids.top}`} className="flex items-center rounded-full" aria-label={`${nav.brand}, back to top`}>
           <span className="hidden xl:inline-flex">
             <LogoDescriptor height={26} title="" />
           </span>
@@ -69,10 +69,10 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 aria-current={on ? "true" : undefined}
-                className={`flex min-h-10 items-center rounded-md px-3 text-[15px] transition-colors ${
+                className={`flex min-h-10 items-center whitespace-nowrap rounded-full px-3 text-[14.5px] transition-colors xl:px-4 xl:text-[15px] ${
                   on
-                    ? "bg-primary-tint font-semibold text-primary-text"
-                    : "font-medium text-text hover:bg-surface"
+                    ? "bg-primary-tint font-semibold text-text"
+                    : "font-medium text-text hover:bg-primary-softer"
                 }`}
               >
                 {l.label}
@@ -103,7 +103,7 @@ export default function Nav() {
       {/* mobile sheet: full width under the bar, 48px rows, the action last */}
       {open ? (
         <div id="site-menu" className="border-t border-line bg-surface lg:hidden">
-          <div className="mx-auto flex max-w-[1200px] flex-col px-4 py-3 sm:px-6">
+          <div className="mx-auto flex max-w-[1300px] flex-col px-4 py-3 sm:px-6">
             {nav.links.map((l) => (
               <a
                 key={l.href}

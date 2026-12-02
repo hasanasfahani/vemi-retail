@@ -8,10 +8,13 @@ import QuoteForm from "@/components/quote/QuoteForm";
 
 export default function RequestSection() {
   return (
-    <section id={ids.request} className="section section-v2 border-t border-line bg-bg">
+    <section id={ids.request} className="section-panel">
       <div className="container-vemi">
-        <div className="overflow-hidden rounded-xl border border-line bg-surface">
+        {/* v2.0: the form on a white card inside a Haze panel. */}
+        <div className="vm-panel p-3 sm:p-5">
+          <div className="overflow-hidden rounded-[24px] bg-surface">
           <QuoteForm idPrefix="v2" />
+          </div>
         </div>
       </div>
     </section>

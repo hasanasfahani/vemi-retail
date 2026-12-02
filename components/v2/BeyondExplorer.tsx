@@ -27,7 +27,7 @@ export default function BeyondExplorer() {
           return (
             <article
               key={pillar.key}
-              className={`relative min-w-0 overflow-hidden rounded-lg border bg-ink-800 transition-colors duration-300 motion-reduce:transition-none ${
+              className={`relative min-w-0 overflow-hidden rounded-[24px] border bg-ink-800 transition-colors duration-300 motion-reduce:transition-none ${
                 on ? "border-primary" : "border-transparent hover:border-line-strong"
               }`}
             >
@@ -55,10 +55,10 @@ export default function BeyondExplorer() {
                 />
 
                 <span
-                  className={`absolute bottom-4 left-4 right-4 rounded-md bg-surface p-4 ${on ? "lg:right-[50%]" : ""}`}
+                  className={`absolute bottom-4 left-4 right-4 rounded-[18px] bg-surface p-4 ${on ? "lg:right-[50%]" : ""}`}
                 >
                   <span className="flex items-center justify-between gap-3">
-                    <span className="text-lg font-semibold leading-6 text-text">
+                    <span className="text-lg font-bold leading-6 tracking-[-0.01em] text-text">
                       {pillar.title}
                     </span>
                     <span
@@ -87,14 +87,14 @@ export default function BeyondExplorer() {
                     : "pointer-events-none grid-rows-[0fr] opacity-0 lg:invisible lg:translate-x-2"
                 }`}
               >
-                <div className="min-h-0 overflow-hidden border-t border-line bg-surface lg:overflow-y-auto lg:rounded-md lg:border">
+                <div className="min-h-0 overflow-hidden border-t border-line bg-surface lg:overflow-y-auto lg:rounded-[18px] lg:border-0">
                   <div className="p-6 lg:p-7">
                     <span className="text-primary">
                       <Icon name={pillar.icon} size={24} />
                     </span>
                     <span className="vm-label mt-6 block">What we track</span>
-                    <h3 className="mt-2 text-[28px] font-semibold leading-9 text-text">{pillar.title}</h3>
-                    <p className="mt-3 text-base text-text-muted">{pillar.body}</p>
+                    <h3 className="mt-2 text-[28px] font-bold leading-9 tracking-[-0.02em] text-text">{pillar.title}</h3>
+                    <p className="mt-3 text-base text-text-body">{pillar.body}</p>
 
                     <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                       {pillar.items.map((item) => (
@@ -113,12 +113,12 @@ export default function BeyondExplorer() {
       </div>
 
       {/* the convergence: four inputs, one view */}
-      <div className="mt-6 rounded-lg border border-line px-6 py-8 sm:px-8 lg:px-10">
+      <div className="mt-6 rounded-[30px] bg-panel px-6 py-8 sm:px-8 lg:px-10">
         <div className="grid items-center gap-8 lg:grid-cols-[0.68fr_1.32fr]">
           <div>
             <span className="vm-label">Connected intelligence</span>
-            <h3 className="mt-2 text-[28px] font-semibold leading-9 text-text">{beyond.convergence.title}</h3>
-            <p className="mt-2 max-w-md text-base text-text-muted">{beyond.convergence.body}</p>
+            <h3 className="mt-2 text-[28px] font-bold leading-9 tracking-[-0.02em] text-text">{beyond.convergence.title}</h3>
+            <p className="mt-2 max-w-md text-base text-text-body">{beyond.convergence.body}</p>
           </div>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
@@ -126,7 +126,7 @@ export default function BeyondExplorer() {
               <span aria-hidden className="absolute left-4 right-4 top-1/2 hidden h-px bg-line sm:block" />
               <div className="relative grid grid-cols-2 gap-2 sm:flex sm:flex-nowrap sm:justify-between">
                 {beyond.convergence.inputs.map((input) => (
-                  <span key={input} className="whitespace-nowrap rounded-full border border-line-strong bg-surface px-3 py-1.5 text-center text-sm font-medium text-text">
+                  <span key={input} className="whitespace-nowrap rounded-full bg-surface px-3.5 py-2 text-center text-sm font-medium text-text shadow-pill">
                     {input}
                   </span>
                 ))}
@@ -138,7 +138,7 @@ export default function BeyondExplorer() {
               <span className="text-primary">
                 <Icon name="arrow-right" size={16} />
               </span>
-              <span className="shrink-0 rounded-md bg-primary px-5 py-3 text-[15px] font-semibold text-primary-fg">
+              <span className="shrink-0 rounded-full bg-primary px-5 py-3 text-[15px] font-semibold text-primary-fg">
                 {beyond.convergence.output}
               </span>
             </div>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Vemi design tokens (brand v1.0, "The Insight V").
+   Vemi design tokens (brand v2.0, 2 Dec 2026; v1.0 was "The Insight V").
    THE ONLY PLACE COLOR VALUES LIVE. Everything else reads var(--vm-*),
    or a Tailwind class that resolves to one (brand/tailwind-v4.css).
 
@@ -10,21 +10,27 @@
      layers, so a Tailwind utility can still override them.
    - the "Vemi additions" block below, each one noted where it is used.
 
-   Light = Paper, dark = Ink (<html data-theme="dark">). The dark set is
+   Light = Mist, dark = Ink (<html data-theme="dark">). The dark set is
    ready but no toggle ships yet (plan D6).
+
+   v2.0 (Vemi Branding/BRAND.md, docs/BRAND-V2-PLAN.md): Inter, a Mist
+   ground with Haze panels, borderless white cards, pills, data blue as
+   the first series, and the universal status colours on the website
+   too (the violet band ramp is retired). Print keeps Paper.
    ========================================================================== */
 
 :root,
 [data-theme="light"] {
   /* Surfaces */
-  --vm-bg: #F5F4EF;            /* page ground (Paper) */
+  --vm-bg: #F4F4FA;            /* page ground (Mist) */
   --vm-surface: #FFFFFF;       /* cards, inputs, tables, menus */
-  --vm-line: #E2E0D8;          /* decorative borders, dividers */
+  --vm-line: #E6E5F0;          /* dividers inside cards */
   --vm-line-strong: #8A889E;   /* input and control borders (3:1) */
 
   /* Text */
   --vm-text: #15133A;          /* Ink: body copy and headings */
-  --vm-text-muted: #6B6A80;    /* Slate: captions, metadata, axis labels */
+  --vm-text-muted: #6B6A80;    /* Slate: captions, metadata, axis labels. Never small text on Haze */
+  --vm-text-body: #3A3950;     /* Ink 70: running text and leads */
 
   /* Brand */
   --vm-primary: #5E57F1;       /* Vemi Violet */
@@ -33,6 +39,12 @@
   --vm-primary-text: #3F37C9;  /* violet text and links */
   --vm-primary-tint: #E8E7FD;  /* Violet 100: highlights, selected. Never text */
   --vm-primary-on-ink: #7F79F6;/* Violet 400: violet on Ink surfaces */
+  --vm-primary-softer: #F1F0FE;/* Violet 50: the focus halo, map fills */
+
+  /* Panels and tracks (v2.0) */
+  --vm-panel: #EBEAF8;         /* Haze: feature panels, radius 30 */
+  --vm-panel-2: #E2E0F6;       /* Haze 200: a placeholder or mark inside Haze */
+  --vm-track: #EEEDF6;         /* bar tracks, segmented-control wells */
 
   /* Functional */
   --vm-signal: #E8A33D;        /* alerts only, max one per view */
@@ -41,15 +53,21 @@
   --vm-focus: #5E57F1;
 
   /* Data visualisation */
-  --vm-chart-1: #5E57F1;       /* client brand */
-  --vm-chart-2: #15133A;       /* key competitor */
-  --vm-chart-3: #6B6A80;       /* others */
-  --vm-chart-base: #E8E7FD;    /* market baseline areas */
-  --vm-chart-grid: #E2E0D8;
+  --vm-chart-1: #3B6FF0;       /* client brand: Data Blue (v2.0) */
+  --vm-chart-2: #15133A;       /* key competitor: Ink */
+  --vm-chart-3: #A3A2B8;       /* others: Slate 300, a mark, never text */
+  --vm-chart-base: #EEEDF6;    /* market baseline areas: Track */
+  --vm-chart-grid: #E6E5F0;
 
   /* Elevation */
   --vm-shadow-raised: 0 1px 2px rgba(21, 19, 58, 0.06);
   --vm-shadow-overlay: 0 12px 32px rgba(21, 19, 58, 0.14);
+  /* v2.0: white pills on the ground, floating chips and cards (website
+     and sign-in only for float and chip). */
+  --vm-shadow-pill: 0 1px 2px rgba(23, 23, 23, 0.06), 0 2px 8px -2px rgba(23, 23, 23, 0.06);
+  --vm-shadow-chip: 0 12px 30px -12px rgba(23, 23, 23, 0.22);
+  --vm-shadow-float: 0 30px 70px -30px rgba(23, 23, 23, 0.28);
+  --vm-focus-halo: 0 0 0 5px #F1F0FE;
 
   /* ---- Vemi additions ------------------------------------------------ */
 
@@ -91,10 +109,10 @@
 
   /* The client's portfolio when a chart splits it (plan D2). Default
      charts show the portfolio as one chart-1 series. */
-  --vm-portfolio-1: #5E57F1;     /* Violet */
-  --vm-portfolio-2: #7F79F6;     /* Violet 400 */
-  --vm-portfolio-3: #A9A5FA;     /* Violet 300 */
-  --vm-portfolio-4: #E8E7FD;     /* Violet 100, drawn with a violet outline */
+  --vm-portfolio-1: var(--vm-data-portfolio-1);  /* v2.0: data-blue ramp */
+  --vm-portfolio-2: var(--vm-data-portfolio-2);
+  --vm-portfolio-3: var(--vm-data-portfolio-3);
+  --vm-portfolio-4: var(--vm-data-portfolio-4);  /* drawn with an outline */
 
   /* Universal status colours (docs/PORTAL-NEUTRAL-PLAN.md, N1). The
      client portal reads urgency in the colours everyone already knows;
@@ -146,67 +164,62 @@
      the two greys are the emphasis form (client in hue, rivals in
      neutrals), as with the Vemi series above. Ramps are monotone in
      OKLab L (portfolio 0.55 / 0.65 / 0.77 / 0.91; heat 0.94 → 0.43). */
-  --vm-data-1: #2F6BD8;
+  --vm-data-1: #3B6FF0;
   --vm-data-2: #3A3F4A;
   --vm-data-3: #858B97;
-  --vm-data-portfolio-1: #2F6BD8;
+  --vm-data-portfolio-1: #3B6FF0;
   --vm-data-portfolio-2: #5E8EE3;
   --vm-data-portfolio-3: #95B5EE;
   --vm-data-portfolio-4: #D3E1F8;
   --vm-data-heat-0: #E4EDFB;
   --vm-data-heat-1: #B5CCF3;
   --vm-data-heat-2: #7FA6EA;
-  --vm-data-heat-3: #2F6BD8;
+  --vm-data-heat-3: #2F6BD8;   /* darker than the series blue: white text on it holds 4.5:1 */
   --vm-data-heat-4: #1D4A9C;
 
   /* Magnitude heat (a plain quantity, not a judgement) and the one
      "notable point" marker on a trend. Vemi surface values. */
-  --vm-heat-0: var(--vm-primary-tint);
-  --vm-heat-1: var(--vm-portfolio-3);
-  --vm-heat-2: var(--vm-portfolio-2);
-  --vm-heat-3: var(--vm-primary);
-  --vm-heat-4: var(--vm-ink-800);
-  --vm-chart-marker: var(--vm-signal);
+  --vm-heat-0: var(--vm-data-heat-0);
+  --vm-heat-1: var(--vm-data-heat-1);
+  --vm-heat-2: var(--vm-data-heat-2);
+  --vm-heat-3: var(--vm-data-heat-3);
+  --vm-heat-4: var(--vm-data-heat-4);
+  --vm-chart-marker: var(--vm-text);
 
-  /* Band marks: every place a band is drawn rather than written — map
-     pins and clusters, heat cells, gauges, gap bars, and the swatches
-     that explain a chip. Components ask for a role (fill, edge, pin
-     ring, text on the mark), never for a violet step, so the portal
-     surface below can swap the whole set. These are the Vemi-surface
-     values (plan D1): the band ramp, the lightest step edged in
-     Violet 400, gauges always Violet. */
-  --vm-mark-strong: var(--vm-band-strong);
-  --vm-mark-average: var(--vm-band-average);
-  --vm-mark-attention: var(--vm-band-attention);
-  --vm-mark-critical: var(--vm-band-critical);
-  --vm-mark-strong-edge: var(--vm-band-average);
-  --vm-mark-average-edge: transparent;
-  --vm-mark-strong-ring: var(--vm-band-average);
-  --vm-mark-average-ring: var(--vm-surface);
+  /* Band marks (v2.0): the website uses the universal status colours,
+     as the client portal does, so every place a band is drawn rather
+     than written reads the same everywhere. The band word and glyph
+     still travel with the colour. The violet band ramp above stays
+     defined for the kit's reference only. */
+  --vm-mark-strong: var(--vm-status-strong-fill);
+  --vm-mark-average: var(--vm-status-average-fill);
+  --vm-mark-attention: var(--vm-status-attention-fill);
+  --vm-mark-critical: var(--vm-status-critical-fill);
+  --vm-mark-strong-edge: transparent;
+  --vm-mark-average-edge: var(--vm-status-average-edge);
+  --vm-mark-strong-ring: var(--vm-surface);
+  --vm-mark-average-ring: var(--vm-status-average-edge);
   --vm-mark-strong-on: var(--vm-text);
   --vm-mark-average-on: var(--vm-text);
-  --vm-mark-attention-on: var(--vm-bg);
-  --vm-mark-critical-on: var(--vm-bg);
-  --vm-mark-alarm: var(--vm-band-critical);   /* ring on a cluster hiding criticals */
-  --vm-gauge-strong: var(--vm-primary);
-  --vm-gauge-average: var(--vm-primary);
-  --vm-gauge-attention: var(--vm-primary);
-  --vm-gauge-critical: var(--vm-primary);
-  --vm-gauge-average-edge: transparent;
-  /* A change judged against its measure's direction (plan phase 3).
-     Vemi surface: no red/green, better in Violet 700, worse in Ink. */
-  --vm-delta-better: var(--vm-primary-text);
-  --vm-delta-worse: var(--vm-text);
-  /* Heat cells for a count of failures, five relative steps. */
-  --vm-heat-bad-0: var(--vm-bg);
-  --vm-heat-bad-1: var(--vm-band-strong);
-  --vm-heat-bad-2: var(--vm-band-average);
-  --vm-heat-bad-3: var(--vm-band-attention);
-  --vm-heat-bad-4: var(--vm-band-critical);
-  --vm-heat-bad-on-0: var(--vm-text);
-  --vm-heat-bad-on-1: var(--vm-text);
-  --vm-heat-bad-on-2: var(--vm-text);
-  --vm-heat-bad-on-3: var(--vm-surface);
+  --vm-mark-attention-on: var(--vm-text);
+  --vm-mark-critical-on: var(--vm-surface);
+  --vm-mark-alarm: var(--vm-status-critical-fill);
+  --vm-gauge-strong: var(--vm-status-strong-fill);
+  --vm-gauge-average: var(--vm-status-average-fill);
+  --vm-gauge-attention: var(--vm-status-attention-fill);
+  --vm-gauge-critical: var(--vm-status-critical-fill);
+  --vm-gauge-average-edge: var(--vm-status-average-edge);
+  --vm-delta-better: var(--vm-status-strong-text);
+  --vm-delta-worse: var(--vm-status-critical-text);
+  --vm-heat-bad-0: var(--vm-status-strong-tint);
+  --vm-heat-bad-1: var(--vm-status-average-tint);
+  --vm-heat-bad-2: var(--vm-status-attention-tint);
+  --vm-heat-bad-3: var(--vm-status-critical-tint);
+  --vm-heat-bad-4: var(--vm-status-critical-fill);
+  --vm-heat-bad-on-0: var(--vm-status-strong-text);
+  --vm-heat-bad-on-1: var(--vm-status-average-text);
+  --vm-heat-bad-on-2: var(--vm-status-attention-text);
+  --vm-heat-bad-on-3: var(--vm-status-critical-text);
   --vm-heat-bad-on-4: var(--vm-surface);
 
   color-scheme: light;
@@ -323,13 +336,26 @@
   --vm-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5);
   --vm-ink-800: #2A2766;
   --vm-scrim: rgba(0, 0, 0, 0.55);
+  /* v2.0 additions on Ink */
+  --vm-text-body: #C9C7DE;
+  --vm-panel: #1E1B4B;
+  --vm-panel-2: #2A2766;
+  --vm-track: #2A2766;
+  --vm-primary-softer: #221F55;
+  --vm-shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --vm-shadow-chip: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  --vm-shadow-float: 0 30px 70px -30px rgba(0, 0, 0, 0.6);
+  --vm-focus-halo: 0 0 0 5px #2A2766;
   color-scheme: dark;
 }
 
 :root {
   /* Type. The first family is the next/font face (brand/fonts.ts). */
-  --vm-font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
-  --vm-font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --vm-font-sans: var(--font-inter), var(--font-inter-ext), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* v2.0: no mono voice. Labels and figures are Inter (as in the
+     platform); --vm-font-code keeps IBM Plex Mono for codes and IDs. */
+  --vm-font-mono: var(--vm-font-sans);
+  --vm-font-code: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
   --vm-font-arabic: var(--font-plex-arabic), "IBM Plex Sans Arabic", system-ui, sans-serif;
 
   /* Spacing (4-pt) */
@@ -337,7 +363,9 @@
   --vm-space-6: 24px; --vm-space-8: 32px; --vm-space-12: 48px; --vm-space-16: 64px;
 
   /* Radius */
-  --vm-radius-sm: 6px; --vm-radius-md: 10px; --vm-radius-lg: 16px; --vm-radius-xl: 24px; --vm-radius-pill: 999px;
+  /* v2.0: 14 inputs and small tiles, 24 cards, 30 panels; buttons,
+     filters and tabs are pills. 6 and 10 are retired. */
+  --vm-radius-sm: 14px; --vm-radius-md: 14px; --vm-radius-lg: 24px; --vm-radius-xl: 30px; --vm-radius-pill: 999px;
 
   /* Motion (docs/DASHBOARD-UI-PLAN.md, phase 4). One curve per job, tuned
      once. ease-out for anything entering, leaving or answering a press;
@@ -347,6 +375,7 @@
   --vm-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   /* Controls */
-  --vm-control-height: 44px;
+  --vm-control-height: 44px;   /* inputs and icon buttons */
+  --vm-button-height: 42px;    /* pill buttons; 34 small, 60 large */
   --vm-focus-ring: 0 0 0 2px var(--vm-surface), 0 0 0 4px var(--vm-focus);
 }

@@ -45,29 +45,26 @@ const ROUTES = [
   ["Nasiriyah", "Basra"],
 ] as const;
 
-/* The field network (brand refresh, phase 7): a white card, the country
-   a flat Violet 100 fill with a Violet hairline, hubs as solid Violet
-   dots (the capital larger). No gradient, glow, blur or drop shadow.
-   Labels are HTML so they hold 12px at every width. */
+/* The field network (brand v2.0): a floating white card, radius 30; the
+   country a flat Violet 50 fill with a Violet hairline, hubs as solid
+   Violet dots (the capital larger, with a halo), routes dashed. Labels
+   are white pills in HTML so they hold 12px at every width. */
 export default function CoverageMap() {
   const [hover, setHover] = useState<Pin | null>(null);
 
   return (
-    <div className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+    <div className="flex h-full flex-col rounded-[30px] bg-surface px-6 pb-5 pt-6 shadow-float sm:px-[30px] sm:pt-7">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <span className="vm-label inline-flex items-center gap-2 text-primary-text">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
-            Active field network
-          </span>
-          <p className="mt-1 text-lg font-semibold leading-6 text-text">Iraq coverage</p>
+          <span className="vm-caps !text-primary-text">Active field network</span>
+          <p className="mt-1.5 text-[22px] font-bold leading-[1.2] tracking-[-0.02em] text-text">Iraq coverage</p>
         </div>
-        <span className="rounded-sm border border-line px-2 py-1 font-mono text-xs text-text-muted">
+        <span className="rounded-full bg-primary-tint px-3 py-1.5 text-[13px] font-semibold text-text">
           {PINS.length} hubs
         </span>
       </div>
 
-      <div className="relative mx-auto mt-4 w-[88%] max-w-[420px]" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
+      <div className="relative mx-auto my-4 w-[86%] max-w-[420px]" style={{ aspectRatio: `${VIEW.w} / ${VIEW.h}` }}>
         <svg
           viewBox={`0 0 ${VIEW.w} ${VIEW.h}`}
           className="h-full w-full overflow-visible"
@@ -76,9 +73,9 @@ export default function CoverageMap() {
         >
           <path
             d={IRAQ_PATH}
-            fill="var(--vm-primary-tint)"
+            fill="var(--vm-primary-softer)"
             stroke="var(--vm-primary)"
-            strokeOpacity="0.5"
+            strokeOpacity="0.55"
             strokeWidth="0.6"
             strokeLinejoin="round"
           />
@@ -121,6 +118,7 @@ export default function CoverageMap() {
               >
                 <circle cx={p.x} cy={p.y} r="4.2" fill="transparent" />
                 {on && <circle cx={p.x} cy={p.y} r="3.2" fill="none" stroke="var(--vm-primary)" strokeWidth="0.6" />}
+                {p.capital && <circle cx={p.x} cy={p.y} r="4.2" fill="var(--vm-primary)" opacity="0.16" />}
                 <circle
                   cx={p.x}
                   cy={p.y}
@@ -139,8 +137,8 @@ export default function CoverageMap() {
           <span
             key={p.name}
             aria-hidden
-            className={`pointer-events-none absolute -translate-y-1/2 whitespace-nowrap rounded-sm bg-white/90 px-1 font-mono text-xs leading-4 ${
-              p.capital ? "font-medium text-text" : "text-text"
+            className={`pointer-events-none absolute -translate-y-1/2 whitespace-nowrap rounded-full bg-surface px-2 py-0.5 text-xs leading-4 shadow-pill ${
+              p.capital ? "font-semibold text-text" : "font-medium text-text"
             } ${p.label === "left" ? "-translate-x-full" : ""}`}
             style={{
               left: `calc(${p.x}% ${p.label === "left" ? "- 8px" : "+ 8px"})`,
@@ -153,7 +151,7 @@ export default function CoverageMap() {
 
         {hover && !hover.label && (
           <div
-            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-sm border border-line bg-surface px-2 py-1 font-mono text-xs text-text shadow-[var(--vm-shadow-overlay)]"
+            className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-full bg-surface px-2.5 py-1 text-xs font-medium text-text shadow-chip"
             style={{ left: `${hover.x}%`, top: `calc(${(hover.y / VIEW.h) * 100}% - 10px)` }}
           >
             {hover.name}
@@ -161,7 +159,7 @@ export default function CoverageMap() {
         )}
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3 font-mono text-xs text-text-muted">
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-3.5 text-[13px] font-medium text-text-muted">
         <span className="inline-flex items-center gap-2">
           <span aria-hidden className="h-2 w-2 rounded-full bg-primary" />
           Field coverage hub

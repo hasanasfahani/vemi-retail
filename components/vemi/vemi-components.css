@@ -5,18 +5,21 @@
    still wins (spacing tweaks at the call site keep working). */
 
 /* ---- Button ---------------------------------------------------------- */
-.vm-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--vm-space-2); block-size: var(--vm-control-height); padding-inline: var(--vm-space-4); border: 1px solid transparent; border-radius: var(--vm-radius-md); font: 600 15px/20px var(--vm-font-sans); cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms var(--vm-ease-out); }
+.vm-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--vm-space-2); block-size: var(--vm-button-height); padding-inline: 22px; border: 1px solid transparent; border-radius: var(--vm-radius-pill); font: 500 15px/20px var(--vm-font-sans); cursor: pointer; white-space: nowrap; text-decoration: none; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms var(--vm-ease-out); }
 .vm-btn:disabled, .vm-btn[aria-disabled="true"] { opacity: 0.45; cursor: not-allowed; }
-.vm-btn--sm { block-size: 36px; padding-inline: var(--vm-space-3); font-size: 14px; }
+.vm-btn--sm { block-size: 34px; padding-inline: var(--vm-space-4); font-size: 14px; }
+.vm-btn--lg { block-size: 60px; padding-inline: 32px; font-size: 16px; }
 .vm-btn--block { inline-size: 100%; }
 .vm-btn--primary { background: var(--vm-primary); color: var(--vm-on-primary); }
-.vm-btn--secondary { background: var(--vm-surface); color: var(--vm-text); border-color: var(--vm-line-strong); }
+/* v2.0: secondary is a white pill lifted off the ground; soft is Violet 100. */
+.vm-btn--secondary { background: var(--vm-surface); color: var(--vm-text); box-shadow: var(--vm-shadow-pill); }
+.vm-btn--soft { background: var(--vm-primary-tint); color: var(--vm-text); }
 .vm-btn--text { background: transparent; color: var(--vm-primary-text); padding-inline: var(--vm-space-3); }
 .vm-btn__icon { display: inline-flex; }
 
 /* Icon-only control: 44px target around a 20px glyph. */
-.vm-iconbtn { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--vm-control-height); block-size: var(--vm-control-height); border: 0; border-radius: var(--vm-radius-md); background: transparent; color: var(--vm-text-muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--vm-ease-out); }
-.vm-iconbtn--sm { inline-size: 32px; block-size: 32px; border-radius: var(--vm-radius-sm); }
+.vm-iconbtn { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--vm-control-height); block-size: var(--vm-control-height); border: 0; border-radius: var(--vm-radius-pill); background: transparent; color: var(--vm-text-muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--vm-ease-out); }
+.vm-iconbtn--sm { inline-size: 32px; block-size: 32px; border-radius: var(--vm-radius-pill); }
 
 /* Press feedback: a control shows it heard the press. Subtle (0.97),
    fast, and on transform only. */
@@ -28,7 +31,7 @@
 .vm-field__optional { font-weight: 400; color: var(--vm-text-muted); }
 .vm-input { inline-size: 100%; block-size: var(--vm-control-height); box-sizing: border-box; padding-inline: var(--vm-space-3); border: 1px solid var(--vm-line-strong); border-radius: var(--vm-radius-md); background: var(--vm-surface); color: var(--vm-text); font: 400 16px/24px var(--vm-font-sans); transition: border-color 160ms ease; }
 .vm-input::placeholder { color: var(--vm-text-muted); }
-.vm-input:focus { outline: none; border-color: var(--vm-primary); box-shadow: var(--vm-focus-ring); }
+.vm-input:focus { outline: none; border-color: var(--vm-primary); box-shadow: var(--vm-focus-halo); }
 .vm-input--error, .vm-input--error:hover { border-color: var(--vm-danger); }
 textarea.vm-input { block-size: auto; min-block-size: 96px; padding-block: 10px; resize: vertical; }
 select.vm-input { appearance: none; padding-inline-end: 40px; background-image: none; cursor: pointer; }
@@ -38,15 +41,16 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-field__error { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--vm-danger); }
 
 /* ---- ConfidenceBadge: fill style carries confidence, not hue --------- */
-.vm-badge { display: inline-flex; align-items: center; gap: 6px; block-size: 26px; box-sizing: border-box; padding-inline: 10px; border: 1px solid transparent; border-radius: var(--vm-radius-pill); font: 500 12px/1 var(--vm-font-mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.vm-badge { display: inline-flex; align-items: center; gap: 6px; block-size: 26px; box-sizing: border-box; padding-inline: 11px; border: 1px solid transparent; border-radius: var(--vm-radius-pill); font: 500 12.5px/1 var(--vm-font-sans); white-space: nowrap; }
 .vm-badge__dot { inline-size: 7px; block-size: 7px; border-radius: 50%; box-sizing: border-box; flex: none; }
-.vm-badge--measured { background: var(--vm-primary-tint); color: var(--vm-primary-text); }
-.vm-badge--measured .vm-badge__dot { background: var(--vm-primary-text); }
+/* v2.0: Measured is a white pill with a green dot. */
+.vm-badge--measured { background: var(--vm-surface); color: var(--vm-text-body); box-shadow: var(--vm-shadow-pill); }
+.vm-badge--measured .vm-badge__dot { background: var(--vm-status-strong-fill); }
 /* In the client portal data quality is not Vemi's colour: measured is a
    neutral badge with a solid dark dot (estimated stays dashed, stale grey). */
 [data-surface="portal"] .vm-badge--measured { background: var(--vm-primary-tint); color: var(--vm-text); }
 [data-surface="portal"] .vm-badge--measured .vm-badge__dot { background: var(--vm-text); }
-.vm-badge--estimated { background: var(--vm-surface); color: var(--vm-text-muted); border: 1px dashed var(--vm-line-strong); }
+.vm-badge--estimated { background: transparent; color: var(--vm-text-muted); border: 1px dashed var(--vm-line-strong); }
 .vm-badge--estimated .vm-badge__dot { border: 1.5px solid var(--vm-text-muted); }
 .vm-badge--stale { background: var(--vm-bg); color: var(--vm-text-muted); border-color: var(--vm-line); }
 .vm-badge--stale .vm-badge__dot { background: var(--vm-line-strong); }
@@ -56,13 +60,14 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
    Vemi surface (plan D1): fill style carries the band, darker = needs
    you sooner. Client portal (data-surface="portal"): the universal
    status colours on a tint. Word + glyph in both. */
-.vm-band { display: inline-flex; align-items: center; gap: 5px; block-size: 24px; box-sizing: border-box; padding-inline: 8px; border: 1px solid transparent; border-radius: var(--vm-radius-pill); font: 500 12px/1 var(--vm-font-sans); white-space: nowrap; }
+.vm-band { display: inline-flex; align-items: center; gap: 5px; block-size: 26px; box-sizing: border-box; padding-inline: 11px; border: 1px solid transparent; border-radius: var(--vm-radius-pill); font: 500 12px/1 var(--vm-font-sans); white-space: nowrap; }
 .vm-band__glyph { flex: none; }
 .vm-band--sm { block-size: 20px; padding-inline: 6px; gap: 4px; }
-.vm-band--strong { background: var(--vm-primary-tint); color: var(--vm-primary-text); }
-.vm-band--average { background: var(--vm-surface); border-color: var(--vm-line-strong); color: var(--vm-text); }
-.vm-band--attention { background: var(--vm-surface); border: 1.5px solid var(--vm-text); color: var(--vm-text); }
-.vm-band--critical { background: var(--vm-text); color: var(--vm-bg); }
+/* v2.0: the website uses the universal status colours too. */
+.vm-band--strong { background: var(--vm-status-strong-tint); color: var(--vm-status-strong-text); }
+.vm-band--average { background: var(--vm-status-average-tint); color: var(--vm-status-average-text); }
+.vm-band--attention { background: var(--vm-status-attention-tint); color: var(--vm-status-attention-text); }
+.vm-band--critical { background: var(--vm-status-critical-tint); color: var(--vm-status-critical-text); }
 .vm-band--neutral { background: var(--vm-bg); border-color: var(--vm-line); color: var(--vm-text-muted); }
 
 [data-surface="portal"] .vm-band--strong { background: var(--vm-status-strong-tint); border-color: transparent; color: var(--vm-status-strong-text); }
@@ -78,19 +83,20 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 [data-surface="portal"] .vm-alert--attention { background: var(--vm-status-attention-tint); border-color: var(--vm-status-attention-fill); color: var(--vm-status-attention-text); }
 
 /* ---- Card ------------------------------------------------------------ */
-.vm-card { box-sizing: border-box; padding: var(--vm-space-6); background: var(--vm-surface); border: 1px solid var(--vm-line); border-radius: var(--vm-radius-lg); color: var(--vm-text); min-inline-size: 0; }
+/* v2.0: borderless white card, radius 24; the foot divider stays Line. */
+.vm-card { box-sizing: border-box; padding: var(--vm-space-6); background: var(--vm-surface); border: 0; border-radius: var(--vm-radius-lg); color: var(--vm-text); min-inline-size: 0; }
 .vm-card--flush { padding: 0; }
 .vm-card__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--vm-space-3) var(--vm-space-4); margin-block-end: var(--vm-space-4); }
 .vm-card--flush > .vm-card__head { padding: var(--vm-space-6) var(--vm-space-6) 0; }
 .vm-card__titles { min-inline-size: 200px; flex: 1; }
-.vm-card__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; color: var(--vm-text); }
+.vm-card__title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.01em; color: var(--vm-text); }
 .vm-card__lead { margin: 4px 0 0; max-inline-size: 72ch; font-size: 14px; line-height: 20px; color: var(--vm-text-muted); }
 .vm-card__actions { display: flex; align-items: center; gap: var(--vm-space-2); flex: none; }
 .vm-card__foot { margin: var(--vm-space-4) calc(-1 * var(--vm-space-6)) calc(-1 * var(--vm-space-6)); padding: var(--vm-space-3) var(--vm-space-6); border-block-start: 1px solid var(--vm-line); font: 400 12px/18px var(--vm-font-sans); color: var(--vm-text-muted); }
 .vm-card--flush > .vm-card__foot { margin: 0; }
 
 /* ---- Gauge: value against a target ---------------------------------- */
-.vm-gauge { position: relative; block-size: 6px; border-radius: var(--vm-radius-pill); background: var(--vm-line); overflow: visible; }
+.vm-gauge { position: relative; block-size: 6px; border-radius: var(--vm-radius-pill); background: var(--vm-track); overflow: visible; }
 /* The fill spans the track and is revealed to --pct by clip-path, so a
    filter change glides to the new value without layout work; scaleX
    would squash the rounded end. No transition on first paint. */
@@ -103,9 +109,9 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-gauge__target { position: absolute; inset-block: -3px; inline-size: 2px; margin-inline-start: -1px; background: var(--vm-text); border-radius: 1px; }
 
 /* ---- KpiCard --------------------------------------------------------- */
-.vm-kpi { display: flex; flex-direction: column; gap: var(--vm-space-2); box-sizing: border-box; min-inline-size: 0; padding: var(--vm-space-6); background: var(--vm-surface); border: 1px solid var(--vm-line); border-radius: var(--vm-radius-lg); color: var(--vm-text); font-family: var(--vm-font-sans); }
+.vm-kpi { display: flex; flex-direction: column; gap: var(--vm-space-2); box-sizing: border-box; min-inline-size: 0; padding: var(--vm-space-6); background: var(--vm-surface); border: 0; border-radius: var(--vm-radius-lg); color: var(--vm-text); font-family: var(--vm-font-sans); }
 .vm-kpi__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--vm-space-2); min-block-size: 24px; }
-.vm-kpi__value { font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.vm-kpi__value { font-size: 56px; line-height: 60px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .vm-kpi--compact .vm-kpi__value { font-size: 36px; line-height: 44px; }
 .vm-kpi__unit { margin-inline-start: 2px; font-size: 0.5em; font-weight: 600; color: var(--vm-text-muted); letter-spacing: 0; }
 .vm-kpi__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
@@ -239,7 +245,7 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 /* base-ui marks some opens instant; and a status chip opened while a
    neighbour's panel is showing appears at once (StatusChip's delay group). */
 .vm-pop[data-instant], .vm-float[data-instant], .vm-pop--instant { transition-duration: 0ms; }
-.vm-pop__label { display: block; margin-block-end: 4px; font: 500 12px/16px var(--vm-font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--vm-text-muted); }
+.vm-pop__label { display: block; margin-block-end: 4px; font: 500 13px/18px var(--vm-font-sans); color: var(--vm-text-muted); }
 /* A status chip that opens its reasoning: a button that looks like the chip. */
 .vm-chipbtn { display: inline-flex; padding: 0; border: 0; border-radius: var(--vm-radius-pill); background: transparent; font: inherit; color: inherit; cursor: help; transition: transform 160ms var(--vm-ease-out); }
 .vm-infobtn { display: inline-flex; align-items: center; justify-content: center; inline-size: 24px; block-size: 24px; margin: -4px; border: 0; border-radius: var(--vm-radius-pill); background: transparent; color: var(--vm-text-muted); cursor: pointer; transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--vm-ease-out); }
@@ -250,7 +256,8 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
    until the next tap elsewhere. (Tailwind v4's hover: is already gated.) */
 @media (hover: hover) and (pointer: fine) {
   .vm-btn--primary:hover:not(:disabled) { background: var(--vm-primary-hover); }
-  .vm-btn--secondary:hover:not(:disabled) { background: var(--vm-bg); }
+  .vm-btn--secondary:hover:not(:disabled) { background: var(--vm-primary-softer); }
+  .vm-btn--soft:hover:not(:disabled) { background: var(--vm-primary-softer); }
   .vm-btn--text:hover:not(:disabled) { background: var(--vm-primary-tint); }
   .vm-iconbtn:hover { background: var(--vm-bg); color: var(--vm-text); }
   .vm-input:hover { border-color: var(--vm-text-muted); }

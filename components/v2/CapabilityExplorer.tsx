@@ -138,9 +138,9 @@ function Bar({
       <span className={`w-28 shrink-0 truncate text-sm ${strong ? "font-semibold text-text" : "text-text-muted"}`}>
         {label}
       </span>
-      <div className="h-3 flex-1 overflow-hidden rounded-sm bg-line">
+      <div className="h-3 flex-1 overflow-hidden rounded-full bg-track">
         <AnimatedFill
-          className="h-full rounded-sm"
+          className="h-full rounded-full"
           width={`${(value / scale) * 100}%`}
           tone={tone}
           delay={delay}
@@ -174,15 +174,15 @@ function Preview({ title }: { title: string }) {
               <Sparkline data={[66, 68, 67, 70, 71, 70, 72, 73]} />
             </ChartReveal>
           </div>
-          <div className="mt-5 flex h-5 gap-0.5 overflow-hidden rounded-sm">
-            <AnimatedFill className="h-full shrink-0" width="73%" tone="var(--vm-chart-1)" />
-            <AnimatedFill className="h-full shrink-0" width="15%" tone="var(--vm-chart-2)" delay={0.16} />
-            <AnimatedFill className="h-full shrink-0" width="12%" tone="var(--vm-chart-3)" delay={0.28} />
+          <div className="mt-5 flex h-4 gap-[3px] overflow-hidden rounded-full">
+            <AnimatedFill className="h-full shrink-0 rounded-full" width="73%" tone="var(--vm-chart-1)" />
+            <AnimatedFill className="h-full shrink-0 rounded-full" width="15%" tone="var(--vm-chart-2)" delay={0.16} />
+            <AnimatedFill className="h-full shrink-0 rounded-full" width="12%" tone="var(--vm-chart-3)" delay={0.28} />
           </div>
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-text">
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: "var(--vm-chart-1)" }} />On shelf 73%</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: "var(--vm-chart-2)" }} />Out of stock 15%</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: "var(--vm-chart-3)" }} />Misplaced 12%</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--vm-chart-1)" }} />On shelf 73%</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--vm-chart-2)" }} />Out of stock 15%</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--vm-chart-3)" }} />Misplaced 12%</span>
           </div>
         </div>
       );
@@ -198,7 +198,7 @@ function Preview({ title }: { title: string }) {
           ].map((b, index) => (
             <Bar key={b.l} label={b.l} value={b.v} scale={34} tone={b.t} strong={b.s} delay={index * 0.08} />
           ))}
-          <p className="mt-2 font-mono text-xs text-text-muted">Linear share of the category shelf · 46 facings counted</p>
+          <p className="mt-2 text-[13px] text-text-muted">Linear share of the category shelf · 46 facings counted</p>
         </div>
       );
 
@@ -206,7 +206,7 @@ function Preview({ title }: { title: string }) {
       return (
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-line font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-muted">
+            <tr className="border-b border-line text-[13px] font-medium text-text-muted">
               <th className="pb-2 font-medium">SKU</th>
               <th className="pb-2 text-right font-medium">Shelf</th>
               <th className="pb-2 text-right font-medium">RRP</th>
@@ -251,9 +251,9 @@ function Preview({ title }: { title: string }) {
                 <span className={`w-20 shrink-0 text-sm ${x.prime ? "font-semibold text-text" : "text-text-muted"}`}>
                   {x.p}
                 </span>
-                <div className="h-2.5 flex-1 overflow-hidden rounded-sm bg-line">
+                <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-track">
                   <AnimatedFill
-                    className="h-full rounded-sm"
+                    className="h-full rounded-full"
                     width={`${x.v}%`}
                     tone={x.prime ? "var(--vm-chart-1)" : "var(--vm-chart-3)"}
                     delay={index * 0.08}
@@ -317,9 +317,9 @@ function Preview({ title }: { title: string }) {
           </div>
 
           <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-text">
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: "var(--vm-chart-1)" }} />As planned</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: "var(--vm-chart-3)" }} />Wrong SKU</span>
-            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-[3px] border border-dashed border-text" />Empty slot</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--vm-chart-1)" }} />As planned</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--vm-chart-3)" }} />Wrong SKU</span>
+            <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full border border-dashed border-text" />Empty slot</span>
           </div>
         </div>
       );
@@ -334,8 +334,8 @@ function Preview({ title }: { title: string }) {
             { w: "Shelf wobbler + price card", who: "Your brand · Erbil", t: "6d ago" },
           ].map((p) => (
             <div key={p.w} className="flex items-center gap-3 py-2.5 first:pt-0">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary-tint">
-                <Icon name="photo" className="h-4 w-4 text-primary-text" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-tint">
+                <Icon name="photo" className="h-4 w-4 text-text" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium text-text">{p.w}</p>
@@ -351,7 +351,7 @@ function Preview({ title }: { title: string }) {
       return (
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-line font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-muted">
+            <tr className="border-b border-line text-[13px] font-medium text-text-muted">
               <th className="pb-2 font-medium">SKU</th>
               <th className="pb-2 text-center font-medium">Listed</th>
               <th className="pb-2 text-center font-medium">In store</th>
@@ -371,7 +371,7 @@ function Preview({ title }: { title: string }) {
                   <td key={i} className="py-2 text-center">
                     {/* filled = yes, hollow ring = no: shape, not green/grey */}
                     <span
-                      className={`inline-block h-3 w-3 rounded-full ${v ? "bg-primary" : "border-2 border-line-strong"}`}
+                      className={`inline-block h-3 w-3 rounded-full ${v ? "bg-chart-1" : "border-2 border-line-strong"}`}
                       aria-label={v ? "yes" : "no"}
                     />
                   </td>
@@ -386,7 +386,7 @@ function Preview({ title }: { title: string }) {
       return (
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-line font-mono text-xs font-medium uppercase tracking-[0.1em] text-text-muted">
+            <tr className="border-b border-line text-[13px] font-medium text-text-muted">
               <th className="pb-2 font-medium">Brand</th>
               <th className="pb-2 text-right font-medium">Avail.</th>
               <th className="pb-2 text-right font-medium">Share</th>
@@ -416,17 +416,18 @@ function Preview({ title }: { title: string }) {
   }
 }
 
-export default function CapabilityExplorer() {
+export default function CapabilityExplorer({ lead }: { lead: string }) {
   const [active, setActive] = useState(0);
   const current = caps[active];
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  /* Vertical tabs: up / down / Home / End move between capabilities. */
+  /* Arrow keys, Home and End move between capabilities (two columns,
+     so left/right step by one as up/down do). */
   const onKey = (e: KeyboardEvent, i: number) => {
     const n = caps.length;
     const next =
-      e.key === "ArrowDown" ? (i + 1) % n
-      : e.key === "ArrowUp" ? (i - 1 + n) % n
+      e.key === "ArrowDown" || e.key === "ArrowRight" ? (i + 1) % n
+      : e.key === "ArrowUp" || e.key === "ArrowLeft" ? (i - 1 + n) % n
       : e.key === "Home" ? 0
       : e.key === "End" ? n - 1
       : -1;
@@ -436,60 +437,57 @@ export default function CapabilityExplorer() {
     refs.current[next]?.focus();
   };
 
+  /* v2.0 (approved 2 Dec 2026): the preview floats on the left, the lead
+     and the eight measures as check-circle bullets on the right. Each
+     measure is a tab: pick one and the card shows it. */
   return (
-    <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
-      {/* capabilities: vertical tabs; the current one is a Violet 100 pill */}
-      <div className="flex flex-col gap-1" role="tablist" aria-orientation="vertical" aria-label="Retail intelligence capabilities">
-        {caps.map((c, i) => {
-          const on = i === active;
-          return (
-            <button
-              key={c.title}
-              ref={(el) => { refs.current[i] = el; }}
-              type="button"
-              role="tab"
-              id={`cap-tab-${i}`}
-              aria-selected={on}
-              aria-controls="cap-panel"
-              tabIndex={on ? 0 : -1}
-              onMouseEnter={() => setActive(i)}
-              onClick={() => setActive(i)}
-              onKeyDown={(e) => onKey(e, i)}
-              className={`flex items-start gap-4 rounded-md px-4 py-3 text-left transition-colors ${
-                on ? "bg-primary-tint" : "hover:bg-bg"
-              }`}
-            >
-              <span
-                className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${
-                  on ? "bg-primary text-white" : "border border-line text-text"
-                }`}
-              >
-                <Icon name={c.icon} size={20} />
-              </span>
-              <span className="min-w-0">
-                <span className={`block text-[15px] font-semibold ${on ? "text-primary-text" : "text-text"}`}>
-                  {c.title}
-                </span>
-                <span className="mt-0.5 block text-sm text-text-muted">{c.short}</span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* the preview: a product card, figures labelled as samples */}
+    <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-[60px]">
       <div
         id="cap-panel"
         role="tabpanel"
         aria-labelledby={`cap-tab-${active}`}
-        className="vm-card flex flex-col !p-0 lg:sticky lg:top-24 lg:self-start"
+        className="vm-floatcard order-2 flex min-h-[340px] flex-col lg:order-1"
       >
-        <div className="flex items-center justify-between gap-3 border-b border-line px-6 py-4">
-          <span className="text-lg font-semibold text-text">{current.title}</span>
+        <div className="flex items-center justify-between gap-3 px-6 pt-6 sm:px-8 sm:pt-8">
+          <span className="text-xl font-bold tracking-[-0.01em] text-text">{current.title}</span>
           <ConfidenceBadge level="estimated" size="sm">Sample figure</ConfidenceBadge>
         </div>
-        <div key={active} className="panel-in flex flex-1 flex-col justify-center p-6" style={{ minHeight: 280 }}>
+        <div key={active} className="panel-in flex flex-1 flex-col justify-center px-6 pb-6 pt-5 sm:px-8 sm:pb-8">
           <Preview title={current.title} />
+        </div>
+      </div>
+
+      <div className="order-1 lg:order-2">
+        <p className="vm-body-lg max-w-[520px]">{lead}</p>
+        <div className="mt-7 grid gap-x-4 gap-y-1 sm:grid-cols-2" role="tablist" aria-label="Retail intelligence capabilities">
+          {caps.map((c, i) => {
+            const on = i === active;
+            return (
+              <button
+                key={c.title}
+                ref={(el) => { refs.current[i] = el; }}
+                type="button"
+                role="tab"
+                id={`cap-tab-${i}`}
+                aria-selected={on}
+                aria-controls="cap-panel"
+                tabIndex={on ? 0 : -1}
+                onClick={() => setActive(i)}
+                onKeyDown={(e) => onKey(e, i)}
+                className={`flex items-start gap-3.5 rounded-[18px] p-3 text-left transition-[background-color,box-shadow] duration-200 ${
+                  on ? "bg-surface shadow-pill" : "hover:bg-primary-softer"
+                }`}
+              >
+                <span className={`vm-check ${on ? "!bg-primary !text-primary-fg" : ""}`}>
+                  <Icon name="tick" size={16} className="h-3.5 w-3.5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[15.5px] font-semibold text-text">{c.title}</span>
+                  <span className="mt-0.5 block text-sm leading-[1.45] text-text-body">{c.short}</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>

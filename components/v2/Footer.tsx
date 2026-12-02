@@ -1,54 +1,33 @@
 import { footer, ids } from "@/lib/v2Content";
 import { Logo } from "@/components/vemi/Logo";
-import { SignalField } from "@/components/vemi/SignalField";
 import Icon from "@/components/vemi/Icon";
 
-/* The close (brand refresh, phase 7). A Violet band set like a report
-   cover — white signal field at 14%, mono eyebrow, white headline, a
-   white button — then the Ink footer on the dark token set, so every
-   colour below comes from the tokens rather than white-at-some-alpha. */
-
-const onViolet =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white focus-visible:shadow-none";
+/* The close and the Ink footer. The footer sits on the dark token set,
+   so every colour below comes from the tokens rather than
+   white-at-some-alpha. */
 
 export default function Footer() {
   return (
     <footer>
-      <section className="relative isolate overflow-hidden bg-primary text-white" aria-labelledby="closing-title">
-        <SignalField
-          colorway="violet"
-          fadeFrom="right"
-          cols={16}
-          rows={9}
-          seed={5}
-          className="absolute right-0 top-0 -z-10 hidden h-full w-[38%] lg:block"
-        />
-        <div className="container-vemi py-16 sm:py-20">
-          <div className="max-w-xl">
-            <span className="vm-label !text-white">{footer.eyebrow}</span>
-            <h2
-              id="closing-title"
-              className="mt-4 text-[36px] font-semibold leading-[44px] tracking-[-0.02em] sm:text-[44px] sm:leading-[52px]"
-            >
-              {footer.headline}
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-6 sm:text-lg sm:leading-7">{footer.body}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a
-                href={footer.primaryCta.href}
-                data-demo-cta
-                className={`vm-btn bg-surface !text-primary-text hover:bg-primary-tint ${onViolet}`}
-              >
-                {footer.primaryCta.label}
-                <Icon name="arrow-right" size={16} />
-              </a>
-              <a
-                href={footer.secondaryCta.href}
-                className={`vm-btn border-white/70 bg-transparent text-white hover:bg-white/10 ${onViolet}`}
-              >
-                {footer.secondaryCta.label}
-              </a>
-            </div>
+      {/* The close (brand v2.0, approved 2 Dec 2026): centred on Mist, the
+          headline's second line in violet, two pills. No glows (plan D4). */}
+      <section className="py-24 text-center sm:py-[120px]" aria-labelledby="closing-title">
+        <div className="container-vemi">
+          <h2
+            id="closing-title"
+            className="mx-auto max-w-[900px] text-[clamp(36px,4.6vw,60px)] font-bold leading-[1.12] tracking-[-0.03em] text-text"
+          >
+            {footer.headlineLead} <span className="vm-acc block">{footer.headlineAccent}</span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-[640px] text-[clamp(17px,1.4vw,19px)] leading-[1.55] text-text-body">{footer.body}</p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+            <a href={footer.primaryCta.href} data-demo-cta className="vm-btn vm-btn--primary vm-btn--lg">
+              {footer.primaryCta.label}
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <a href={footer.secondaryCta.href} className="vm-btn vm-btn--soft vm-btn--lg">
+              {footer.secondaryCta.label}
+            </a>
           </div>
         </div>
       </section>
@@ -92,7 +71,7 @@ export default function Footer() {
                 <ul className="mt-4 grid grid-cols-2 gap-8 sm:grid-cols-1 sm:gap-4">
                   {footer.contact.offices.map((office) => (
                     <li key={office.city}>
-                      <span className="font-mono text-xs text-text-muted">
+                      <span className="text-xs text-text-muted">
                         {office.city}, {office.country}
                       </span>
                       <a
@@ -109,7 +88,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-line py-5 font-mono text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-line py-5 text-xs text-text-muted sm:flex-row sm:items-center sm:justify-between">
             <span>
               © {new Date().getFullYear()} {footer.brand}. All rights reserved.
             </span>

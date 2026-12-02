@@ -68,6 +68,18 @@ export const hero = {
     "Turn verified shelf evidence into faster decisions across availability, execution, pricing, and competition.",
   primaryCta: { label: "Explore the dashboard", href: "/portal/performance" },
   secondaryCta: { label: "Get a quote", href: `#${ids.request}` },
+  /* v2.0 hero: the CTA sits between two proof points, and the field
+     hubs run under it as a moving strip (owner, 2 Dec 2026). */
+  ctaNote: "Photo evidence on every visit",
+  ctaStats: [
+    { value: "1,000+", label: "outlets" },
+    { value: "19", label: "governorates" },
+  ],
+  hubs: [
+    "Duhok", "Mosul", "Erbil", "Sulaymaniyah", "Kirkuk", "Samarra", "Ramadi", "Baghdad",
+    "Karbala", "Hillah", "Kut", "Najaf", "Diwaniyah", "Amarah", "Nasiriyah", "Basra",
+  ],
+  hubsCaption: "Field hubs across Iraq, 16 in all, audited on a fixed weekly cycle",
   image: {
     src: "/images/v2/vemi-performance-dashboard.webp",
     alt: "Vemi performance dashboard showing shelf availability, audit coverage, and channel comparisons",
@@ -80,8 +92,12 @@ export const gap = {
   eyebrow: "The visibility gap",
   headline:
     "Your reports tell you what shipped. Vemi shows you what is actually happening.",
+  /* The title in two parts: the second is set on its own line in the
+     accent (v2.0 section heads). */
+  headlineLead: "Your reports tell you what shipped.",
+  headlineAccent: "Vemi shows you what is actually happening.",
   subhead:
-    "Shipment and distribution reports end at the warehouse door. What happens on the shelf — the part that decides whether a shopper can buy you — goes unmeasured.",
+    "Shipment and distribution reports end at the warehouse door. What happens on the shelf, the part that decides whether a shopper can buy you, goes unmeasured.",
   items: [
     { title: "Out of stock", body: "Listed, shipped, and still unavailable to the shopper." },
     { title: "Missing facings", body: "Shelf space quietly conceded to a competitor." },
@@ -95,9 +111,17 @@ export const gap = {
     actualLabel: "Verified on shelf",
     actualValue: 73,
     gapLabel: "Shelf verification gap",
-    gapBody: "The outlined segment is reported distribution that Vemi could not verify on shelf.",
+    gapBody: "exist only on paper: reported distribution Vemi could not verify on the shelf.",
     tag: "Sample figure · Baghdad",
+    chip: "Shelf verification gap · Baghdad",
     placeholder: true,
+  },
+  /* One audit record beside the figure: sample names only (plan D5). */
+  evidence: {
+    outlet: "Mini-market, Erbil",
+    meta: "Downtown · 12 Aug 2026, 15:10",
+    status: "Out of stock",
+    finding: "Brand A 500ml is listed and shipped, but not on the shelf.",
   },
 };
 
@@ -105,10 +129,12 @@ export const gap = {
 export type Capability = { title: string; short: string; icon: IconName };
 
 export const retailAudit = {
-  eyebrow: "Retail intelligence — what we measure",
+  eyebrow: "What we measure",
   headline: "Know exactly what is happening at the point of sale.",
+  headlineLead: "Know exactly what is happening",
+  headlineAccent: "at the point of sale.",
   subhead:
-    "Trained auditors visit every outlet on a fixed weekly cycle and capture the shelf as it really is — measured, photographed, and verified.",
+    "Trained auditors visit every outlet on a fixed weekly cycle and capture the shelf as it really is: measured, photographed, and verified.",
   capabilities: [
     { title: "Availability & OOS", short: "What is on shelf, what is missing, and where the gaps cost you most.", icon: "alert" },
     { title: "Shelf share & facings", short: "Your linear share and facing count against every competitor.", icon: "bars" },
@@ -162,8 +188,10 @@ export type ActionCase = {
 export const insightToAction = {
   eyebrow: "From insight to action",
   headline: "A signal is only worth what you do with it.",
+  headlineLead: "A signal is only worth",
+  headlineAccent: "what you do with it.",
   subhead:
-    "Every finding arrives with the next step attached — and Vemi measures whether the fix worked.",
+    "Every finding arrives with the next step attached, and Vemi measures whether the fix worked.",
   cases: [
     {
       signal: "Availability drops across key outlets",
@@ -224,6 +252,8 @@ export const insightToAction = {
 export const trust = {
   eyebrow: "Intelligence you can trust",
   headline: "Every insight starts with evidence.",
+  headlineLead: "Every insight starts",
+  headlineAccent: "with evidence.",
   subhead:
     "Trained auditors visit every outlet on a fixed weekly cycle with a structured digital checklist. Every number on your dashboard traces back to a photograph, a place, and a time.",
   supportingLine: "AI-powered. Human-verified. Evidence-backed.",
@@ -236,7 +266,7 @@ export const trust = {
     { title: "Traceable results", body: "Move from a dashboard metric back to the underlying evidence.", icon: "link" },
   ] satisfies { title: string; body: string; icon: IconName }[],
   evidence: {
-    outlet: "Dur Nassrawey Center",
+    outlet: "Mini-market, Erbil",
     location: "Erbil · Downtown / Qaysari",
     channel: "Mini-market",
     captured: "12 Aug 2026 · 15:10",
@@ -268,6 +298,8 @@ export type Pillar = {
 export const beyond = {
   eyebrow: "Market intelligence",
   headline: "Understand the market from every angle.",
+  headlineLead: "Understand the market",
+  headlineAccent: "from every angle.",
   subhead:
     "Retail execution is where Vemi starts. The same field network and verification layer extend into the questions that sit behind your numbers.",
   pillars: [
@@ -327,6 +359,15 @@ export const beyond = {
 export const proof = {
   eyebrow: "Proof, not promises",
   headline: "Market intelligence built on real-world coverage.",
+  headlineLead: "Market intelligence built on",
+  headlineAccent: "real-world coverage.",
+  /* v2.0: four Haze tiles beside the Iraq coverage map (owner, 2 Dec). */
+  tiles: [
+    { value: "1,000+", body: "Points of sale audited every month, across modern and traditional trade.", foot: "Retail audit network" },
+    { value: "19", body: "Governorates covered, from Duhok to Basra.", foot: "Iraq coverage" },
+    { value: "16", body: "Active field hubs. Every visit carries a geo-tagged photograph, a place, and a time.", foot: "Field network" },
+    { value: "Weekly", body: "Field intelligence on a fixed cycle, so a change shows up in days, not quarters.", foot: "Audit cycle" },
+  ],
   strip: [
     figures.pos,
     figures.governorates,
@@ -340,6 +381,8 @@ export const proof = {
 export const finalCta = {
   eyebrow: "Pricing quotation",
   headline: "Build a quote around your coverage.",
+  headlineLead: "Build a quote",
+  headlineAccent: "around your coverage.",
   subhead:
     "Adjust the scope below and we'll prepare a quotation tailored to your retail audit program.",
 };
@@ -401,6 +444,8 @@ export const footer = {
   tagline: "The market intelligence platform for FMCG brands in Iraq, built on verified shelf evidence.",
   eyebrow: "From shelf evidence to market action",
   headline: "See the market clearly. Move before it changes.",
+  headlineLead: "See the market clearly.",
+  headlineAccent: "Move before it changes.",
   body: "Explore the live workspace or define your coverage to receive a tailored retail-audit quotation.",
   primaryCta: { label: "Explore the dashboard", href: "/portal/performance" },
   secondaryCta: { label: "View pricing", href: `#${ids.request}` },

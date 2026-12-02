@@ -1,52 +1,33 @@
 import { proof, ids } from "@/lib/v2Content";
 import Reveal from "@/components/ui/Reveal";
 import CoverageMap from "@/components/v2/CoverageMap";
-import { KpiCard } from "@/components/vemi/KpiCard";
-import { ConfidenceBadge } from "@/components/vemi/ConfidenceBadge";
+import SectionHead from "@/components/v2/SectionHead";
 
-/* §8 — what "Coverage & Scale" became. A credibility strip before the
-   ask: the two counted figures as hero KPI tiles (56px, the brand's
-   report-cover numbers), the three qualitative facts as a plain row,
-   and the field network beside them. Placeholder figures say so. */
-
+/* Proof, not promises (brand v2.0, owner 2 Dec 2026: "add the Iraq map
+   on the last section"). Four Haze tiles with the figures, beside the
+   field network on a map of Iraq. */
 export default function ProofStrip() {
-  const counts = proof.strip.filter((f) => /\d/.test(f.value));
-  const facts = proof.strip.filter((f) => !/\d/.test(f.value));
-
   return (
-    <section id={ids.proof} className="section-tight section-v2-tight border-t border-line bg-bg">
+    <section id={ids.proof} className="section-v2">
       <div className="container-vemi">
-        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.56fr] lg:gap-14">
-          <Reveal>
-            <div>
-              <span className="vm-label text-primary-text">{proof.eyebrow}</span>
-              <h2 className="mt-3 text-[28px] font-semibold leading-[36px] tracking-[-0.01em] text-text sm:text-[36px] sm:leading-[44px]">
-                {proof.headline}
-              </h2>
+        <Reveal>
+          <SectionHead eyebrow={proof.eyebrow} lead={proof.headlineLead} accent={proof.headlineAccent} />
+        </Reveal>
 
-              <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                {counts.map((f) => (
-                  <KpiCard
-                    key={f.label}
-                    label={f.label}
-                    value={f.value}
-                    top={f.placeholder ? <ConfidenceBadge level="estimated" size="sm">Sample figure</ConfidenceBadge> : undefined}
-                  />
-                ))}
-              </div>
+        <div className="mt-10 grid gap-5 lg:grid-cols-[1fr_minmax(0,500px)] lg:items-stretch">
+          <div className="grid gap-5 sm:grid-cols-2">
+            {proof.tiles.map((t, i) => (
+              <Reveal key={t.foot} delay={i * 0.05} className="h-full">
+                <div className="flex h-full min-h-[220px] flex-col rounded-[30px] bg-panel px-8 pb-8 pt-9 lg:min-h-[260px]">
+                  <b className="text-[44px] font-bold leading-none tracking-[-0.03em] text-text tabular-nums sm:text-[48px]">{t.value}</b>
+                  <p className="mt-5 text-[15.5px] leading-[1.5] text-text-body">{t.body}</p>
+                  <em className="mt-auto pt-5 text-sm font-medium not-italic text-primary-text">{t.foot}</em>
+                </div>
+              </Reveal>
+            ))}
+          </div>
 
-              <ul className="mt-4 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
-                {facts.map((f) => (
-                  <li key={f.label} className="bg-surface p-5">
-                    <div className="vm-label">{f.label}</div>
-                    <div className="mt-2 text-lg font-semibold leading-6 text-text">{f.value}</div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.08}>
+          <Reveal delay={0.08} className="h-full">
             <CoverageMap />
           </Reveal>
         </div>

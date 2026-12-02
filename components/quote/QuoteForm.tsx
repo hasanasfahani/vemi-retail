@@ -46,14 +46,14 @@ function ScopeRange({
   onChange: (value: number) => void;
 }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-5">
+    <div className="rounded-lg bg-surface p-5">
       <div className="flex items-center justify-between gap-4">
         <label htmlFor={id} className="text-sm font-semibold text-text">
           {label}
         </label>
         <output
           htmlFor={id}
-          className="min-w-20 rounded-sm bg-primary-tint px-3 py-1 text-center font-mono text-base font-medium tabular-nums text-primary-text"
+          className="min-w-20 rounded-full bg-primary-tint px-3 py-1 text-center text-base font-semibold tabular-nums text-text"
         >
           {valueLabel}
         </output>
@@ -68,7 +68,7 @@ function ScopeRange({
         onChange={(event) => onChange(Number(event.target.value))}
         className="mt-4 h-11 w-full cursor-pointer [accent-color:var(--vm-primary)]"
       />
-      <div className="flex justify-between font-mono text-xs text-text-muted">
+      <div className="flex justify-between text-xs text-text-muted">
         <span>{minLabel}</span>
         <span>{maxLabel}</span>
       </div>
@@ -220,12 +220,12 @@ export default function QuoteForm({
       <div className="p-6 sm:p-10">
         {status === "done" ? (
           <div className="flex h-full min-h-[420px] flex-col items-start justify-center" role="status">
-            <span className="flex h-12 w-12 items-center justify-center rounded-md bg-primary-tint text-primary-text">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-tint text-text">
               <Icon name="check" size={24} />
             </span>
             <h3 className="mt-5 text-[22px] font-semibold leading-7 text-text">{leadForm.success.title}</h3>
             <p className="mt-2 max-w-sm text-base leading-6 text-text">{leadForm.success.body}</p>
-            <p className="mt-6 font-mono text-xs text-text-muted">
+            <p className="mt-6 text-xs text-text-muted">
               {scope.posPerMonth.toLocaleString("en-US")} POS / month · {scope.categories}{" "}
               {scope.categories === 1 ? "category" : "categories"} · {scope.cities}{" "}
               {scope.cities === 1 ? "city" : "cities"}
@@ -343,7 +343,7 @@ export default function QuoteForm({
               />
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 font-mono text-xs text-text-muted">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs text-text-muted">
               <span>Quote scope</span>
               <span className="text-text">
                 {scope.posPerMonth.toLocaleString("en-US")} POS / month · {scope.categories}{" "}

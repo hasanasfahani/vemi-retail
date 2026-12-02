@@ -57,6 +57,18 @@ const SHARED = [
   ["control border on surface", "--vm-line-strong", "--vm-surface", 3],
   ["danger on surface", "--vm-danger", "--vm-surface", 4.5],
 ];
+/* v2.0 website surfaces: Mist ground, Haze panels. Slate is never small
+   text on Haze (BRAND.md §3), so body text there is Ink 70. */
+const SITE = [
+  ["body text on panel", "--vm-text-body", "--vm-panel", 4.5],
+  ["text on panel", "--vm-text", "--vm-panel", 4.5],
+  ["violet text on panel", "--vm-primary-text", "--vm-panel", 4.5],
+  ["accent title on ground (large)", "--vm-primary", "--vm-bg", 3],
+  ["accent title on panel (large)", "--vm-primary", "--vm-panel", 3],
+  ["data blue mark on surface", "--vm-chart-1", "--vm-surface", 3],
+  ["ink on Violet 100", "--vm-text", "--vm-primary-tint", 4.5],
+  ...["strong", "average", "attention", "critical"].map((b) => [`${b} pill text`, `--vm-status-${b}-text`, `--vm-status-${b}-tint`, 4.5]),
+];
 const PORTAL = [
   ["muted on tint", "--vm-text-muted", "--vm-primary-tint", 4.5],
   ...["strong", "average", "attention", "critical"].flatMap((b) => [
@@ -83,7 +95,7 @@ const PORTAL = [
 ];
 
 let failed = 0;
-for (const [surface, tokens, pairs] of [["vemi", root, SHARED], ["portal", portal, [...SHARED, ...PORTAL]]]) {
+for (const [surface, tokens, pairs] of [["vemi", root, [...SHARED, ...SITE]], ["portal", portal, [...SHARED, ...PORTAL]]]) {
   for (const [label, fg, bg, min] of pairs) {
     const r = ratio(resolve(tokens, fg), resolve(tokens, bg));
     if (r < min) {
@@ -92,6 +104,6 @@ for (const [surface, tokens, pairs] of [["vemi", root, SHARED], ["portal", porta
     }
   }
 }
-const total = SHARED.length * 2 + PORTAL.length;
+const total = SHARED.length * 2 + SITE.length + PORTAL.length;
 console.log(`Vemi contrast check: ${total} pairs across 2 surfaces, ${failed} failing.`);
 process.exit(failed ? 1 : 0);

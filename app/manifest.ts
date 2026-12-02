@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "See every shelf. Know every move. Win every decision.",
     start_url: "/",
     display: "standalone",
-    background_color: brandHex.paper,
+    background_color: brandHex.mist,
     theme_color: brandHex.violet,
     icons: [
       { src: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png", purpose: "any" },

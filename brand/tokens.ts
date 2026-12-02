@@ -29,10 +29,13 @@ export const brandHex = {
   violet400: '#7F79F6',
   violet100: '#E8E7FD',
   ink: '#15133A',
-  paper: '#F5F4EF',
+  paper: '#F5F4EF', // print only in v2.0
+  mist: '#F4F4FA',
+  haze: '#EBEAF8',
+  dataBlue: '#3B6FF0',
   white: '#FFFFFF',
   slate: '#6B6A80',
-  line: '#E2E0D8',
+  line: '#E6E5F0',
   signal: '#E8A33D',
   danger: '#B42318',
 } as const;
@@ -40,11 +43,12 @@ export const brandHex = {
 export const font = {
   sans: 'var(--vm-font-sans)',
   mono: 'var(--vm-font-mono)',
+  code: 'var(--vm-font-code)',
   arabic: 'var(--vm-font-arabic)',
 } as const;
 
 export const space = { 1: 4, 2: 8, 3: 12, 4: 16, 6: 24, 8: 32, 12: 48, 16: 64 } as const;
-export const radius = { sm: 6, md: 10, lg: 16, xl: 24, pill: 999 } as const;
+export const radius = { sm: 14, md: 14, lg: 24, xl: 30, pill: 999 } as const;
 export const controlHeight = 44;
 
 export type Confidence = 'measured' | 'estimated' | 'stale';

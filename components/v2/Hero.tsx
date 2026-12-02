@@ -1,56 +1,53 @@
-import Image from "next/image";
 import { hero, ids } from "@/lib/v2Content";
-import InsightV from "./InsightV";
+import Icon from "@/components/vemi/Icon";
+import HubStrip from "@/components/v2/HubStrip";
+import ProductShowcase from "@/components/v2/ProductShowcase";
 
-/* The hero (brand refresh, phase 7): Paper, the tagline at display
-   size, one primary action and one secondary, and
-   the Insight V key visual. The product follows in a flat white panel
-   (border-first: no shadow), shot from the rebranded portal. */
+/* The hero (brand v2.0, approved 2 Dec 2026): centred on Mist, the
+   tagline at 76px with its last line in violet, one primary action set
+   between two proof points, the 16 field hubs as a moving strip, then
+   the product in a Haze panel. No glows (plan D4). */
 export default function Hero() {
+  const lines = hero.headlineLines;
   return (
-    <section id={ids.top} className="relative bg-bg pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pt-20">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr]">
-          <div className="min-w-0">
-            <p className="vm-label">{hero.eyebrow}</p>
-            <h1 className="mt-5 text-[clamp(44px,6.4vw,72px)] font-semibold leading-[1.06] tracking-[-0.02em] text-text">
-              {hero.headlineLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
+    <>
+      <section id={ids.top} className="relative pt-12 text-center sm:pt-16 lg:pt-14">
+        <div className="container-vemi">
+          <h1 className="vm-display mx-auto max-w-[1000px]">
+            {lines.slice(0, -1).map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
+            <span className="vm-acc block">{lines[lines.length - 1]}</span>
+          </h1>
+          <p className="mx-auto mt-7 max-w-[760px] text-[clamp(17px,1.5vw,21px)] leading-[1.5] text-text-body [text-wrap:balance]">
+            {hero.subhead}
+          </p>
+
+          <div className="mt-10 flex flex-col items-center justify-center gap-5 lg:mt-12 lg:flex-row lg:gap-14">
+            <span className="order-2 inline-flex items-center gap-2.5 text-sm font-medium text-text-body lg:order-1">
+              <Icon name="camera" size={20} className="h-[18px] w-[18px] text-text" />
+              {hero.ctaNote}
+            </span>
+            <a href={hero.primaryCta.href} data-demo-cta className="vm-btn vm-btn--primary vm-btn--lg order-1 lg:order-2">
+              {hero.primaryCta.label}
+              <Icon name="arrow-right" size={16} />
+            </a>
+            <span className="order-3 inline-flex gap-3.5 text-sm font-medium text-text-body">
+              {hero.ctaStats.map((s) => (
+                <span key={s.label}>
+                  <b className="font-bold text-text">{s.value}</b> {s.label}
                 </span>
               ))}
-            </h1>
-            <p className="mt-6 max-w-[34rem] text-lg text-text-muted">{hero.subhead}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a href={hero.primaryCta.href} data-demo-cta className="vm-btn vm-btn--primary">
-                {hero.primaryCta.label}
-                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M4 10h12M11 5l5 5-5 5" />
-                </svg>
-              </a>
-              <a href={hero.secondaryCta.href} className="vm-btn vm-btn--secondary">
-                {hero.secondaryCta.label}
-              </a>
-            </div>
+            </span>
           </div>
 
-          <div className="hidden min-w-0 lg:block">
-            <InsightV className="h-auto w-full" />
-          </div>
+          <HubStrip hubs={hero.hubs} caption={hero.hubsCaption} />
         </div>
+      </section>
 
-        <div className="mt-16 overflow-hidden rounded-xl border border-line bg-surface sm:mt-20">
-          <Image
-            src={hero.image.src}
-            alt={hero.image.alt}
-            width={2000}
-            height={1003}
-            preload
-            sizes="(max-width: 1200px) 100vw, 1200px"
-            className="block h-auto w-full"
-          />
-        </div>
-      </div>
-    </section>
+      <ProductShowcase />
+    </>
   );
 }

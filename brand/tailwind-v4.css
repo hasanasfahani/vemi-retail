@@ -24,6 +24,11 @@
   --color-line-strong: var(--vm-line-strong);
   --color-text: var(--vm-text);
   --color-text-muted: var(--vm-text-muted);
+  --color-text-body: var(--vm-text-body);
+  --color-panel: var(--vm-panel);
+  --color-panel-2: var(--vm-panel-2);
+  --color-track: var(--vm-track);
+  --color-primary-softer: var(--vm-primary-softer);
   --color-primary: var(--vm-primary);
   --color-primary-hover: var(--vm-primary-hover);
   --color-primary-text: var(--vm-primary-text);
@@ -63,15 +68,20 @@
 
   --font-sans: var(--vm-font-sans);
   --font-mono: var(--vm-font-mono);
+  --font-code: var(--vm-font-code);
   --font-arabic: var(--vm-font-arabic);
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  /* One source: the tokens (v2.0: 14 / 14 / 24 / 30). */
+  --radius-sm: var(--vm-radius-sm);
+  --radius-md: var(--vm-radius-md);
+  --radius-lg: var(--vm-radius-lg);
+  --radius-xl: var(--vm-radius-xl);
 
   --shadow-raised: var(--vm-shadow-raised);
   --shadow-overlay: var(--vm-shadow-overlay);
+  --shadow-pill: var(--vm-shadow-pill);
+  --shadow-chip: var(--vm-shadow-chip);
+  --shadow-float: var(--vm-shadow-float);
   --shadow-focus: var(--vm-focus-ring);
 
   --spacing-control: 44px;

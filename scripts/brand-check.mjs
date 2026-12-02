@@ -20,8 +20,10 @@ const rules = [
   { id: 'tw-default-palette', level: 'error', re: new RegExp(`\\b(bg|text|border|ring|fill|stroke|from|via|to|outline|divide|placeholder|decoration|accent|caret|shadow)-${TW_PALETTE}-\\d{2,3}\\b`, 'g'), msg: 'Tailwind default palette class. Use brand classes (bg-primary, text-text-muted, border-line…).' },
   // Plan phase 8 retired the pre-brand bridge; with --color-*: initial these no longer compile.
   { id: 'retired-token', level: 'error', re: /(?<![\w-])(?:[a-z0-9-]+:)*!?(?:bg|text|border(?:-[trblxyse])?|ring|fill|stroke|from|via|to|outline|divide|placeholder|decoration|accent|caret|shadow)-(?:ink-(?:900|700|600|500|400|300)|canvas|paper|violet(?:-ink)?|good|warn|serious|critical|comp-[123])(?![\w-])|var\(--color-|\bfont-(?:display|body)\b|\bt-(?:display|h2|h3|lead|eyebrow)\b|\bbtn-(?:primary|secondary|ghost)\b/g, msg: 'Retired pre-brand name. Use the semantic classes (text-text, text-text-muted, bg-bg, bg-primary, vm-h1, vm-label, vm-btn…) or var(--vm-*).' },
-  { id: 'off-brand-font', level: 'error', re: /\b(Inter|Roboto|Arial|Helvetica|Montserrat|Poppins|Open Sans)\b/g, msg: 'Off-brand font. Use var(--vm-font-sans|mono|arabic).' },
-  { id: 'gradient', level: 'warn', re: /(linear|radial|conic)-gradient\(/g, msg: 'Gradient. The Vemi brand uses flat color; remove unless it is a chart fill approved in review.' },
+  // Brand v2.0 is Inter; Instrument Sans (v1.0) is retired.
+  { id: 'off-brand-font', level: 'error', re: /\b(Instrument Sans|Roboto|Arial|Helvetica|Montserrat|Poppins|Open Sans)\b/g, msg: 'Off-brand font. Use var(--vm-font-sans|code|arabic) (Inter, IBM Plex Mono for codes, IBM Plex Sans Arabic).' },
+  { id: 'mono-voice', level: 'warn', re: /var\(--font-plex-mono\)/g, msg: 'IBM Plex Mono is for codes and IDs only (v2.0). Use var(--vm-font-code) for a code, Inter otherwise.' },
+  { id: 'gradient', level: 'warn', re: /(linear|radial|conic)-gradient\(/g, msg: 'Gradient. v2.0 allows one: the fade under a chart\'s main series (and an edge-fade mask). Mark those lines brand-check-ignore; nothing else.' },
   { id: 'emoji', level: 'warn', re: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}]/gu, msg: 'Emoji in UI. Vemi uses line icons, never emoji.' },
   { id: 'prev-visit', level: 'warn', re: /(previous|last) visit/gi, msg: 'Compare to a trailing window ("vs trailing 7 days"), not a previous visit.' },
 ];
@@ -44,11 +46,9 @@ function walk(dir, out) {
   }
 }
 
-/* The client portal's colours (docs/PORTAL-NEUTRAL-PLAN.md): universal
-   status colours and the data blue belong to portal code only, so the
-   website stays fully Vemi. Anywhere else they are a warning. */
-const PORTAL_ONLY = /--vm-status-|--vm-data-|--vm-delta-|(?<![\w-])(?:[a-z0-9-]+:)*!?(?:bg|text|border|fill|stroke|ring|outline)-(?:status-|delta-(?:better|worse))/;
-const PORTAL_PATHS = [`app${sep}portal${sep}`, `components${sep}market${sep}`, `components${sep}portal${sep}`, `components${sep}vemi${sep}`, `app${sep}kit${sep}`, `lib${sep}market${sep}`];
+/* v2.0 retired portal-only-colour: the website uses the status colours
+   and data blue as the portal does (docs/BRAND-V2-PLAN.md, "Website
+   colours"). */
 
 const files = []; roots.forEach((r) => walk(r, files));
 let errors = 0, warns = 0;
@@ -60,10 +60,6 @@ for (const f of files) {
   lines.forEach((line, i) => {
     if (/brand-check-ignore/.test(line)) return;
     alerts += (line.match(/<AlertChip\b/g) || []).length;
-    if (PORTAL_ONLY.test(line) && !PORTAL_PATHS.some((p) => rel.startsWith(p))) {
-      warns++;
-      console.log(`warn   ${rel}:${i + 1}  [portal-only-colour] Status and data colours belong to the client portal (docs/PORTAL-NEUTRAL-PLAN.md); the website uses the Vemi tokens.`);
-    }
     for (const r of rules) {
       r.re.lastIndex = 0;
       if (r.re.test(line)) {

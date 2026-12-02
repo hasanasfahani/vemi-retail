@@ -1,3 +1,5 @@
+> **v2.0 note (2 Dec 2026):** parts of this file describe v1.0. Where it disagrees with `Vemi Branding/BRAND.md` or `SKILL.md` (Inter, Mist/Haze, borderless cards, pills, data blue first series, status colours on the website, monotone lines with dots), those win. A full rewrite is Phase 7 of `docs/BRAND-V2-PLAN.md`.
+
 # Charts
 
 - Wrap every chart in `ChartCard` (required `soWhat`, `howToRead`, `asOf`).
