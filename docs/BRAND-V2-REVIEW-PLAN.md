@@ -5,7 +5,7 @@ Written 3 Dec 2026, from the verdicts on the two review pages and the owner's an
 - **Website review:** https://claude.ai/artifact/VTpfypWJDZSN6WN3dMhZXY
 - **Demo portal review:** https://claude.ai/artifact/X4JKetTrZSmJbW9ydFy8yL
 - **Target for the portal:** the "After" screens of the Brand24-style trial, https://claude.ai/artifact/GMXyf5mnQX2iKmXn48FWfU (files in `Vemi/ui-review/brand24-style/after/portal-dashboard-violet.jpg` and `portal-trends-violet.jpg`).
-- **Status:** waiting for the owner's approval of this plan. Nothing below is built yet.
+- **Status:** approved with changes on 3 Dec 2026, after the owner reviewed working prototypes (https://claude.ai/artifact/2qvnz5xXVikSYXL1oYjJdd). §6 records those verdicts and overrides §2–§3 where they differ. Being built on `brand-v2`.
 
 ---
 
@@ -155,3 +155,24 @@ One commit per slice, each checked before the next. S = a short slice, M = a lon
 - The platform's retail portal and the research portal (Phases 5 and 6 of `BRAND-V2-PLAN`). They take this round's look once it is approved, so they are built once, to the final design.
 - `/kit`, the link-preview images and the app icon.
 - Going live: the website and the demo portal go live together, on the owner's word.
+
+---
+
+## 6. Preview verdicts (3 Dec 2026) — these override §2 and §3
+
+The owner reviewed the nine prototypes, then answered four follow-up questions.
+
+| Prototype | Verdict | What changes in the plan |
+|---|---|---|
+| Glows and the hero line | Approve | "The footer should be there as well": the dark site footer with contact details stays under the closing band (it already does). |
+| The 23-point gap | Changes | **D16 revised:** the blue bar fills only to 73%; then the red striped segment fills the gap from 73% to 96%; the stripes then drift slowly and continuously (a loop) while the card is on screen. "23 pts" counts up as the red fills. Still for reduced motion. |
+| Hover switches the measure | Changes | "Diversify the charts": the build already draws a different form for each measure (sparkline and split bar, ranked bars, price table, ring, planogram scenes, promotion feed, assortment grid, competitor table). The preview showed bars for all eight; the build keeps the eight forms, and Competitor tracking becomes a labelled dot plot (shelf share against availability) instead of a third table. |
+| The quote follows the sliders | Changes | All contact fields stay. The heading is "Quote scope" (not "Your quote covers what you set on the left"). The three scope cards get a stronger design. Sliders lose their stroke and outline (custom track and thumb; the focus ring shows for keyboard only). |
+| Top bar and sidebar | Changes | **D14 and D17 dropped:** "keep it as it's now". The sample-data strip stays above the top bar and the collapse button stays visible. **D13 narrowed:** the Measured pill reads "Measured · Data through 21 Sep 2026", with no "next update". |
+| Word-only status pills | Approve | D12 as written. |
+| KPI tiles | Changes | "Remove the stroke from the bars": the darker edge drawn round yellow bars and gauges goes, everywhere. The yellow fill is 1.9:1 on white on its own; the figure, the target text and the band word carry the reading. |
+| Charts | Approve | D15 as written. |
+| Historical Trends tiles | Approve | P5 as written. |
+
+**Build order now:** W1, W2, W3, W4 (website), then P2 (pills, "Data through", the Measured pill, no bar strokes), P3, P4, P5, P6 (portal; P1 is reduced to the pill wording inside P2), then W5 (guide and skill), then R1 (review pages).
+
