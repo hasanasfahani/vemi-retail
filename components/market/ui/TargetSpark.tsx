@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { monotonePath, type Pt } from "@/lib/chart/monotone";
 
 /* A trailing series with its TARGET drawn on it.
@@ -19,18 +19,54 @@ import { monotonePath, type Pt } from "@/lib/chart/monotone";
    v2.0 (BRAND.md §7): a monotone curve over a soft fade, a dashed Slate
    target, and the last point filled with a halo. */
 
-export default function TargetSpark({
+/* `fluid` fills its container's width (the trial's KPI tile, where the
+   line runs from the figure to the card's edge); it is measured, not
+   stretched, so dots stay round and the stroke stays even. */
+export default function TargetSpark(props: {
+  points: number[];
+  target: number;
+  width?: number;
+  height?: number;
+  goodUp?: boolean;
+  fluid?: boolean;
+  /* The line's colour: data blue, or Critical red on a tile that is
+     Critical, as on the approved trial. */
+  color?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [measured, setMeasured] = useState<number | null>(null);
+  useEffect(() => {
+    if (!props.fluid) return;
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => setMeasured(Math.round(el.clientWidth));
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [props.fluid]);
+  if (!props.fluid) return <Spark {...props} />;
+  return (
+    <div ref={ref} className="min-w-0 flex-1" style={{ height: props.height ?? 44 }}>
+      {measured ? <Spark {...props} width={measured} /> : null}
+    </div>
+  );
+}
+
+function Spark({
   points,
   target,
   width = 132,
   height = 44,
   goodUp = true,
+  color = "var(--vm-chart-1)",
 }: {
   points: number[];
   target: number;
   width?: number;
   height?: number;
   goodUp?: boolean;
+  color?: string;
 }) {
   const id = useId().replace(/:/g, "");
   if (points.length < 2) return null;
@@ -54,7 +90,6 @@ export default function TargetSpark({
   /* Whether the target is met is said in words on the card; the line
      stays Violet either way (no green for "good"). */
   const met = goodUp ? last >= target : last <= target;
-  const color = "var(--vm-chart-1)";
 
 
   return (

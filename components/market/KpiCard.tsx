@@ -141,7 +141,13 @@ export default function KpiCard({
             <span className="text-text-muted">—</span>
           )}
         </span>
-        <TargetSpark points={trend} target={target} width={size === "hero" ? 168 : 128} height={size === "hero" ? 56 : 44} />
+        <TargetSpark
+          points={trend}
+          target={target}
+          fluid
+          height={size === "hero" ? 60 : 46}
+          color={measured && resolved === "critical" ? "var(--vm-status-critical-fill)" : undefined}
+        />
       </div>
 
       {/* value against target, drawn: the track runs past the target so

@@ -47,8 +47,8 @@ export default function CoverageStrip({
 
   return (
     <section className="flex flex-wrap items-center gap-x-6 gap-y-4 rounded-[24px] bg-surface px-6 py-5">
-      <Ring value={clamped} size={78} stroke={9} color={color} label={`${pct}% of the contracted outlets audited`}>
-        <span className="text-[17px] font-bold tabular-nums tracking-[-0.02em] text-text">{Math.round(pct)}%</span>
+      <Ring value={clamped} size={86} stroke={10} color={color} label={`${pct}% of the contracted outlets audited`}>
+        <span className="text-[19px] font-bold tabular-nums tracking-[-0.02em] text-text">{Math.round(pct)}%</span>
       </Ring>
 
       <div className="min-w-[240px] flex-1">
