@@ -7,7 +7,7 @@
    Vemi surface, the band's status colour in the client portal. Pass
    `band` where the scale bands differently from a plain rate (scores). */
 
-import { BAND_GAUGE, GAUGE_EDGE, rateBand, type Band } from "./health";
+import { BAND_GAUGE, rateBand, type Band } from "./health";
 
 export default function Bar({
   value,
@@ -44,7 +44,6 @@ export default function Bar({
           style={{
             width: `${pct}%`,
             background: fill,
-            boxShadow: judged ? `inset 0 0 0 1px ${GAUGE_EDGE[judged]}` : undefined,
           }}
         />
         {parPct !== null && (

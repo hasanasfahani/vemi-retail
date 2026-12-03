@@ -104,7 +104,9 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-gauge__fill { position: absolute; inset-block: 0; inset-inline: 0; border-radius: var(--vm-radius-pill); background: var(--vm-primary); clip-path: inset(0 calc(100% - var(--pct, 0%)) 0 0 round var(--vm-radius-pill)); transition: clip-path 240ms var(--vm-ease-out); }
 [dir="rtl"] .vm-gauge__fill { clip-path: inset(0 0 0 calc(100% - var(--pct, 0%)) round var(--vm-radius-pill)); }
 .vm-gauge--strong .vm-gauge__fill { background: var(--vm-gauge-strong); }
-.vm-gauge--average .vm-gauge__fill { background: var(--vm-gauge-average); box-shadow: inset 0 0 0 1px var(--vm-gauge-average-edge); }
+/* No stroke on bars (owner, 3 Dec 2026): the yellow fill stands alone;
+   the figure, the target sentence and the band word carry the reading. */
+.vm-gauge--average .vm-gauge__fill { background: var(--vm-gauge-average); }
 .vm-gauge--attention .vm-gauge__fill { background: var(--vm-gauge-attention); }
 .vm-gauge--critical .vm-gauge__fill { background: var(--vm-gauge-critical); }
 .vm-gauge__target { position: absolute; inset-block: -4px; inline-size: 2px; margin-inline-start: -1px; background: var(--vm-text); border-radius: 2px; }

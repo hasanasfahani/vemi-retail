@@ -8,7 +8,7 @@ export function Card({
   title?: ReactNode;
   lead?: ReactNode;
   actions?: ReactNode;
-  /** Provenance line in mono: "As of 26 Sep · 742 outlets". */
+  /** Provenance line in mono: "Data through 26 Sep · 742 outlets". */
   footnote?: ReactNode;
   /** Tables and maps draw their own edges: no body padding. */
   flush?: boolean;

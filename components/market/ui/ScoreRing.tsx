@@ -6,7 +6,7 @@
 
 import { BandChip } from "@/components/vemi/BandChip";
 import { Ring } from "@/components/vemi/Ring";
-import { BAND_GAUGE, GAUGE_EDGE, scoreBand } from "./health";
+import { BAND_GAUGE, scoreBand } from "./health";
 
 export default function ScoreRing({
   score,
@@ -30,7 +30,6 @@ export default function ScoreRing({
         size={size}
         stroke={Math.round(size / 9)}
         color={BAND_GAUGE[band]}
-        edge={band === "average" ? GAUGE_EDGE[band] : undefined}
         label={`Score ${value} of 100`}
       >
         <span className="flex flex-col items-center leading-none">

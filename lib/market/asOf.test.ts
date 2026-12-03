@@ -9,7 +9,7 @@ describe("asOf", () => {
     expect(monthShort("2026-09")).toBe("Sep 2026");
   });
   it("dates the open cycle by its elapsed days and a closed one by month", () => {
-    expect(asOf()).toBe(`As of ${contract.daysElapsed} Sep 2026`);
+    expect(asOf()).toBe(`Data through ${contract.daysElapsed} Sep 2026`);
     expect(asOf("2026-07")).toBe("Jul 2026 cycle");
   });
 });

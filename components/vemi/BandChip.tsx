@@ -27,18 +27,22 @@ const GLYPH: Record<Tone, IconName> = {
 };
 
 /**
- * A health band. On the Vemi surface the fill style carries it (plan D1,
- * darker = needs you sooner); inside the client portal it takes the
- * universal status colours (docs/PORTAL-NEUTRAL-PLAN.md). Either way the
- * word and the glyph travel with it, so nothing is read from colour alone.
+ * A health band in the universal status colours. v2.0 (owner, 3 Dec 2026,
+ * D12 in docs/BRAND-V2-REVIEW-PLAN.md): the pill carries the word only,
+ * as on the approved trial; the word is always there, so nothing is read
+ * from colour alone. A chip with no words (a bare neutral marker) keeps
+ * its glyph so it is never an empty pill.
  */
 export function BandChip({
   band, label, size = "md", className, children,
 }: { band: Tone; label?: string; size?: "md" | "sm"; className?: string; children?: ReactNode }) {
+  const text = label ?? (band === "neutral" ? "" : BAND_WORD[band]);
   return (
     <span className={cx("vm-band", `vm-band--${band}`, size === "sm" && "vm-band--sm", className)}>
-      <Icon name={GLYPH[band]} className={cx("vm-band__glyph", size === "sm" ? "h-3 w-3" : "h-3.5 w-3.5")} />
-      {label ?? (band === "neutral" ? "" : BAND_WORD[band])}
+      {!text && !children && (
+        <Icon name={GLYPH[band]} className={cx("vm-band__glyph", size === "sm" ? "h-3 w-3" : "h-3.5 w-3.5")} />
+      )}
+      {text}
       {children}
     </span>
   );

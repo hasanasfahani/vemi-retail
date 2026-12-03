@@ -18,7 +18,7 @@ export interface KpiDelta {
 
 /**
  * One headline metric: mono label, value, delta with its window, then
- * the basis line ("As of 26 Sep · 742 outlets"). The arrow shows
+ * the basis line ("Data through 26 Sep · 742 outlets"). The arrow shows
  * direction only, never good or bad.
  */
 export function KpiCard({

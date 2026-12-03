@@ -33,12 +33,13 @@ export function vsPrior(ctx: MarketContext, id: string = ctx.contract.currentMon
   return p ? `vs ${monthShort(ctx, p)}` : "vs the prior cycle";
 }
 
-/** "As of 21 Sep 2026" while a cycle is open; "Aug 2026 cycle" once closed. */
+/** "Data through 21 Sep 2026" while a cycle is open (v2.0 wording, as on
+    the approved trial; it was "As of"); "Aug 2026 cycle" once closed. */
 export function asOf(ctx: MarketContext, id: string = ctx.contract.currentMonth): string {
   const { contract, months } = ctx;
   if (id === contract.currentMonth) {
     const m = months.find((x) => x.id === id);
-    return `As of ${contract.daysElapsed} ${m?.short ?? ""} ${year(id)}`;
+    return `Data through ${contract.daysElapsed} ${m?.short ?? ""} ${year(id)}`;
   }
   return `${monthShort(ctx, id)} cycle`;
 }

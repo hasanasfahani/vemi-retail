@@ -11,5 +11,5 @@ export const dayMonth = (date: string): string => core.dayMonth(ctx, date);
 export const priorMonthId = (id: string): string | null => core.priorMonthId(ctx, id);
 /** "vs Aug 2026" for the month before `id`. */
 export const vsPrior = (id: string = contract.currentMonth): string => core.vsPrior(ctx, id);
-/** "As of 21 Sep 2026" while a cycle is open; "Aug 2026 cycle" once closed. */
+/** "Data through 21 Sep 2026" while a cycle is open; "Aug 2026 cycle" once closed. */
 export const asOf = (id: string = contract.currentMonth): string => core.asOf(ctx, id);

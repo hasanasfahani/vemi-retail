@@ -115,14 +115,7 @@ export default function InsightCard({
           the outlet count moved to the badge row, where it no longer
           pushed this onto a second line on every card. */}
       <div className="pointer-events-none relative z-10 flex min-w-0 items-center gap-2.5" title={kicker}>
-        <span className={`inline-flex h-[26px] shrink-0 items-center gap-1.5 rounded-full px-[11px] text-[12.5px] font-medium ${PRIORITY_TONE[insight.priorityBand]}`}>
-          {insight.priorityBand !== "low" && (
-            <Icon
-              name={insight.priorityBand === "high" ? "alert-octagon" : "alert-triangle"}
-              size={16}
-              className="h-[13px] w-[13px]"
-            />
-          )}
+        <span className={`inline-flex h-[26px] shrink-0 items-center rounded-full px-[11px] text-[12.5px] font-medium ${PRIORITY_TONE[insight.priorityBand]}`}>
           {PRIORITY_WORD[insight.priorityBand]}
         </span>
         <span className="min-w-0 truncate whitespace-nowrap text-[13px] font-medium text-text-muted">

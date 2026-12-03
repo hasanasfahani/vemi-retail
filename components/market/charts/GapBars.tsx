@@ -13,7 +13,7 @@
    for and cannot see in a chart that starts at zero. */
 
 import type { ReactNode } from "react";
-import { BAND_COLOR, BAND_EDGE, BAND_GAUGE, rateBand } from "../ui/health";
+import { BAND_COLOR, BAND_GAUGE, rateBand } from "../ui/health";
 
 export type GapRow = {
   id: string;
@@ -92,8 +92,6 @@ export default function GapBars({
                   style={{
                     left: behind ? `${50 - width}%` : "50%",
                     width: `${width}%`,
-                    boxShadow:
-                      !parLabel && behind ? `inset 0 0 0 1px ${BAND_EDGE[rateBand(row.value, par)]}` : undefined,
                     /* Banded rather than one flat red: a governorate
                        two points short and one twenty points short are
                        not the same news, and the portal already has a

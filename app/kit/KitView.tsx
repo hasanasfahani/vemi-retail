@@ -113,17 +113,17 @@ export default function KitView() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           <KpiCard label="Availability" value="87.6" unit="%" confidence="measured"
             delta={{ change: "1.2 pts", window: "vs Aug 2026", direction: "up", outcome: "better" }}
-            asOf="As of 26 Sep" base="742 outlets"
+            asOf="Data through 26 Sep" base="742 outlets"
             top={<InfoPopover label="How availability is measured">Listings on shelf divided by listings expected, across every audited outlet.</InfoPopover>}>
             <Gauge value={87.6} target={95} />
             <BandChip band="average" size="sm" />
           </KpiCard>
-          <KpiCard label="Shelf share" value="34" unit="%" delta={{ change: "0 pts", window: "vs Aug 2026", direction: "flat" }} asOf="As of 26 Sep" base="742 outlets">
+          <KpiCard label="Shelf share" value="34" unit="%" delta={{ change: "0 pts", window: "vs Aug 2026", direction: "flat" }} asOf="Data through 26 Sep" base="742 outlets">
             <Gauge value={34} target={40} />
           </KpiCard>
           <KpiCard size="compact" label="Lost sales" value="IQD 41.2M" confidence="estimated"
-            delta={{ change: "3.1M", window: "vs Aug 2026", direction: "down", outcome: "better" }} asOf="As of 26 Sep" base="91 outlets" />
-          <KpiCard size="compact" label="Outlets audited" value="742" unit="/ 1,000" asOf="As of 26 Sep" />
+            delta={{ change: "3.1M", window: "vs Aug 2026", direction: "down", outcome: "better" }} asOf="Data through 26 Sep" base="91 outlets" />
+          <KpiCard size="compact" label="Outlets audited" value="742" unit="/ 1,000" asOf="Data through 26 Sep" />
         </div>
       </Section>
 
@@ -142,7 +142,7 @@ export default function KitView() {
           title="Shelf share by governorate"
           soWhat="Your share trails Competitor X in every governorate; Basra has the widest gap at 11 pts."
           howToRead="Each row is a governorate. Violet is your portfolio, Ink the key competitor, Slate all others."
-          asOf="As of 26 Sep"
+          asOf="Data through 26 Sep"
           base="742 outlets"
           confidence="measured"
           actions={

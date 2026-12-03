@@ -77,7 +77,7 @@ export default function KpiCard({
   size?: "hero" | "compact";
   /* The named comparison window, e.g. "vs Aug 2026" (plan D5). */
   deltaLabel?: string;
-  /* The basis line: "As of 21 Sep 2026 · 742 outlets". */
+  /* The basis line: "Data through 21 Sep 2026 · 742 outlets". */
   basis?: string;
   /* Too few audited outlets for the figure to be read as the market
      (plan D4: the same floor the insight rules use for "limited"). */
