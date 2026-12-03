@@ -451,6 +451,19 @@ export default function CapabilityExplorer({ lead }: { lead: string }) {
   const [active, setActive] = useState(0);
   const current = caps[active];
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  /* Hover selects only when the mouse really moves (owner, 3 Dec 2026:
+     "ensure the hover is correct"). Scrolling the page under a resting
+     pointer makes the browser report a pointer over a new item at the
+     same screen position; those reports are ignored, so the selection
+     never jumps while someone scrolls past the list. */
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
+  const hoverSelect = (e: React.PointerEvent, i: number) => {
+    if (e.pointerType !== "mouse") return;
+    const last = lastPointer.current;
+    lastPointer.current = { x: e.clientX, y: e.clientY };
+    if (last && last.x === e.clientX && last.y === e.clientY) return;
+    if (i !== active) setActive(i);
+  };
 
   /* Arrow keys, Home and End move between capabilities (two columns,
      so left/right step by one as up/down do). */
@@ -508,12 +521,13 @@ export default function CapabilityExplorer({ lead }: { lead: string }) {
                 /* Hover switches the measure as on the live site (owner,
                    3 Dec 2026), so moving down the list plays each chart;
                    touch keeps tap-to-select. */
-                onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse") setActive(i);
-                }}
+                onPointerMove={(e) => hoverSelect(e, i)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`flex items-start gap-3.5 rounded-[18px] p-3 text-left transition-[background-color,box-shadow] duration-200 ${
-                  on ? "bg-surface shadow-pill" : "hover:bg-primary-softer"
+                /* No separate hover tint: hovering selects, so only the
+                   selected item is ever highlighted, and the highlight
+                   moves quickly enough that two never look selected. */
+                className={`flex items-start gap-3.5 rounded-[18px] p-3 text-left transition-[background-color,box-shadow] duration-100 ${
+                  on ? "bg-surface shadow-pill" : ""
                 }`}
               >
                 <span className={`vm-check ${on ? "!bg-primary !text-primary-fg" : ""}`}>
