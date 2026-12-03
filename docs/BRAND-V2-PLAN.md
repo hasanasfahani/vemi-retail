@@ -124,7 +124,7 @@ The heaviest files are `CapabilityExplorer`, `EvidenceCard`, `CoverageMap`, `Bey
 
 **D3 · One token file in the platform.** `apps/portal` stops carrying its own `brand/tokens.css` and imports `@vemi/ui/styles/tokens.css` like the research client does. The component kits stay separate for now, since they differ by about 200 lines. *Alternative:* edit both copies in step. That is cheaper today, but they drift again.
 
-**D4 · Glows on the website: drop them.** They were in the approved mockup, but they go against your earlier "no gradients, no glows", and the Insight V pattern does the same job. If you agree, BRAND.md §10 is updated to drop them. *Alternative:* keep them as BRAND.md §10 allows (hero foot and closing band only, two per band).
+**D4 · Glows on the website: drop them.** *(Reversed 3 Dec 2026 by the owner: glows are back at the hero foot and under the closing band; D11 in `docs/BRAND-V2-REVIEW-PLAN.md`.)* They were in the approved mockup, but they go against your earlier "no gradients, no glows", and the Insight V pattern does the same job. If you agree, BRAND.md §10 is updated to drop them. *Alternative:* keep them as BRAND.md §10 allows (hero foot and closing band only, two per band).
 
 **D5 · Sample names for anything a prospect can see** (the website, the public demo portal, `/kit`, decks). The second rival in the demo data is **Competitor Y**, and the demo's retail chains are **Chain A–E**, so the data names no real company:
 

@@ -176,3 +176,20 @@ The owner reviewed the nine prototypes, then answered four follow-up questions.
 
 **Build order now:** W1, W2, W3, W4 (website), then P2 (pills, "Data through", the Measured pill, no bar strokes), P3, P4, P5, P6 (portal; P1 is reduced to the pill wording inside P2), then W5 (guide and skill), then R1 (review pages).
 
+---
+
+## 7. Build log
+
+- **3 Dec 2026, on `brand-v2`** (owner: "Verdicts are in", then the four answers in §6):
+  - W1 `556e700`: glow tokens; three glows at the hero foot, two under the closing band; no line under the cities.
+  - W2 `7d1b161`: gap card: blue to 73%, red striped segment fills to 96% as "23" counts up, stripes drift in a loop; still under reduced motion.
+  - W3 `ff90872`: hover switches the measure again; Competitor tracking is a dot plot.
+  - W4 `0749f99`: "Quote scope" as three cards (icon chip, large figure, unit, fill bar) that flash with their slider; stroke-free sliders; all contact fields kept.
+  - P2 `c3761bf`: word-only status pills; "Data through 21 Sep 2026" from `asOf()` (top bar pill included, top bar otherwise as before); no stroke on bars, gauges and the score ring.
+  - P3 `7de1705`: KPI sparklines fill the tile at the trial's height, Critical tiles draw theirs in Critical red; page titles to 1040px; larger coverage ring.
+  - P4 `3e239ff`: legends under charts, names in series colour with text twins (`--vm-chart-1-text` #396CE9, Slate for Others); portal Others grey #9190A4; flag at the top of the plot; 63 contrast pairs.
+  - P5 `280a777`: Trends tiles with trend lines (large figures), the improved/declined/unchanged bar, "Target 85" in the legend.
+  - P6 `f06c8aa`: follow-up stage pills word only; Setup sliders stroke-free. Every portal page at 1440, 1280, 768 and 375: no horizontal overflow, no console errors. tsc, eslint (3 old warnings), 306 tests, market:check, next build, brand:check pass.
+  - W5: BRAND.md (and the brand-kit copy and tokens), the brand skill and CLAUDE.md follow D11, D12, D13 and D15; BRAND-V2-PLAN D4 marked reversed.
+  - A note for later sessions: the dev server once served a stale stylesheet from `.next/dev` after edits to `app/globals.css`; clearing `.next/dev` and restarting fixed it. The production build was never affected.
+

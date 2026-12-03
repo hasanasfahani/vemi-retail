@@ -9,5 +9,5 @@ This repo builds Vemi, a market intelligence platform. All UI follows the Vemi b
 - Colors, fonts, radii and shadows come ONLY from `brand/` (`var(--vm-*)` or brand Tailwind classes). Never write hex/rgb values or Tailwind palette classes (`bg-blue-500`) elsewhere; the default palette is switched off.
 - Build screens from `components/vemi/` first (live sheet at `/kit`).
 - Every chart goes in a ChartCard with a real `soWhat`. Every metric shows `asOf` and its base; deltas name the window ("vs Aug 2026", from `lib/market/asOf.ts`).
-- One `<AlertChip>` per view. Health uses the universal status colours (green / yellow / orange / red) on the website and in the portal, on chips and marks only, never on chart series; the band word and glyph always travel with the colour.
+- One `<AlertChip>` per view. Health uses the universal status colours (green / yellow / orange / red) on the website and in the portal, on chips and marks only, never on chart series; the band word always travels with the colour (the pill carries the word only, no glyph). Website glows: hero foot and closing band only. Wording: "Data through 21 Sep 2026".
 - Run `npm run brand:check` before finishing any UI task; it must pass with 0 errors. `/brand-check` runs the full audit.
