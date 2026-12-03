@@ -10,7 +10,7 @@ import {
   type AccessRequest,
   type FieldName,
 } from "@/lib/demoAccess";
-import Icon from "@/components/vemi/Icon";
+import Icon, { type IconName } from "@/components/vemi/Icon";
 import { TextField, SelectField } from "@/components/vemi/Field";
 
 type QuoteScope = {
@@ -20,6 +20,38 @@ type QuoteScope = {
 };
 
 type QuoteField = FieldName | "industry" | "customIndustry";
+
+/* One figure of the quote scope, beside the request button. It shares
+   the slider's words, icon order and fill, and flashes when its slider
+   moves, so the two sides of the form read as one (owner, 3 Dec 2026). */
+function ScopeCard({
+  icon,
+  value,
+  unit,
+  pct,
+  flash,
+}: {
+  icon: IconName;
+  value: string;
+  unit: string;
+  pct: number;
+  flash: number;
+}) {
+  return (
+    <div key={flash} className={`flex flex-col rounded-[18px] bg-bg p-3.5 sm:p-4 ${flash ? "vm-flash-bg" : ""}`}>
+      <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-primary-tint text-text">
+        <Icon name={icon} size={16} />
+      </span>
+      <b className="mt-3 block whitespace-nowrap text-[clamp(22px,2.4vw,28px)] font-bold leading-none tracking-[-0.025em] text-text tabular-nums">
+        {value}
+      </b>
+      <span className="mb-3 mt-1.5 block text-[12.5px] leading-[1.3] text-text-body sm:text-[13px]">{unit}</span>
+      <span aria-hidden className="mt-auto block h-1.5 overflow-hidden rounded-full bg-track">
+        <span className="block h-full rounded-full bg-primary transition-[width] duration-200" style={{ width: `${pct}%` }} />
+      </span>
+    </div>
+  );
+}
 type AllErrors = Partial<Record<QuoteField, string>>;
 
 function ScopeRange({
@@ -32,6 +64,7 @@ function ScopeRange({
   minLabel,
   maxLabel,
   valueLabel,
+  flash,
   onChange,
 }: {
   id: string;
@@ -43,21 +76,30 @@ function ScopeRange({
   minLabel: string;
   maxLabel: string;
   valueLabel: string;
+  /* Bumped each time this slider moves; it replays the value's flash,
+     in step with its card in the quote scope. */
+  flash: number;
   onChange: (value: number) => void;
 }) {
+  const pct = ((value - min) / (max - min)) * 100;
   return (
-    <div className="rounded-lg bg-surface p-5">
+    <div className="rounded-[24px] bg-surface p-5">
       <div className="flex items-center justify-between gap-4">
         <label htmlFor={id} className="text-sm font-semibold text-text">
           {label}
         </label>
         <output
+          key={flash}
           htmlFor={id}
-          className="min-w-20 rounded-full bg-primary-tint px-3 py-1 text-center text-base font-semibold tabular-nums text-text"
+          className={`min-w-20 rounded-full bg-primary-tint px-3 py-1 text-center text-base font-semibold tabular-nums text-text ${flash ? "vm-flash-ring" : ""}`}
         >
           {valueLabel}
         </output>
       </div>
+      {/* v2.0 slider (owner, 3 Dec 2026: "remove the stroke from the
+          sliders"): a Track pill filled violet to the value and a white
+          thumb with the soft shadow; the focus ring shows for keyboard
+          use only. */}
       <input
         id={id}
         type="range"
@@ -66,7 +108,8 @@ function ScopeRange({
         step={step}
         value={value}
         onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-4 h-11 w-full cursor-pointer [accent-color:var(--vm-primary)]"
+        className="vm-range mt-4 w-full cursor-pointer"
+        style={{ "--pct": `${pct}%` } as React.CSSProperties}
       />
       <div className="flex justify-between text-xs text-text-muted">
         <span>{minLabel}</span>
@@ -107,6 +150,14 @@ export default function QuoteForm({
     categories: quoteScope.categories.initial,
     cities: quoteScope.cities.initial,
   });
+  /* A counter per slider; a change replays the pair's flash. */
+  const [flash, setFlash] = useState<Record<keyof QuoteScope, number>>({ posPerMonth: 0, categories: 0, cities: 0 });
+  const change = (key: keyof QuoteScope) => (value: number) => {
+    setScope((current) => ({ ...current, [key]: value }));
+    setFlash((current) => ({ ...current, [key]: current[key] + 1 }));
+  };
+  const share = (key: keyof QuoteScope) =>
+    ((scope[key] - quoteScope[key].min) / (quoteScope[key].max - quoteScope[key].min)) * 100;
   /* A stored industry that is not one of the listed options came from
      the "Other" box, so restore it there rather than dropping it. */
   const known = initialIndustry && leadForm.industries.includes(initialIndustry);
@@ -183,7 +234,8 @@ export default function QuoteForm({
             minLabel={quoteScope.posPerMonth.minLabel}
             maxLabel={quoteScope.posPerMonth.maxLabel}
             valueLabel={scope.posPerMonth.toLocaleString("en-US")}
-            onChange={(value) => setScope((current) => ({ ...current, posPerMonth: value }))}
+            flash={flash.posPerMonth}
+            onChange={change("posPerMonth")}
           />
           <ScopeRange
             id={id("categories")}
@@ -195,7 +247,8 @@ export default function QuoteForm({
             minLabel={quoteScope.categories.minLabel}
             maxLabel={quoteScope.categories.maxLabel}
             valueLabel={`${scope.categories} / ${quoteScope.categories.max}`}
-            onChange={(value) => setScope((current) => ({ ...current, categories: value }))}
+            flash={flash.categories}
+            onChange={change("categories")}
           />
           <ScopeRange
             id={id("cities")}
@@ -207,7 +260,8 @@ export default function QuoteForm({
             minLabel={quoteScope.cities.minLabel}
             maxLabel={quoteScope.cities.maxLabel}
             valueLabel={`${scope.cities} / ${quoteScope.cities.max}`}
-            onChange={(value) => setScope((current) => ({ ...current, cities: value }))}
+            flash={flash.cities}
+            onChange={change("cities")}
           />
         </div>
 
@@ -343,13 +397,33 @@ export default function QuoteForm({
               />
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-4 text-xs text-text-muted">
-              <span>Quote scope</span>
-              <span className="text-text">
-                {scope.posPerMonth.toLocaleString("en-US")} POS / month · {scope.categories}{" "}
-                {scope.categories === 1 ? "category" : "categories"} · {scope.cities}{" "}
-                {scope.cities === 1 ? "city" : "cities"}
-              </span>
+            {/* The quote scope, large and live: the three figures set on
+                the left, in the same order (owner, 3 Dec 2026). */}
+            <div className="mt-7 border-t border-line pt-5" aria-live="polite">
+              <p className="text-sm font-semibold text-text">Quote scope</p>
+              <div className="mt-3 grid grid-cols-3 gap-2.5">
+                <ScopeCard
+                  icon="pos"
+                  value={scope.posPerMonth.toLocaleString("en-US")}
+                  unit="POS / month"
+                  pct={share("posPerMonth")}
+                  flash={flash.posPerMonth}
+                />
+                <ScopeCard
+                  icon="tag"
+                  value={`${scope.categories}`}
+                  unit={scope.categories === 1 ? "category" : "categories"}
+                  pct={share("categories")}
+                  flash={flash.categories}
+                />
+                <ScopeCard
+                  icon="pin"
+                  value={`${scope.cities}`}
+                  unit={scope.cities === 1 ? "city" : "cities"}
+                  pct={share("cities")}
+                  flash={flash.cities}
+                />
+              </div>
             </div>
 
             <button

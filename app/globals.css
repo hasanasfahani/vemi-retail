@@ -386,6 +386,48 @@
   .vm-gapstripe { animation: none; }
 }
 
+/* The quote form's sliders (owner, 3 Dec 2026: no stroke): a Track pill
+   filled violet to the value (--pct, set inline) and a white thumb with
+   the soft shadow. The focus ring shows for keyboard use only. */
+.vm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  block-size: 32px;
+  background: transparent;
+}
+.vm-range:focus { outline: none; }
+.vm-range::-webkit-slider-runnable-track {
+  block-size: 8px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--vm-primary) var(--pct, 0%), var(--vm-track) var(--pct, 0%)); /* brand-check-ignore: a hard-stop fill, not a colour gradient */
+}
+.vm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-block-start: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vm-surface);
+  box-shadow: var(--vm-shadow-pill), 0 0 0 1px var(--vm-line);
+}
+.vm-range:focus-visible::-webkit-slider-thumb { box-shadow: var(--vm-focus-ring); }
+.vm-range::-moz-range-track { block-size: 8px; border: 0; border-radius: 999px; background: var(--vm-track); }
+.vm-range::-moz-range-progress { block-size: 8px; border-radius: 999px; background: var(--vm-primary); }
+.vm-range::-moz-range-thumb { inline-size: 24px; block-size: 24px; border: 0; border-radius: 50%; background: var(--vm-surface); box-shadow: var(--vm-shadow-pill), 0 0 0 1px var(--vm-line); }
+.vm-range:focus-visible::-moz-range-thumb { box-shadow: var(--vm-focus-ring); }
+
+/* The pair that changed: the slider's value pill and its scope card
+   flash together. */
+.vm-flash-bg { animation: vmFlashBg 600ms ease-out; }
+.vm-flash-ring { animation: vmFlashRing 600ms ease-out; }
+@keyframes vmFlashBg { from { background-color: var(--vm-primary-tint); } }
+@keyframes vmFlashRing { from { box-shadow: 0 0 0 5px var(--vm-primary-softer); } }
+@media (prefers-reduced-motion: reduce) {
+  .vm-flash-bg, .vm-flash-ring { animation: none; }
+}
+
 @keyframes vmHubSlide {
   to {
     transform: translateX(-50%);
