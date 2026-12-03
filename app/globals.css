@@ -368,6 +368,24 @@
 .vm-glows__b { background: var(--vm-glow-2); opacity: 0.6; }
 .vm-glows__c { background: var(--vm-glow-1); opacity: 0.7; }
 
+/* The gap on the website's "Reported vs actual" card (D16): Critical red
+   stripes that drift without end, like a progress bar, so the gap keeps
+   catching the eye. Still under reduced motion. */
+.vm-gapstripe {
+  background-color: var(--vm-status-critical-tint);
+  background-image: repeating-linear-gradient(135deg, var(--vm-status-critical-fill) 0 6px, transparent 6px 12px); /* brand-check-ignore: stripe pattern, status colour */
+  background-size: 17px 17px;
+  animation: vmGapDrift 1.1s linear infinite;
+}
+@keyframes vmGapDrift {
+  to {
+    background-position: 17px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vm-gapstripe { animation: none; }
+}
+
 @keyframes vmHubSlide {
   to {
     transform: translateX(-50%);

@@ -14,7 +14,7 @@ export default function Footer() {
           under them (D11, owner 3 Dec 2026). The dark footer with the
           contact details stays below it. */}
       <section className="relative overflow-hidden py-24 text-center sm:py-[120px]" aria-labelledby="closing-title">
-        <div className="vm-glows !absolute inset-x-0 bottom-0 h-full" aria-hidden>
+        <div className="vm-glows absolute inset-x-0 bottom-0 h-full" aria-hidden>
           <i className="vm-glows__a bottom-[-90px] left-[12%]" />
           <i className="vm-glows__b bottom-[-90px] right-[12%]" />
         </div>
