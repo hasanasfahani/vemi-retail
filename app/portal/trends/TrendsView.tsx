@@ -298,7 +298,7 @@ function Trends({ view }: { view: MarketView }) {
         asOf={asOf(view.month)}
         base={`${last?.outlets ?? 0} outlets · ${contract.corePanel} core`}
         confidence="measured"
-        action={
+        legend={
           <ChartLegend
             items={[
               { id: "market", name: "All audited (breadth)", color: MEASURE, line: true },
@@ -337,9 +337,7 @@ function Trends({ view }: { view: MarketView }) {
         asOf={asOf(view.month)}
         base="all audited outlets"
         confidence="measured"
-        action={
-          <ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color, line: true }))} />
-        }
+        legend={<ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color, line: true }))} />}
         footnote="Market-level shares only. Comparing an individual store month to month is the section below, and nothing else on this page does it."
       >
         <TrendChart

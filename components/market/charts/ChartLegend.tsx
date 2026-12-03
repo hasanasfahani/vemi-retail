@@ -2,10 +2,24 @@
    carries this, mark and name together, in series order. A single-
    series chart takes no legend; its title already names it.
 
-   v2.0 (BRAND.md §7): a short line for a line series, a dot for an
-   area or bar, then the name in Ink. The guide draws names in the
-   series colour, but data blue as text is 4.2:1 on white, so the
-   colour stays on the mark. */
+   v2.0, as on the approved trial (D15 in docs/BRAND-V2-REVIEW-PLAN.md):
+   under the chart, centred, each name in its series colour after a
+   short line or a dot. Where a series colour is too faint to read as
+   text, the name takes its darker twin: Data Blue → --vm-chart-1-text,
+   the "Others" grey → Slate, a violet comparison → Violet 700. */
+
+const TEXT_TWIN: Record<string, string> = {
+  "var(--vm-chart-1)": "var(--vm-chart-1-text)",
+  "var(--vm-portfolio-1)": "var(--vm-chart-1-text)",
+  "var(--vm-portfolio-2)": "var(--vm-chart-1-text)",
+  "var(--vm-portfolio-3)": "var(--vm-chart-1-text)",
+  "var(--vm-portfolio-4)": "var(--vm-chart-1-text)",
+  "var(--vm-chart-3)": "var(--vm-chart-3-text)",
+  "var(--vm-primary)": "var(--vm-primary-text)",
+  "var(--vm-text-muted)": "var(--vm-text-muted)",
+};
+
+export const textTwin = (color: string) => TEXT_TWIN[color] ?? "var(--vm-text)";
 
 export default function ChartLegend({
   items,
@@ -14,9 +28,9 @@ export default function ChartLegend({
 }) {
   if (items.length < 2) return null;
   return (
-    <ul className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+    <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1.5">
       {items.map((item) => (
-        <li key={item.id} className="flex items-center gap-2 text-[13.5px] font-medium text-text">
+        <li key={item.id} className="flex items-center gap-2 text-[13.5px] font-semibold" style={{ color: textTwin(item.color) }}>
           {item.dashed || item.line ? (
             <svg width="16" height="4" aria-hidden className="shrink-0">
               <line

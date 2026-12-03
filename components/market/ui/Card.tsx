@@ -43,6 +43,7 @@ export default function Card({
   className = "",
   id,
   icon,
+  legend,
   children,
 }: {
   title?: ReactNode;
@@ -65,6 +66,8 @@ export default function Card({
   id?: string;
   /* The chip before the title (BRAND.md §6, "Icon chips"). */
   icon?: IconName;
+  /* The chart's legend, set under it and centred (D15). */
+  legend?: ReactNode;
   children?: ReactNode;
 }) {
   const chart = Boolean(soWhat);
@@ -102,6 +105,7 @@ export default function Card({
       )}
       <div className={padded ? cx(pad, "pb-5 sm:pb-6", head ? "pt-4" : "pt-5 sm:pt-6") : head ? "pt-4" : ""}>
         {children}
+        {legend && <div className="mt-4">{legend}</div>}
       </div>
 
       {chart ? (

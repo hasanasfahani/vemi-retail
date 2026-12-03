@@ -94,6 +94,8 @@ const PORTAL = [
   ["your portfolio on surface", "--vm-chart-1", "--vm-surface", 3],
   ["key competitor on surface", "--vm-chart-2", "--vm-surface", 3],
   ["others on surface", "--vm-chart-3", "--vm-surface", 3],
+  ["series name, blue twin", "--vm-chart-1-text", "--vm-surface", 4.5],
+  ["series name, others", "--vm-chart-3-text", "--vm-surface", 4.5],
   ["heat text on light step", "--vm-text", "--vm-heat-2", 4.5],
   ["heat text on dark step", "--vm-surface", "--vm-heat-3", 4.5],
 ];

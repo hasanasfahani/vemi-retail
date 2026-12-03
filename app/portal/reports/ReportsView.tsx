@@ -303,9 +303,7 @@ function Reports({ view }: { view: MarketView }) {
             asOf={asOf(view.month)}
             base={`${view.posCount.toLocaleString(LOCALE)} outlets`}
             confidence="measured"
-            action={
-              <ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color }))} />
-            }
+            legend={<ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color }))} />}
           >
             <StackedBars
               data={threeSeriesRows(s.byGovernorate)}

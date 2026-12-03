@@ -54,6 +54,10 @@
 
   /* Data visualisation */
   --vm-chart-1: #3B6FF0;       /* client brand: Data Blue (v2.0) */
+  /* Legend names in their series colour (D15): a twin of Data Blue one
+     step darker, so the name holds 4.5:1 as text (Data Blue is 4.45). */
+  --vm-chart-1-text: #396CE9;
+  --vm-chart-3-text: #6B6A80;  /* "Others" named in Slate: Slate 300 is 2.5:1 */
   --vm-chart-2: #15133A;       /* key competitor: Ink */
   --vm-chart-3: #A3A2B8;       /* others: Slate 300, a mark, never text */
   --vm-chart-base: #EEEDF6;    /* market baseline areas: Track */
@@ -172,7 +176,7 @@
      OKLab L (portfolio 0.55 / 0.65 / 0.77 / 0.91; heat 0.94 → 0.43). */
   --vm-data-1: #3B6FF0;
   --vm-data-2: #15133A;        /* v2.0: Ink */
-  --vm-data-3: #8A889E;        /* v2.0: a violet grey at 3.4:1 on white */
+  --vm-data-3: #9190A4;        /* v2.0: the trial's Slate 300, darkened just to 3.1:1 on white (D15) */
   --vm-data-portfolio-1: #3B6FF0;
   --vm-data-portfolio-2: #5E8EE3;
   --vm-data-portfolio-3: #95B5EE;

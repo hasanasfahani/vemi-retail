@@ -41,6 +41,8 @@
   --color-ink-800: var(--vm-ink-800);
   --color-scrim: var(--vm-scrim);
   --color-chart-1: var(--vm-chart-1);
+  --color-chart-1-text: var(--vm-chart-1-text);
+  --color-chart-3-text: var(--vm-chart-3-text);
   --color-chart-2: var(--vm-chart-2);
   --color-chart-3: var(--vm-chart-3);
   --color-chart-base: var(--vm-chart-base);

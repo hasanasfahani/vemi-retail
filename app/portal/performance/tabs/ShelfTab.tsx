@@ -190,12 +190,8 @@ export default function ShelfTab({ view }: { view: MarketView }) {
           confidence="measured"
           footnote={`Each bar is one governorate's measured fixture. Blue is your portfolio, dark grey is ${keyCompetitor.name}, light grey is every other brand. Split portfolio breaks the blue into its brands.`}
           table={{ columns: ["Governorate", "Your portfolio", keyCompetitor.name, "Others"], numeric: [false, true, true, true], rows: govRows.map((r) => [r.label, `${r.portfolio}%`, `${r.competitor}%`, `${r.others}%`]) }}
-          action={
-            <div className="flex flex-col items-end gap-3">
-              {splitControl}
-              <ChartLegend items={legend} />
-            </div>
-          }
+          action={splitControl}
+          legend={<ChartLegend items={legend} />}
         >
           <StackedBars data={threeSeriesRows(s.byGovernorate)} series={stack} max={100} height={250} />
         </Card>

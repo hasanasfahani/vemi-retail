@@ -183,11 +183,14 @@ function TargetLabel({ text, viewBox }: { text: string; viewBox?: { x?: number; 
   );
 }
 
-/* The flag (BRAND.md §7): a 22px rounded square with "!" over the point
-   that matters, in its series colour, with a dotted stem to the point. */
+/* The flag (BRAND.md §7): a 22px rounded square with "!" at the top of
+   the plot above the month that matters, in its series colour, with a
+   dotted stem down to the point. */
 function Flag({ cx, cy, color }: { cx?: number; cy?: number; color: string }) {
   if (cx === undefined || cy === undefined) return <g />;
-  const top = cy - 36;
+  /* At the top of the plot, as on the approved trial, with a dotted
+     stem down to its month. */
+  const top = 2;
   return (
     <g aria-hidden>
       <line x1={cx} y1={top + 22} x2={cx} y2={cy - 6} stroke={color} strokeWidth={1.5} strokeDasharray="2 3" />

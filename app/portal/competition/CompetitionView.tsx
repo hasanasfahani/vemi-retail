@@ -369,11 +369,10 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
                 </span>
               ))}
             </div>
-            ) : (
-              <ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color }))} />
-            )}
+            ) : null}
           </div>
         }
+        legend={split ? undefined : <ChartLegend items={SERIES3.map((x) => ({ id: x.key, name: x.name, color: x.color }))} />}
         footnote="Retailer groups exclude independents — the absence of a group is not a group, and including it would make it the biggest one on the chart."
       >
         <div className="mb-3">
@@ -453,7 +452,7 @@ function Competition({ view, data }: { view: MarketView; data: MonthData }) {
         base={`${leads.length} districts`}
         confidence="measured"
         lead={`${leads.length} districts with at least three audited outlets, coloured by the brand holding the most shelf.`}
-        action={
+        legend={
           <ChartLegend
             items={ordered
               .filter((b) => leads.some((l) => l.leaderId === b.id))
