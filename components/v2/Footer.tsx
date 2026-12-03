@@ -10,9 +10,15 @@ export default function Footer() {
   return (
     <footer>
       {/* The close (brand v2.0, approved 2 Dec 2026): centred on Mist, the
-          headline's second line in violet, two pills. No glows (plan D4). */}
-      <section className="py-24 text-center sm:py-[120px]" aria-labelledby="closing-title">
-        <div className="container-vemi">
+          headline's second line in violet, two pills, and two soft glows
+          under them (D11, owner 3 Dec 2026). The dark footer with the
+          contact details stays below it. */}
+      <section className="relative overflow-hidden py-24 text-center sm:py-[120px]" aria-labelledby="closing-title">
+        <div className="vm-glows !absolute inset-x-0 bottom-0 h-full" aria-hidden>
+          <i className="vm-glows__a bottom-[-90px] left-[12%]" />
+          <i className="vm-glows__b bottom-[-90px] right-[12%]" />
+        </div>
+        <div className="container-vemi relative">
           <h2
             id="closing-title"
             className="mx-auto max-w-[900px] text-[clamp(36px,4.6vw,60px)] font-bold leading-[1.12] tracking-[-0.03em] text-text"

@@ -350,6 +350,24 @@
   color: var(--vm-line-strong);
   white-space: nowrap;
 }
+/* The website glows (D11, docs/BRAND-V2-REVIEW-PLAN.md): blurred ovals
+   of violet and blue light, as on the approved trial, at the hero foot
+   (three) and under the closing band (two). Decoration only, aria-hidden,
+   and never behind text. */
+.vm-glows {
+  pointer-events: none;
+}
+.vm-glows > i {
+  position: absolute;
+  inline-size: clamp(200px, 28vw, 380px);
+  block-size: clamp(110px, 13vw, 170px);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.vm-glows__a { background: var(--vm-glow-1); }
+.vm-glows__b { background: var(--vm-glow-2); opacity: 0.6; }
+.vm-glows__c { background: var(--vm-glow-1); opacity: 0.7; }
+
 @keyframes vmHubSlide {
   to {
     transform: translateX(-50%);

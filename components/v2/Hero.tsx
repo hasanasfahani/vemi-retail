@@ -5,13 +5,14 @@ import ProductShowcase from "@/components/v2/ProductShowcase";
 
 /* The hero (brand v2.0, approved 2 Dec 2026): centred on Mist, the
    tagline at 76px with its last line in violet, one primary action set
-   between two proof points, the 16 field hubs as a moving strip, then
-   the product in a Haze panel. No glows (plan D4). */
+   between two proof points, the 16 field hubs as a moving strip, three
+   soft glows (D11, owner 3 Dec 2026, as on the approved trial), then the
+   product in a Haze panel. */
 export default function Hero() {
   const lines = hero.headlineLines;
   return (
     <>
-      <section id={ids.top} className="relative pt-12 text-center sm:pt-16 lg:pt-14">
+      <section id={ids.top} className="relative overflow-x-clip pt-12 text-center sm:pt-16 lg:pt-14">
         <div className="container-vemi">
           <h1 className="vm-display mx-auto max-w-[1000px]">
             {lines.slice(0, -1).map((line) => (
@@ -43,7 +44,12 @@ export default function Hero() {
             </span>
           </div>
 
-          <HubStrip hubs={hero.hubs} caption={hero.hubsCaption} />
+          <HubStrip hubs={hero.hubs} />
+        </div>
+        <div className="vm-glows relative mx-auto mt-4 h-20 max-w-[1300px] sm:h-[120px]" aria-hidden>
+          <i className="vm-glows__a bottom-[-80px] left-[6%]" />
+          <i className="vm-glows__b bottom-[-80px] left-[37%]" />
+          <i className="vm-glows__c bottom-[-80px] right-[6%]" />
         </div>
       </section>
 

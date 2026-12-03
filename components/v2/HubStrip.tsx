@@ -1,11 +1,13 @@
 import Icon from "@/components/vemi/Icon";
 
 /* The 16 field hubs as a slow moving strip under the hero (owner,
-   2 Dec 2026: "make the cities on the header like a moving slider").
+   2 Dec 2026: "make the cities on the header like a moving slider"). No
+   caption under it (owner, 3 Dec 2026: "remove the text below the
+   cities"); the list stays for screen readers.
    CSS only: the list is drawn twice and the track slides by half its
    width, so it loops without a seam. The copy is hidden from assistive
    tech, and the strip stops for reduced motion and on hover. */
-export default function HubStrip({ hubs, caption }: { hubs: readonly string[]; caption: string }) {
+export default function HubStrip({ hubs }: { hubs: readonly string[] }) {
   return (
     <div className="mt-14 sm:mt-[72px]">
       <p className="sr-only">Field hubs: {hubs.join(", ")}.</p>
@@ -21,7 +23,6 @@ export default function HubStrip({ hubs, caption }: { hubs: readonly string[]; c
           )}
         </div>
       </div>
-      <p className="mt-5 text-sm font-medium text-text-muted">{caption}</p>
     </div>
   );
 }

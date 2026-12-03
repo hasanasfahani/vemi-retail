@@ -79,6 +79,12 @@
      that sits on Ink in either theme — the onInk logo word. */
   --vm-paper: #F5F4EF;
 
+  /* Website glows (owner, 3 Dec 2026, D11 in docs/BRAND-V2-REVIEW-PLAN.md):
+     soft blurred light at the hero foot and under the closing band only,
+     never in the portals and never behind text. */
+  --vm-glow-1: rgba(94, 87, 241, 0.45);   /* Vemi violet */
+  --vm-glow-2: rgba(59, 111, 240, 0.35);  /* Data Blue */
+
   /* Dialog and drawer backdrop (the kit's components.md asks for it to
      be defined here). */
   --vm-scrim: rgba(21, 19, 58, 0.4);

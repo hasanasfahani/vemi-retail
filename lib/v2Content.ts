@@ -79,7 +79,6 @@ export const hero = {
     "Duhok", "Mosul", "Erbil", "Sulaymaniyah", "Kirkuk", "Samarra", "Ramadi", "Baghdad",
     "Karbala", "Hillah", "Kut", "Najaf", "Diwaniyah", "Amarah", "Nasiriyah", "Basra",
   ],
-  hubsCaption: "Field hubs across Iraq, 16 in all, audited on a fixed weekly cycle",
   image: {
     src: "/images/v2/vemi-performance-dashboard.webp",
     alt: "Vemi performance dashboard showing shelf availability, audit coverage, and channel comparisons",
