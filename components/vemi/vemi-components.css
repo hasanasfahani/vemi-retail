@@ -213,6 +213,11 @@ select.vm-input { appearance: none; padding-inline-end: 40px; background-image: 
 .vm-scrim[data-starting-style], .vm-scrim[data-ending-style] { opacity: 0; }
 .vm-scrim[data-ending-style] { transition-duration: 150ms; }
 .vm-dialog-wrap { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: var(--vm-space-4); }
+/* A scrim INSIDE the wrap (the access form) shares the wrap's stacking
+   context, so it must sit under the panel (z-index 1). Without this rule
+   the scrim covers the panel and its close-on-press handler eats every
+   click on the form. Dropped on 15 Nov, restored 3 Dec. */
+.vm-dialog-wrap > .vm-scrim { z-index: 0; }
 @media (min-width: 640px) { .vm-dialog-wrap { padding: var(--vm-space-12) var(--vm-space-6); } }
 .vm-dialog { position: relative; z-index: 1; inline-size: 100%; margin-block: auto; box-sizing: border-box; background: var(--vm-surface); border-radius: var(--vm-radius-lg); box-shadow: var(--vm-shadow-overlay); color: var(--vm-text); outline: none; transition: opacity 200ms var(--vm-ease-out), transform 200ms var(--vm-ease-out); }
 /* A modal is not anchored to a trigger, so it scales from its centre. */
