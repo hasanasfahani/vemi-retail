@@ -269,6 +269,8 @@ function Trends({ view }: { view: MarketView }) {
           delta={Math.round(((last?.[measure] ?? 0) - (first?.[measure] ?? 0)) * 10) / 10}
           deltaFloor={MARKET_FLOOR}
           deltaLabel={since}
+          large
+          trend={series.map((s) => s.market)}
         />
         <StatCard
           label={`${active.label}, core panel`}
@@ -278,12 +280,32 @@ function Trends({ view }: { view: MarketView }) {
           delta={Math.round(((coreLast?.[measure] ?? 0) - (coreFirst?.[measure] ?? 0)) * 10) / 10}
           deltaFloor={CORE_FLOOR}
           deltaLabel={since}
+          large
+          trend={series.map((s) => s.core)}
+          trendColor={CORE}
         />
-        <StatCard
-          label="Repeated outlets"
-          value={repeatedRows.length}
-          footnote={`Audited in both ${monthLabel(PRIOR)} and ${monthLabel(view.month)}`}
-        />
+        <StatCard label="Repeated outlets" value={repeatedRows.length} large>
+          {/* Improved, declined, unchanged as one bar with the counts
+              under it, as on the approved trial. */}
+          {repeatedRows.length > 0 && (
+            <div className="mt-2">
+              <div
+                className="flex h-2.5 gap-[3px]"
+                role="img"
+                aria-label={`${improved} improved, ${worsened} declined, ${repeatedRows.length - improved - worsened} unchanged, between ${monthLabel(PRIOR)} and ${monthLabel(view.month)}`}
+              >
+                <span className="rounded-full bg-status-strong-fill" style={{ flex: improved }} />
+                <span className="rounded-full bg-status-critical-fill" style={{ flex: worsened }} />
+                <span className="rounded-full bg-chart-3" style={{ flex: repeatedRows.length - improved - worsened }} />
+              </div>
+              <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-text-body">
+                <span>{improved} improved</span>
+                <span>{worsened} declined</span>
+                <span>{repeatedRows.length - improved - worsened} unchanged</span>
+              </p>
+            </div>
+          )}
+        </StatCard>
       </div>
 
       <Card
@@ -303,6 +325,7 @@ function Trends({ view }: { view: MarketView }) {
             items={[
               { id: "market", name: "All audited (breadth)", color: MEASURE, line: true },
               { id: "core", name: `Core panel, same ${contract.corePanel} outlets`, color: CORE, dashed: true },
+              { id: "target", name: `Target ${active.target}${active.unit}`, color: "var(--vm-text-muted)", dashed: true },
             ]}
           />
         }

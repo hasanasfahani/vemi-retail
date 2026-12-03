@@ -10,6 +10,7 @@ import { ConfidenceBadge, type Confidence } from "@/components/vemi/ConfidenceBa
 import type { ReactNode } from "react";
 import Delta from "./Delta";
 import Sparkline from "./Sparkline";
+import TargetSpark from "./TargetSpark";
 import Badge from "./Badge";
 import StatusChip from "./StatusChip";
 import InfoTip from "./InfoTip";
@@ -28,7 +29,10 @@ export default function StatCard({
   deltaLabel,
   goodUp = true,
   trend,
+  trendColor,
+  large,
   footnote,
+  children,
   action,
   detail,
   explain,
@@ -47,7 +51,13 @@ export default function StatCard({
   deltaLabel?: string;
   goodUp?: boolean;
   trend?: number[];
+  /* The trend line's colour (data blue unless given). */
+  trendColor?: string;
+  /* The large figure, for a page's lead row (the trial's Trends tiles). */
+  large?: boolean;
   footnote?: ReactNode;
+  /* Anything drawn under the figure (a share bar). */
+  children?: ReactNode;
   action?: ReactNode;
   /* What sits behind the status chip: the cut-offs it was judged by,
      where this figure falls, and what would move it. Given, the plain
@@ -74,7 +84,7 @@ export default function StatCard({
   /* The compact brand KPI (components/vemi KpiCard): mono label, 36px
      tabular figure, band chip, delta with its window, basis line. */
   return (
-    <div className="vm-kpi vm-kpi--compact vm-stat">
+    <div className={`vm-kpi vm-stat ${large ? "" : "vm-kpi--compact"}`}>
       {/* THE LABEL OWNS ITS OWN ROW. Sharing it with the status chip and
           the info / watch controls clipped labels at 1280px twice; the
           controls sit at the row's end and the chip moves below. */}
@@ -91,7 +101,13 @@ export default function StatCard({
           {typeof value === "number" ? value.toLocaleString(LOCALE) : value}
           {unit && <span className="vm-kpi__unit">{unit}</span>}
         </span>
-        {trend && trend.length > 1 && <Sparkline points={trend} />}
+        {/* With a target the line runs to the card's edge with the
+            target dashed across it, as on the approved trial. */}
+        {trend && trend.length > 1 && target !== undefined ? (
+          <TargetSpark points={trend} target={target} fluid height={large ? 56 : 44} goodUp={goodUp} color={trendColor} />
+        ) : trend && trend.length > 1 ? (
+          <Sparkline points={trend} color={trendColor} />
+        ) : null}
       </div>
 
       {(resolved || flagged || delta !== undefined || target !== undefined || action) && (
@@ -113,6 +129,7 @@ export default function StatCard({
         </div>
       )}
 
+      {children}
       {footnote && <p className="vm-kpi__foot font-sans">{footnote}</p>}
     </div>
   );
