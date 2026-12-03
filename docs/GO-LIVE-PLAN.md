@@ -2,7 +2,7 @@
 
 Written 3 Dec 2026, after the owner approved round two (16 of 17 sections; the Executive Dashboard has no verdict yet) and asked to plan the go-live.
 
-**Status:** waiting for the owner's approval. Nothing below has been done.
+**Status:** approved as recommended on 3 Dec (G1 preview first, G2 share images first). Steps 1–3 are done (log in §5); waiting for the owner's walk of the preview and G3–G5. Nothing is pushed and the live site is unchanged.
 
 ---
 
@@ -91,3 +91,46 @@ Written 3 Dec 2026, after the owner approved round two (16 of 17 sections; the E
 - The platform portals (staging on Vercel): untouched.
 - `/kit`: it ships as it is (it is not linked from the site).
 - Analytics or error monitoring: the site has none today. A free error monitor (for example Vercel's built-in logs or a small Sentry setup) would make a fault like 20 Nov's visible next time. That is a separate decision.
+
+---
+
+## 5. Log
+
+**3 Dec · approved as recommended** (G1 preview first, G2 share images first). G3, G4 and G5 stay open until the owner has walked the preview.
+
+**Step 2 · Share images** — `opengraph-image.png` and `twitter-image.png` re-drawn in v2.0 with sample names (`1fb3036`). `apple-icon.png` unchanged: the V mark is already the v2.0 mark.
+
+**Step 1 · Final local checks** — `tsc`, `eslint`, the tests, `market:check`, `next build` and `brand:check` (63 pairs) pass. Production build: 22 routes answer, 58 scripts and styles, 0 real-brand hits.
+
+**Step 1 · The old-saved-data test** — the live version (`7b633a3`) was run locally with no Airtable settings, and every non-GET API call was blocked in the browser. As a visitor it:
+- watched 4 metrics (two on the dashboard, one on competition, one on performance);
+- raised a follow-up audit;
+- built a report with two blocks;
+- raised the availability target to 99;
+- switched off a notification;
+- collapsed the sidebar.
+
+The 7 saved keys were then loaded into the new build. Every portal page and every tab was opened at 1440 and 375: 0 errors, 0 overflow. All the old data shows: the 4 watches, the follow-up in the queue, the report and its blocks, target 99, the switch off, the sidebar collapsed. No key is lost or rewritten; the new build adds one key (`vemi.watchlist.suggested.v1`).
+
+**Step 3 · Preview on Vercel** — `vercel deploy` (preview) from a clean copy. No GitHub push; the domains stay on `vemi-retail-4urnpxr80`.
+
+**The fault behind the 20 Nov rollback, found and fixed.** A new check opens every overlay and makes real clicks inside it. On the preview, the **access form** failed: its backdrop was painted over the form. The backdrop closes the form when pressed, so the first click on any field or on Open the dashboard closed it, and no visitor could get into the dashboard with a mouse or a tap. Keyboard and automated checks that set the access session directly never saw it.
+- **Cause:** the rule `.vm-dialog-wrap > .vm-scrim { z-index: 0 }` was dropped on 15 Nov in `d6b6775` (Dashboard controls on base-ui). The live version still has it. GitHub `main` (`9ef6ff9`) does not.
+- **Fix:** rule restored with a comment (`ea0bc34`).
+- **Proof:** the overlay check fails on the old preview and passes on the new one.
+
+**Second preview** `vemi-retail-61v9m0kfb` (`ea0bc34`), all checks:
+- **Scan through `vercel curl`:** 16 pages answer and the share images serve; 63 scripts and styles, 0 real-brand hits. `/v2` answers 308 to `/` by design. `/api/monitors` and `/api/actions` answer 503 "not configured", because the Airtable settings and the admin key are set for Production only.
+- **Website in a browser at 1440 and 375:** 0 errors, 0 overflow; glows, gap stripes and the new share image present.
+- **The old-saved-data crawl, on Vercel:** 0 problems at both widths.
+- **Overlays, 19 of 19 pass:**
+  - the access form, filled and sent through to `/portal`;
+  - the portal quote dialog;
+  - filter lists and notifications;
+  - the insight, follow-up and outlet drawers;
+  - the invite dialog and the report block picker;
+  - the phone menu.
+
+**On the preview, by design:** forms finish for the visitor but store nothing, and the admin key link is refused (no settings there). Both are checked on live in Step 5.
+
+**Housekeeping:** `vercel curl` uses the project's "Protection Bypass for Automation" secret, which the CLI created on 2 Dec for the hotfix checks. It can be revoked in Vercel → Settings → Deployment Protection once the release is done.
