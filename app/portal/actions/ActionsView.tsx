@@ -35,7 +35,6 @@ import {
   CANCEL_REASONS, REQUEST_STATUS, RESULT_LABEL, canCancel, cycleLabel,
   type RequestStatus, type RevisitResult,
 } from "@/lib/market/followUp";
-import Icon, { type IconName } from "@/components/vemi/Icon";
 import { KPI_LABEL, type IssueKpi } from "@/lib/market/issues";
 import { clientBrand, contract, monthLabel, months } from "@/lib/market";
 import type { MarketView } from "@/lib/market/filters";
@@ -43,15 +42,6 @@ import type { MarketView } from "@/lib/market/filters";
 const KPIS: IssueKpi[] = ["availability", "shelfShare", "assortment", "price", "posm"];
 const RESULTS: RevisitResult[] = ["pending", "improved", "no-change", "worsened", "mixed"];
 
-
-/* One glyph per stage, so the column scans without colour. */
-const STAGE_ICON: Record<RequestStatus, IconName> = {
-  requested: "circle",
-  scheduled: "clock",
-  "in-progress": "workflow",
-  completed: "check",
-  cancelled: "close",
-};
 
 export default function ActionsView() {
   return <PageShell>{(view) => <FollowUpCenter view={view} />}</PageShell>;
@@ -318,10 +308,10 @@ function RequestRows({
         </td>
         <td className="px-3 py-2.5 align-top">
           {/* A request's status is a stage, not a health band: neutral
-              tags with a stage icon (docs/PORTAL-NEUTRAL-PLAN.md §3),
-              filled only once the cycle is complete. No status colour. */}
+              pills (docs/PORTAL-NEUTRAL-PLAN.md §3), filled only once the
+              cycle is complete. No status colour, and the word only (D12). */}
           <span
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[12.5px] font-medium ${
+            className={`inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-[12.5px] font-medium ${
               row.status === "completed"
                 ? "bg-primary-tint text-text"
                 : row.status === "cancelled"
@@ -329,7 +319,6 @@ function RequestRows({
                   : "bg-track text-text"
             }`}
           >
-            <Icon name={STAGE_ICON[row.status]} className="h-3.5 w-3.5" />
             {status.label}
           </span>
         </td>

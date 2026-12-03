@@ -164,7 +164,8 @@ function Setup({ view }: { view: MarketView }) {
                     value={value}
                     onChange={(e) => change(meta.id, Number(e.target.value))}
                     aria-label={`${meta.label} target`}
-                    className="h-11 w-[200px] cursor-pointer accent-[color:var(--vm-primary)]"
+                    className="vm-range w-[200px] cursor-pointer"
+                    style={{ "--pct": `${((value - 40) / 60) * 100}%` } as React.CSSProperties}
                   />
 
                   <label className="flex items-center gap-1.5">
