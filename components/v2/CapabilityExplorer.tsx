@@ -383,37 +383,68 @@ function Preview({ title }: { title: string }) {
       );
 
     case "Competitor tracking":
-      return (
-        <table className="w-full text-left text-sm">
-          <thead>
-            <tr className="border-b border-line text-[13px] font-medium text-text-muted">
-              <th className="pb-2 font-medium">Brand</th>
-              <th className="pb-2 text-right font-medium">Avail.</th>
-              <th className="pb-2 text-right font-medium">Share</th>
-              <th className="pb-2 text-right font-medium">Promos</th>
-            </tr>
-          </thead>
-          <tbody>
-            {[
-              { b: "Your brand", a: 73, s: 28, p: 1, me: true },
-              { b: "Competitor A", a: 68, s: 22, p: 2 },
-              { b: "Competitor B", a: 64, s: 18, p: 1 },
-              { b: "Competitor C", a: 59, s: 12, p: 0 },
-            ].map((r) => (
-              <tr key={r.b} className={`border-b border-line last:border-0 ${r.me ? "bg-primary-tint" : ""}`}>
-                <td className={`py-2 ${r.me ? "font-semibold text-primary-text" : "font-medium text-text"}`}>{r.b}</td>
-                <td className="mono py-2 text-right text-text">{r.a}%</td>
-                <td className="mono py-2 text-right text-text">{r.s}%</td>
-                <td className="mono py-2 text-right text-text-muted">{r.p}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      );
+      /* A dot plot rather than a third table (owner, 3 Dec 2026:
+         "diversify the charts"): each brand placed by shelf share and
+         availability, so who leads on both reads at a glance. */
+      return <CompetitorDots />;
 
     default:
       return null;
   }
+}
+
+const RIVALS: { b: string; a: number; s: number; me?: boolean; tone: string }[] = [
+  { b: "Your brand", a: 73, s: 28, me: true, tone: "var(--vm-chart-1)" },
+  { b: "Competitor A", a: 68, s: 22, tone: comp[0] },
+  { b: "Competitor B", a: 64, s: 18, tone: comp[1] },
+  { b: "Competitor C", a: 59, s: 12, tone: comp[2] },
+];
+
+function CompetitorDots() {
+  const reduceMotion = useReducedMotion();
+  /* Plot box in viewBox units; labels sit beside each dot. */
+  const W = 420, H = 224, L = 40, R = 16, T = 14, B = 50;
+  const x = (v: number) => L + ((v - 8) / (32 - 8)) * (W - L - R);
+  const y = (v: number) => T + ((78 - v) / (78 - 54)) * (H - T - B);
+  return (
+    <figure className="m-0">
+      <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full overflow-visible" role="img" aria-label="Brands by shelf share and availability: your brand 28% share and 73% availability, Competitor A 22% and 68%, Competitor B 18% and 64%, Competitor C 12% and 59%.">
+        {[58, 66, 74].map((t) => (
+          <g key={t}>
+            <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke="var(--vm-chart-grid)" />
+            <text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="11.5" fill="var(--vm-text-muted)">{t}%</text>
+          </g>
+        ))}
+        {[10, 20, 30].map((t) => (
+          <text key={t} x={x(t)} y={H - B + 20} textAnchor="middle" fontSize="11.5" fill="var(--vm-text-muted)">{t}%</text>
+        ))}
+        <text x={W - R} y={H - 4} textAnchor="end" fontSize="11.5" fontWeight="600" fill="var(--vm-text-muted)">Shelf share →</text>
+        <text x={L} y={T - 2} fontSize="11.5" fontWeight="600" fill="var(--vm-text-muted)">Availability</text>
+        {RIVALS.map((r, i) => (
+          <motion.g
+            key={r.b}
+            initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {r.me && <circle cx={x(r.s)} cy={y(r.a)} r={16} fill="var(--vm-chart-1)" fillOpacity={0.16} />}
+            <circle cx={x(r.s)} cy={y(r.a)} r={r.me ? 8 : 6.5} fill={r.tone} stroke="var(--vm-surface)" strokeWidth={2} />
+            <text
+              x={x(r.s) + (r.me ? -14 : 12)}
+              y={y(r.a) + 4}
+              textAnchor={r.me ? "end" : "start"}
+              fontSize="12.5"
+              fontWeight={r.me ? 700 : 500}
+              fill="var(--vm-text)"
+            >
+              {r.b}
+            </text>
+          </motion.g>
+        ))}
+      </svg>
+      <figcaption className="mt-1 text-[13px] text-text-muted">Up and right is better · 4 brands, 46 outlets audited</figcaption>
+    </figure>
+  );
 }
 
 export default function CapabilityExplorer({ lead }: { lead: string }) {
@@ -439,7 +470,8 @@ export default function CapabilityExplorer({ lead }: { lead: string }) {
 
   /* v2.0 (approved 2 Dec 2026): the preview floats on the left, the lead
      and the eight measures as check-circle bullets on the right. Each
-     measure is a tab: pick one and the card shows it. */
+     measure is a tab: hover, click or the arrow keys pick one and the card
+     shows it, replaying its chart. */
   return (
     <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-[60px]">
       <div
@@ -473,6 +505,12 @@ export default function CapabilityExplorer({ lead }: { lead: string }) {
                 aria-controls="cap-panel"
                 tabIndex={on ? 0 : -1}
                 onClick={() => setActive(i)}
+                /* Hover switches the measure as on the live site (owner,
+                   3 Dec 2026), so moving down the list plays each chart;
+                   touch keeps tap-to-select. */
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") setActive(i);
+                }}
                 onKeyDown={(e) => onKey(e, i)}
                 className={`flex items-start gap-3.5 rounded-[18px] p-3 text-left transition-[background-color,box-shadow] duration-200 ${
                   on ? "bg-surface shadow-pill" : "hover:bg-primary-softer"
